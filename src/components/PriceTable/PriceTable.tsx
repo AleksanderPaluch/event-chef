@@ -1,7 +1,7 @@
 import { PRICE_LABELS, PRICING, formatPrice, hasBasic, type OfferId } from "../../data/pricing";
 import { useLanguage } from "../Translations/useLanguage";
 
-export const PriceTable = ({ id }: { id: OfferId }) => {
+export const PriceTable = ({ id, action }: { id: OfferId; action?: React.ReactNode }) => {
   const { lang } = useLanguage();
   const t = PRICE_LABELS[lang];
   const { per, tiers } = PRICING[id];
@@ -36,7 +36,10 @@ export const PriceTable = ({ id }: { id: OfferId }) => {
           ))}
         </tbody>
       </table>
-      <p className="mt-4 text-sm text-muted">{t[per]}</p>
+      <div className="flex flex-wrap items-baseline justify-between gap-4 mt-4 text-sm">
+        <p className="text-muted">{t[per]}</p>
+        {action}
+      </div>
     </div>
   );
 };

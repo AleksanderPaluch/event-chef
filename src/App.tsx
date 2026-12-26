@@ -7,6 +7,7 @@ import { PAGES, SERVICE_PAGE_IDS, pageFromPath } from "./data/pages";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
 const ServicePage = lazy(() => import("./pages/ServicePage"));
+const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 const LANGS = ["pl", "en"] as const;
@@ -31,6 +32,7 @@ function App() {
         <Routes>
           {LANGS.flatMap((lang) => [
             <Route key={`home-${lang}`} path={PAGES.home[lang].path} element={<HomePage />} />,
+            <Route key={`privacy-${lang}`} path={PAGES.privacy[lang].path} element={<PrivacyPage />} />,
             ...SERVICE_PAGE_IDS.map((id) => (
               <Route
                 key={`${id}-${lang}`}

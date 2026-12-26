@@ -41,7 +41,8 @@ import {
   minPrice,
   type OfferId,
 } from "../src/data/pricing";
-import { SERVICE_PAGES, type FAQItem } from "../src/data/servicePages";
+import { PRIVACY_POLICY } from "../src/data/privacyPolicy";
+import { SERVICE_PAGES, type FAQItem, type ServiceSection } from "../src/data/servicePages";
 
 /* ============================== DANE FIRMY ============================== */
 
@@ -245,19 +246,35 @@ ${offers.offers.map((o) => `<h3>${esc(o.title)} — ${esc(o.callout)}</h3><p>${t
 </section>`;
 }
 
+const sectionsHtml = (sections: ServiceSection[]) =>
+  sections
+    .map((s) => `<section><h2>${esc(s.title)}</h2>${s.text ? `<p>${esc(s.text)}</p>` : ""}${s.items ? list(s.items) : ""}</section>`)
+    .join("\n");
+
 function serviceBody(id: ServicePageId, lang: Lang, meta: PageMeta) {
   const page = SERVICE_PAGES[id][lang];
   const offers = OfferTranslations[lang];
   return `<h1>${esc(meta.h1)}</h1>
 <p>${esc(meta.lead)}</p>
-${page.sections.map((s) => `<section><h2>${esc(s.title)}</h2>${s.text ? `<p>${esc(s.text)}</p>` : ""}${s.items ? list(s.items) : ""}</section>`).join("\n")}
+${sectionsHtml(page.sections)}
 <section><h2>${esc(offers.heading)}</h2>${page.prices.map((p) => priceTable(p, lang)).join("")}<p>${esc(offers.description)}</p></section>
 <section><h2>${LABELS[lang].seeAlso}</h2><ul>${page.related.map((r) => `<li>${link(r.page, lang, r.text)}</li>`).join("")}</ul></section>
 ${faqHtml(page.faq, lang)}`;
 }
 
+function privacyBody(lang: Lang, meta: PageMeta) {
+  const { updated, sections } = PRIVACY_POLICY[lang];
+  return `<h1>${esc(meta.h1)}</h1>
+<p>${esc(updated)}</p>
+${sectionsHtml(sections)}`;
+}
+
 function body(id: PageId, lang: Lang, meta: PageMeta) {
-  const content = isServicePage(id) ? serviceBody(id, lang, meta) : homeBody(lang, meta);
+  const content = isServicePage(id)
+    ? serviceBody(id, lang, meta)
+    : id === "privacy"
+      ? privacyBody(lang, meta)
+      : homeBody(lang, meta);
   return `<main id="seo-static">${navHtml(lang)}\n${content}\n${contactHtml(lang)}\n</main>`;
 }
 
@@ -292,6 +309,7 @@ type HeroFiles = Map<string, { width: number; url: string }[]>;
 /** Zdjęcie główne pobiera się od razu, bez czekania na JavaScript. */
 function heroPreload(id: PageId, files: HeroFiles) {
   const { desktop, mobile } = PAGES[id].hero;
+  if (!desktop) return "";
   const tag = (name: string, media: string, sizes: string) => {
     const variants = files.get(name);
     if (!variants) throw new Error(`[seo-prerender] Brak zdjęcia src/assets/hero/${name}-*.webp`);

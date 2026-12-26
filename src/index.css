@@ -62,7 +62,7 @@ input:-webkit-autofill:active {
   .border-subtle      { @apply border-zinc-400 dark:border-zinc-800; }
 
   /* Section spacing — wspólne dla wszystkich stron, zmieniaj tylko tutaj */
-  .section-y          { @apply py-20 md:py-28 lg:py-36; }
+  .section-y          { @apply py-16 md:py-24 lg:py-32; }
   .section-padding    { @apply section-y px-6 mx-auto md:px-12 max-w-7xl; }
 
 }

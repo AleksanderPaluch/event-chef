@@ -69,9 +69,15 @@ export const Footer = () => {
         </div>
 
         {/* Legal */}
-        <p className="text-xs text-ghost">
-          © {new Date().getFullYear()} Event Chef
-        </p>
+        <div className="flex flex-col gap-3 text-xs">
+          <Link
+            to={PAGES.privacy[lang].path}
+            className="transition-colors duration-200 text-muted hover:text-heading"
+          >
+            {PAGES.privacy[lang].label}
+          </Link>
+          <p className="text-ghost">© {new Date().getFullYear()} Event Chef</p>
+        </div>
 
       </div>
     </footer>

@@ -14,6 +14,8 @@
     { "source": "/en/wedding-sushi", "destination": "/en/wedding-sushi/index.html" },
     { "source": "/omakase", "destination": "/omakase/index.html" },
     { "source": "/en/omakase", "destination": "/en/omakase/index.html" },
+    { "source": "/polityka-prywatnosci", "destination": "/polityka-prywatnosci/index.html" },
+    { "source": "/en/privacy-policy", "destination": "/en/privacy-policy/index.html" },
     { "source": "/en", "destination": "/en/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]

@@ -268,9 +268,10 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         {
           title: "Jak przebiegają warsztaty",
           items: [
-            "Około godziny: przygotowujemy stanowiska, zanim zaczniecie",
+            "2 godziny: montaż stanowisk, zanim zaczniecie",
             "2–3 godziny: nauka krok po kroku, od ryżu na nori po krojenie rolek",
             "1 godzina: wspólna degustacja tego, co powstało",
+            "1 godzina: demontaż stanowisk",
           ],
         },
         {
@@ -304,7 +305,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         },
         {
           title: "Ile czasu zarezerwować?",
-          answer: "Warsztaty trwają zwykle 2–3 godziny, a degustacja około godziny. Dodatkowo potrzebujemy mniej więcej godziny na przygotowanie stanowisk przed startem.",
+          answer: "Warsztaty trwają zwykle 2–3 godziny, a degustacja około godziny. Dodatkowo potrzebujemy 2 godzin na montaż stanowisk przed startem i godziny na demontaż.",
         },
         {
           title: "Ile osób może wziąć udział?",
@@ -326,9 +327,10 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         {
           title: "How the workshop goes",
           items: [
-            "About an hour: we prepare the stations before you start",
+            "2 hours: setting up the stations before you start",
             "2–3 hours: step-by-step training, from rice on nori to slicing the rolls",
             "1 hour: tasting what you made, together",
+            "1 hour: taking the stations down",
           ],
         },
         {
@@ -362,7 +364,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         },
         {
           title: "How much time should we set aside?",
-          answer: "The workshop usually takes 2–3 hours and the tasting about an hour. We also need roughly an hour to prepare the stations beforehand.",
+          answer: "The workshop usually takes 2–3 hours and the tasting about an hour. We also need 2 hours to set up the stations beforehand and an hour to take them down.",
         },
         {
           title: "How many people can take part?",
@@ -496,9 +498,10 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         {
           title: "Jak przebiega kolacja",
           items: [
-            "1–2 godziny: przygotowanie stanowiska i produktów",
+            "2 godziny: montaż stanowiska i przygotowanie produktów",
             "1,5–3 godziny: serwis na żywo, w tempie dopasowanym do gości",
-            "W trakcie szef opowiada o produktach i technikach",
+            "1 godzina: demontaż stanowiska",
+            "Podczas kolacji szef opowiada o produktach i technikach",
           ],
         },
         {
@@ -553,9 +556,10 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         {
           title: "How the dinner goes",
           items: [
-            "1–2 hours: preparing the station and ingredients",
+            "2 hours: setting up the station and preparing ingredients",
             "1.5–3 hours: live service at a pace that suits your guests",
-            "Along the way the chef talks about the ingredients and techniques",
+            "1 hour: taking the station down",
+            "During dinner the chef talks about the ingredients and techniques",
           ],
         },
         {

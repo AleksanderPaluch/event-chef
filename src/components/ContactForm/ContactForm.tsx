@@ -3,6 +3,7 @@ import { Images } from "./Images";
 import { Form } from "./Form";
 import { type RepresentType } from "./types";
 import { useLanguage } from "../Translations/useLanguage";
+import { PAGES } from "../../data/pages";
 import { ContactFormTranslations } from "../Translations/ContactFormTranslations";
 
 
@@ -47,7 +48,16 @@ export const ContactForm = () => {
 
       {/* GDPR note */}
       <p className="max-w-full mt-6 text-xs leading-relaxed text-justify text-muted">
-        {t.gdpr}
+        {t.gdpr} {t.gdprDetails}{" "}
+        {/* Nowa karta, żeby nie stracić wypełnionego formularza */}
+        <a
+          href={PAGES.privacy[lang].path}
+          target="_blank"
+          rel="noopener"
+          className="underline text-heading underline-offset-2"
+        >
+          {t.gdprLink}
+        </a>.
       </p>
     </section>
   );

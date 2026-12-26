@@ -10,7 +10,7 @@ import { minPrice } from "./pricing";
 export const SITE = "https://eventchef.pl";
 
 export type ServicePageId = "catering" | "corporate" | "workshops" | "wedding" | "omakase";
-export type PageId = "home" | ServicePageId;
+export type PageId = "home" | ServicePageId | "privacy";
 
 export interface PageMeta {
   path: string;
@@ -23,7 +23,7 @@ export interface PageMeta {
 }
 
 interface PageEntry {
-  /** Nazwy zdjęć z src/assets/hero */
+  /** Nazwy zdjęć z src/assets/hero (puste na stronach bez zdjęcia głównego) */
   hero: { desktop: string; mobile?: string };
   pl: PageMeta;
   en: PageMeta;
@@ -144,6 +144,25 @@ export const PAGES: Record<PageId, PageEntry> = {
       description: `An omakase dinner at your home or office: a signature sushi and sashimi menu of seasonal ingredients, prepared live by the chef. From ${minPrice("omakase")} PLN per person.`,
       h1: "Omakase dinner with a sushi chef",
       lead: "Omakase is a dinner where guests put themselves in the chef's hands. The menu is created on the spot from the finest seasonal ingredients and the sushi master's own vision.",
+    },
+  },
+  privacy: {
+    hero: { desktop: "" },
+    pl: {
+      path: "/polityka-prywatnosci",
+      label: "Polityka prywatności",
+      title: "Polityka prywatności | Event Chef",
+      description: "Jak Event Chef przetwarza dane osobowe z formularza kontaktowego: cele, podstawy prawne, odbiorcy, okres przechowywania i Twoje prawa.",
+      h1: "Polityka prywatności",
+      lead: "",
+    },
+    en: {
+      path: "/en/privacy-policy",
+      label: "Privacy policy",
+      title: "Privacy policy | Event Chef",
+      description: "How Event Chef processes personal data from the contact form: purposes, legal bases, recipients, retention periods and your rights.",
+      h1: "Privacy policy",
+      lead: "",
     },
   },
 };

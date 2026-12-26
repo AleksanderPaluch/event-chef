@@ -52,7 +52,7 @@ export const PRICING: Record<OfferId, OfferPricing> = {
     per: "event",
     tiers: [
       { group: upTo(40), basic: 3000, premium: 3500 },
-      { group: people("40+"), basic: 4000, premium: 4500 },
+      { group: people("40+"), basic: 4000, premium: 5000 },
     ],
   },
 };

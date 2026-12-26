@@ -68,27 +68,22 @@ const AccordionItem = ({
             className="overflow-hidden"
           >
             <div className="grid grid-cols-1 gap-10 pt-2 pb-10 md:pl-10 md:grid-cols-3 md:gap-16">
-              <div className="md:col-span-2">
-                <PriceTable id={offer.id} />
+              <div>
+                <p className="text-xs tracking-[0.15em] font-semibold uppercase text-muted py-3">
+                  {t.includes}
+                </p>
+                <ul className="mt-2 space-y-2">
+                  {offer.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-sm text-body">
+                      <span className="text-green-800">✔</span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="flex flex-col justify-between gap-8">
-                <div>
-                  <p className="text-xs tracking-[0.15em] font-semibold uppercase text-muted py-3">
-                    {t.includes}
-                  </p>
-                  <ul className="mt-2 space-y-2">
-                    {offer.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-sm text-body">
-                        <span className="text-green-800">✔</span>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="text-sm md:self-end">
-                  <Button variant="page" order text={t.cta} />
-                </div>
+              <div className="md:col-span-2">
+                <PriceTable id={offer.id} action={<Button variant="page" order text={t.cta} />} />
               </div>
             </div>
           </motion.div>
