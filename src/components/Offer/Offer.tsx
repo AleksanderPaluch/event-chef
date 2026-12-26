@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { Motion } from "../Motion/Motion";
 import { Button } from "../Button/Button";
-import { useLanguage } from "../Translations/LanguageContext";
+import { useLanguage } from "../Translations/useLanguage";
 import { OfferTranslations, type OfferData } from "../Translations/OfferTranslations";
 import {
   PEOPLE_TABS,

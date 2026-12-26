@@ -1,279 +1,259 @@
 /**
  * SEO / AI prerender dla eventchef.pl
  *
- * Po każdym `npm run build` tworzy osobny plik HTML dla każdej podstrony
- * (/, /live, /masterclass, /omakase) z:
- *  - własnym tytułem, opisem, adresem kanonicznym i podglądem linku (Open Graph),
- *  - danymi firmy dla Google i AI (JSON-LD),
- *  - tekstem oferty, cen i FAQ widocznym bez JavaScriptu.
+ * Po każdym `npm run build` tworzy osobny plik HTML dla każdego adresu z src/data/pages.ts
+ * (polskie i angielskie) oraz sitemap.xml. Każdy plik ma:
+ *  - własny tytuł, opis, adres kanoniczny, hreflang i podgląd linku (Open Graph),
+ *  - dane firmy dla Google i AI (JSON-LD),
+ *  - tekst oferty, cen i FAQ widoczny bez JavaScriptu.
  *
  * Gdy strona się załaduje, React podmienia ten tekst na normalny wygląd strony.
  *
- * Ceny pochodzą z src/data/pricing.ts, a FAQ z FaqTranslations.ts — tych samych plików,
- * z których korzysta strona. Nie wpisuj ich tutaj.
+ * Nie wpisuj tu treści. Wszystko pochodzi z plików, z których korzysta strona:
+ *  ceny → src/data/pricing.ts, tytuły i opisy → src/data/pages.ts,
+ *  podstrony usługowe → src/data/servicePages.ts, reszta → src/components/Translations.
  */
 import fs from "node:fs";
 import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
-import { PRICING, PEOPLE_TABS, minPrice as minOf, type OfferId } from "../src/data/pricing";
-import { faqData } from "../src/components/Translations/FaqTranslations";
+import type { Lang } from "../src/components/Translations/FormTranslations";
+import { AboutTranslations } from "../src/components/Translations/AboutTranslations";
+import { faqData, type FAQItem } from "../src/components/Translations/FaqTranslations";
+import { LiveTranslations } from "../src/components/Translations/LiveTranslations";
+import { MasterclassTranslations } from "../src/components/Translations/MasterclassTranslations";
+import { OfferTranslations } from "../src/components/Translations/OfferTranslations";
+import { OmakaseTranslations } from "../src/components/Translations/OmakaseTranslations";
+import { StickyCardsTranslations } from "../src/components/Translations/StickyCardsTranslations";
+import { DESKTOP_QUERY, DESKTOP_SIZES, mobileSizes } from "../src/data/heroSizes";
+import {
+  OFFER_PAGE_IDS,
+  PAGES,
+  PAGE_IDS,
+  SERVICE_PAGE_IDS,
+  SITE,
+  absoluteUrl,
+  alternates,
+  type OfferPageId,
+  type PageId,
+  type PageMeta,
+  type ServicePageId,
+} from "../src/data/pages";
+import {
+  PEOPLE_TABS,
+  PRICED_PER_EVENT,
+  PRICING,
+  maxPrice,
+  minPrice,
+  type OfferId,
+} from "../src/data/pricing";
+import { SERVICE_PAGES } from "../src/data/servicePages";
 
-/* ============================== DANE ============================== */
+/* ============================== DANE FIRMY ============================== */
 
-const SITE = "https://eventchef.pl";
+/** Data ostatniej istotnej zmiany treści (sitemap.xml). Zaktualizuj po większej zmianie. */
+const LAST_MODIFIED = "2026-12-26";
+
 const OG_IMAGE = `${SITE}/og-image.jpg`;
 const PHONE = "+48 519 776 124";
 const PHONE_RAW = "+48519776124";
 const EMAIL = "kontakt@eventchef.pl";
 const INSTAGRAM = "https://www.instagram.com/eventchef.pl/";
 const FACEBOOK = "https://www.facebook.com/profile.php?id=61590571448009";
-const AREA = "Warszawa i okolice, realizacje na terenie całej Polski";
 
-type Tier = { group: string; basic?: number; premium: number };
-type Faq = { q: string; a: string };
-const tiersOf = (id: OfferId): Tier[] =>
-  PEOPLE_TABS.flatMap((group) => {
-    const tier = PRICING[id][group];
-    return tier ? [{ group: `${group.replace("-", "–")} os.`, ...tier }] : [];
-  });
-const faqOf = (id: "live" | "masterclass" | "omakase"): Faq[] =>
-  faqData[id].pl.map((f) => ({ q: f.title, a: f.answer }));
-
-type Service = {
-  slug: "live" | "masterclass" | "omakase";
-  name: string;
-  callout: string;
-  title: string;
-  description: string;
-  h1: string;
-  lead: string;
-  process: { time: string; label: string }[];
-  organization: string[];
-  forCompanies: string[];
-  forPrivate: string[];
-  menu: string[];
-  includes: string[];
-  tiers: Tier[];
-  faq: Faq[];
-};
-
-const SERVICES: Service[] = [
-  {
-    slug: "live",
-    name: "Live Cooking",
-    callout: "Sushi przygotowywane na żywo",
-    title: "Sushi live cooking na eventy i wesela | Event Chef Warszawa",
-    description:
-      `Sushi przygotowywane na żywo na oczach gości: eventy firmowe, wesela, urodziny. Bez potrzeby dostępu do wody i prądu. Warszawa i cała Polska, od ${minOf("live")} zł/os.`,
-    h1: "Sushi live cooking na Twoim wydarzeniu",
-    lead:
-      "Live cooking to interaktywny pokaz przygotowywania sushi na żywo, połączony z degustacją serwowaną w trakcie wydarzenia. Przyjeżdżamy, przygotowujemy stanowisko i serwujemy świeże sushi na oczach Twoich gości.",
-    process: [
-      { time: "ok. 1 godz.", label: "Przygotowanie stanowiska" },
-      { time: "2–4 godz.", label: "Sushi live cooking" },
-      { time: "w trakcie", label: "Serwowanie i degustacja" },
-    ],
-    organization: [
-      "Brak potrzeby dostępu do wody i prądu",
-      "Możliwość realizacji w dowolnym miejscu",
-      "Pełne zaplecze po stronie szefa kuchni",
-    ],
-    forCompanies: ["Eventy firmowe", "Konferencje, targi", "Premiery produktów", "Wigilie firmowe"],
-    forPrivate: ["Wesela", "Urodziny", "Domówki", "Wieczory panieńskie"],
-    menu: ["Futomaki Philadelphia", "Uramaki z krewetkami", "Hosomaki Spicy Tuna"],
-    includes: ["Indywidualne menu", "Produkty premium", "Pełna organizacja kulinarna"],
-    tiers: tiersOf("live"),
-    faq: faqOf("live"),
+const LABELS = {
+  pl: {
+    area: "Warszawa i okolice, realizacje na terenie całej Polski",
+    areaLabel: "Obszar działania",
+    contact: "Kontakt",
+    phone: "Telefon",
+    guests: "Liczba gości",
+    from: (price: string, perEvent: boolean) => `Cena: od ${price}${perEvent ? " za wydarzenie" : " / os."}`,
+    perPerson: " / os.",
+    perEvent: " / wydarzenie",
+    currency: "zł",
+    offer: "Nasza oferta",
+    more: "Więcej o naszych usługach",
+    included: "W cenie",
+    sampleMenu: "Przykładowe menu",
+    faq: "Najczęściej zadawane pytania",
+    seeAlso: "Zobacz też",
+    locale: "pl_PL",
+    number: "pl-PL",
   },
-  {
-    slug: "masterclass",
-    name: "Masterclass",
-    callout: "Warsztaty sushi",
-    title: "Warsztaty sushi (masterclass) dla firm i grup | Event Chef Warszawa",
-    description:
-      `Praktyczne warsztaty sushi pod okiem doświadczonego sushi mastera — idealne na integrację firmową i spotkania ze znajomymi. Warszawa i cała Polska, od ${minOf("masterclass")} zł/os.`,
-    h1: "Sushi masterclass — warsztaty przygotowywania sushi",
-    lead:
-      "Masterclass sushi to praktyczne warsztaty, podczas których uczestnicy uczą się przygotowywania sushi od podstaw pod okiem doświadczonego sushi mastera. Angażujące i pełne zabawy — świetne na integrację.",
-    process: [
-      { time: "ok. 1 godz.", label: "Przygotowanie stanowisk" },
-      { time: "2–3 godz.", label: "Warsztaty krok po kroku" },
-      { time: "1 godz.", label: "Degustacja sushi" },
-    ],
-    organization: [
-      "Indywidualne stanowiska dla uczestników",
-      "Komplet produktów i narzędzi",
-      "Możliwość realizacji w dowolnej lokalizacji",
-    ],
-    forCompanies: ["Integracje zespołowe", "Eventy firmowe", "Szkolenia kulinarne", "Spotkania biznesowe"],
-    forPrivate: ["Urodziny", "Spotkania z przyjaciółmi", "Wieczory tematyczne", "Prezent kulinarny"],
-    menu: ["Futomaki Philadelphia", "Uramaki z krewetkami", "Hosomaki Spicy Tuna"],
-    includes: ["Interaktywny pokaz", "Nauka krok po kroku", "Degustacja przygotowanych dań"],
-    tiers: tiersOf("masterclass"),
-    faq: faqOf("masterclass"),
+  en: {
+    area: "Warsaw and the surrounding area, events across all of Poland",
+    areaLabel: "Service area",
+    contact: "Contact",
+    phone: "Phone",
+    guests: "Guests",
+    from: (price: string, perEvent: boolean) => `Price: from ${price}${perEvent ? " per event" : " per person"}`,
+    perPerson: " per person",
+    perEvent: " per event",
+    currency: "PLN",
+    offer: "What we offer",
+    more: "More about our services",
+    included: "Included",
+    sampleMenu: "Sample menu",
+    faq: "Frequently asked questions",
+    seeAlso: "See also",
+    locale: "en_GB",
+    number: "en-GB",
   },
-  {
-    slug: "omakase",
-    name: "Omakase",
-    callout: "Ekskluzywna kolacja",
-    title: "Kolacja omakase z szefem sushi w Twoim miejscu | Event Chef",
-    description:
-      `Ekskluzywna kolacja omakase: autorskie menu sushi i sashimi z sezonowych składników, przygotowywane na żywo przez szefa kuchni. Warszawa i cała Polska, od ${minOf("omakase")} zł/os.`,
-    h1: "Omakase — ekskluzywna kolacja z szefem sushi",
-    lead:
-      "Omakase to ekskluzywne doświadczenie kulinarne, w którym goście oddają się w ręce szefa kuchni. Menu powstaje na bieżąco, w oparciu o najlepsze, sezonowe produkty i autorską wizję sushi mastera.",
-    process: [
-      { time: "1–2 godz.", label: "Przygotowanie stanowiska i produktów" },
-      { time: "2–3 godz.", label: "Serwis omakase na żywo" },
-      { time: "w trakcie", label: "Opowieść o produktach i technikach" },
-    ],
-    organization: [
-      "Pełne zaplecze po stronie szefa kuchni",
-      "Indywidualny serwis dla gości",
-      "Możliwość realizacji w dowolnej lokalizacji",
-    ],
-    forCompanies: ["Spotkania VIP", "Eventy premium", "Kolacje biznesowe", "Zamknięte wydarzenia"],
-    forPrivate: ["Kolacje prywatne", "Rocznice", "Urodziny premium", "Wyjątkowe okazje"],
-    menu: ["Sushi i sashimi", "Premium seafood", "Unikalne dodatki i sosy"],
-    includes: ["Autorskie menu omakase", "Sezonowe składniki najwyższej jakości", "Indywidualny serwis szefa"],
-    tiers: tiersOf("omakase"),
-    faq: faqOf("omakase"),
-  },
-];
+} as const;
 
-const WEDDING = {
-  name: "Wesela",
-  callout: "Catering weselny",
-  includes: ["Specjalne menu weselne", "Sushi w formie bufetu", "Realizacja na terenie całej Polski"],
-  tiers: tiersOf("wedding"),
-};
-
-const HOME = {
-  title: "Event Chef — sushi na żywo na eventy, wesela i kolacje | Warszawa",
-  description:
-    "Sushi live cooking, warsztaty sushi i kolacje omakase na eventy firmowe, wesela i przyjęcia prywatne. Przyjeżdżamy z pełnym stanowiskiem. Warszawa i cała Polska.",
-  h1: "Event Chef — sushi tworzone w Twojej przestrzeni",
-  lead:
-    "Tworzymy wyjątkowe sushi na Twoim wydarzeniu. Przyjeżdżamy, przygotowujemy stanowisko i serwujemy świeże sushi na oczach Twoich gości. To nie tylko catering — to doświadczenie.",
-  about:
-    "Event Chef to firma stworzona przez doświadczonych kucharzy, których pasją jest sushi. Dbamy o to, aby każde wydarzenie, które obsługujemy, było wyjątkowym, niezapomnianym doświadczeniem kulinarnym. Ponad 10 lat doświadczenia zawodowego.",
+const OFFER_CONTENT = {
+  live: LiveTranslations,
+  masterclass: MasterclassTranslations,
+  omakase: OmakaseTranslations,
 };
 
 /* ============================== POMOCNICZE ============================== */
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const zl = (n: number) => `${n.toLocaleString("pl-PL").replace(/\u00a0/g, " ")} zł`;
-const minPrice = (t: Tier[]) => Math.min(...t.map((x) => x.basic ?? x.premium));
-const maxPrice = (t: Tier[]) => Math.max(...t.map((x) => x.premium));
-const list = (items: string[]) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+const money = (n: number, lang: Lang) =>
+  `${n.toLocaleString(LABELS[lang].number).replace(/\s/g, " ")} ${LABELS[lang].currency}`;
+const list = (items: readonly string[]) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+const offerText = (id: OfferId, lang: Lang) => OfferTranslations[lang].offers.find((o) => o.id === id)!;
+const isPerEvent = (id: OfferId) => PRICED_PER_EVENT.includes(id);
+const link = (id: PageId, lang: Lang, text?: string) => {
+  const meta = PAGES[id][lang];
+  return meta ? `<a href="${meta.path}">${esc(text ?? meta.label)}</a>` : "";
+};
+const isOfferPage = (id: PageId): id is OfferPageId => (OFFER_PAGE_IDS as PageId[]).includes(id);
+const isServicePage = (id: PageId): id is ServicePageId => (SERVICE_PAGE_IDS as PageId[]).includes(id);
 
-function priceTable(tiers: Tier[], unit: string) {
-  const hasBasic = tiers.some((t) => t.basic);
-  const head = `<tr><th>Liczba gości</th>${hasBasic ? "<th>Basic</th>" : ""}<th>Premium</th></tr>`;
-  const rows = tiers
+function priceTable(id: OfferId, lang: Lang) {
+  const t = LABELS[lang];
+  const unit = isPerEvent(id) ? t.perEvent : t.perPerson;
+  const rows = PEOPLE_TABS.flatMap((group) => {
+    const tier = PRICING[id][group];
+    return tier ? [{ group: `${group.replace("-", "–")} ${OfferTranslations[lang].personSuffix}`, ...tier }] : [];
+  });
+  const hasBasic = rows.some((r) => r.basic);
+  return `<table><tr><th>${t.guests}</th>${hasBasic ? "<th>Basic</th>" : ""}<th>Premium</th></tr>${rows
     .map(
-      (t) =>
-        `<tr><td>${esc(t.group)}</td>${hasBasic ? `<td>${t.basic ? zl(t.basic) + unit : "—"}</td>` : ""}<td>${zl(t.premium)}${unit}</td></tr>`,
+      (r) =>
+        `<tr><td>${r.group}</td>${hasBasic ? `<td>${r.basic ? money(r.basic, lang) + unit : "—"}</td>` : ""}<td>${money(r.premium, lang)}${unit}</td></tr>`,
     )
-    .join("");
-  return `<table>${head}${rows}</table>`;
+    .join("")}</table>`;
 }
 
-const contactHtml = `
+const navHtml = (lang: Lang) =>
+  `<nav>${(["home", ...OFFER_PAGE_IDS, ...SERVICE_PAGE_IDS] as PageId[])
+    .map((id) => link(id, lang))
+    .filter(Boolean)
+    .join(" · ")}</nav>`;
+
+const contactHtml = (lang: Lang) => {
+  const t = LABELS[lang];
+  return `
 <section>
-  <h2>Kontakt</h2>
-  <p>Telefon: <a href="tel:${PHONE_RAW}">${PHONE}</a><br>
+  <h2>${t.contact}</h2>
+  <p>${t.phone}: <a href="tel:${PHONE_RAW}">${PHONE}</a><br>
   E-mail: <a href="mailto:${EMAIL}">${EMAIL}</a><br>
   Instagram: <a href="${INSTAGRAM}">@eventchef.pl</a><br>
-  Obszar działania: ${AREA}.</p>
+  ${t.areaLabel}: ${t.area}.</p>
 </section>`;
+};
 
-const nav = `<nav><a href="/">Strona główna</a> · ${SERVICES.map((s) => `<a href="/${s.slug}">${s.name}</a>`).join(" · ")}</nav>`;
+const faqHtml = (faq: readonly FAQItem[], lang: Lang) =>
+  `<section><h2>${LABELS[lang].faq}</h2>${faq.map((f) => `<h3>${esc(f.title)}</h3><p>${esc(f.answer)}</p>`).join("")}</section>`;
 
 const STYLE = `<style>#seo-static{max-width:860px;margin:0 auto;padding:48px 20px;font-family:Manrope,system-ui,sans-serif;color:#d6d3d1;background:#000;line-height:1.6}#seo-static h1,#seo-static h2,#seo-static h3{color:#fafaf9;line-height:1.25}#seo-static a{color:#f59e0b}#seo-static table{border-collapse:collapse;margin:8px 0 16px}#seo-static td,#seo-static th{border-bottom:1px solid #292524;padding:6px 14px 6px 0;text-align:left}</style>`;
 
 /* ============================== JSON-LD ============================== */
 
-const business = {
+const AREA_SERVED = [
+  { "@type": "City", name: "Warszawa" },
+  { "@type": "Country", name: "Polska" },
+];
+
+const priceSpec = (id: OfferId) => ({
+  "@type": isPerEvent(id) ? "PriceSpecification" : "UnitPriceSpecification",
+  priceCurrency: "PLN",
+  minPrice: minPrice(id),
+  maxPrice: maxPrice(id),
+  ...(isPerEvent(id) ? {} : { unitText: "osoba" }),
+});
+
+const OFFER_PAGES: Record<OfferId, PageId> = {
+  live: "live",
+  masterclass: "masterclass",
+  omakase: "omakase",
+  wedding: "wedding",
+};
+
+// Organization, a nie lokal gastronomiczny: firma nie ma restauracji, pracuje u klienta.
+const organization = {
   "@type": "Organization",
   "@id": `${SITE}/#organization`,
   name: "Event Chef",
   alternateName: "Event Chef — sushi na żywo",
-  description: HOME.description,
+  description: PAGES.home.pl.description,
   url: SITE,
-  image: OG_IMAGE,
   logo: `${SITE}/apple-touch-icon.png`,
+  image: OG_IMAGE,
   telephone: PHONE_RAW,
   email: EMAIL,
   founder: { "@type": "Person", name: "Aleksander Paluch", jobTitle: "Szef kuchni i właściciel" },
   address: { "@type": "PostalAddress", addressLocality: "Warszawa", addressCountry: "PL" },
-  areaServed: [
-    { "@type": "City", name: "Warszawa" },
-    { "@type": "Country", name: "Polska" },
-  ],
+  areaServed: AREA_SERVED,
   knowsLanguage: ["pl", "en"],
   sameAs: [INSTAGRAM, FACEBOOK],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Oferta Event Chef",
-    itemListElement: [
-      ...SERVICES.map((s) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: `${s.name} — ${s.callout}`, url: `${SITE}/${s.slug}` },
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          priceCurrency: "PLN",
-          minPrice: minPrice(s.tiers),
-          maxPrice: maxPrice(s.tiers),
-          unitText: "osoba",
-        },
-      })),
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Sushi na wesele — catering weselny" },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "PLN",
-          minPrice: minPrice(WEDDING.tiers),
-          maxPrice: maxPrice(WEDDING.tiers),
-        },
+    itemListElement: OfferTranslations.pl.offers.map((o) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: `${o.title} — ${o.callout}`,
+        url: absoluteUrl(PAGES[OFFER_PAGES[o.id]].pl.path),
       },
-    ],
+      priceSpecification: priceSpec(o.id),
+    })),
   },
 };
 
-const website = { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Event Chef", inLanguage: "pl-PL" };
+const website = {
+  "@type": "WebSite",
+  "@id": `${SITE}/#website`,
+  url: SITE,
+  name: "Event Chef",
+  inLanguage: ["pl", "en"],
+  publisher: { "@id": organization["@id"] },
+};
 
-function jsonLd(page: Service | null) {
-  const graph: object[] = [business, website];
-  if (page) {
+function jsonLd(id: PageId, lang: Lang, meta: PageMeta) {
+  const graph: object[] = [organization, website];
+  const offerId = isOfferPage(id) ? id : isServicePage(id) ? SERVICE_PAGES[id].prices[0] : undefined;
+  const faq = isOfferPage(id) ? faqData[id][lang] : isServicePage(id) ? SERVICE_PAGES[id].faq : [];
+
+  if (offerId) {
     graph.push({
       "@type": "Service",
-      name: `${page.name} — ${page.callout}`,
-      description: page.lead,
-      url: `${SITE}/${page.slug}`,
-      provider: { "@id": `${SITE}/#organization` },
-      areaServed: business.areaServed,
+      name: meta.h1,
+      description: meta.lead,
+      url: absoluteUrl(meta.path),
+      provider: { "@id": organization["@id"] },
+      areaServed: AREA_SERVED,
       offers: {
         "@type": "Offer",
         priceCurrency: "PLN",
-        price: minPrice(page.tiers),
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          priceCurrency: "PLN",
-          minPrice: minPrice(page.tiers),
-          maxPrice: maxPrice(page.tiers),
-          unitText: "osoba",
-        },
+        price: minPrice(offerId),
+        priceSpecification: priceSpec(offerId),
       },
     });
+  }
+  if (faq.length) {
     graph.push({
       "@type": "FAQPage",
-      mainEntity: page.faq.map((f) => ({
+      inLanguage: lang,
+      mainEntity: faq.map((f) => ({
         "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
+        name: f.title,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
       })),
     });
   }
@@ -282,72 +262,133 @@ function jsonLd(page: Service | null) {
 
 /* ============================== TREŚĆ PODSTRON ============================== */
 
-function homeBody() {
-  return `<main id="seo-static">${nav}
-<h1>${esc(HOME.h1)}</h1>
-<p>${esc(HOME.lead)}</p>
-<p><strong>Wesela • Eventy firmowe • Prywatne kolacje</strong> — ${esc(AREA)}.</p>
-<section><h2>Nasza oferta</h2>
-${SERVICES.map((s) => `<h3><a href="/${s.slug}">${s.name}</a> — ${esc(s.callout)}</h3><p>${esc(s.lead)}</p><p>Cena: od ${zl(minPrice(s.tiers))} / os.</p>`).join("\n")}
-<h3>${WEDDING.name} — ${esc(WEDDING.callout)}</h3>${list(WEDDING.includes)}<p>Cena: od ${zl(minPrice(WEDDING.tiers))} za wydarzenie.</p>
+function homeBody(lang: Lang, meta: PageMeta) {
+  const t = LABELS[lang];
+  const offers = OfferTranslations[lang];
+  const about = AboutTranslations[lang];
+  const years = about.stats[2];
+  const services = SERVICE_PAGE_IDS.map((id) => link(id, lang)).filter(Boolean);
+  return `<h1>${esc(meta.h1)}</h1>
+<p>${esc(meta.lead)}</p>
+<p>${t.areaLabel}: ${t.area}.</p>
+<section><h2>${t.offer}</h2>
+${offers.offers
+  .map((o) => {
+    const page = PAGES[OFFER_PAGES[o.id]][lang];
+    const name = page ? `<a href="${page.path}">${esc(o.title)}</a>` : esc(o.title);
+    return `<h3>${name} — ${esc(o.callout)}</h3>${page ? `<p>${esc(page.lead)}</p>` : ""}${list(o.features)}<p>${t.from(money(minPrice(o.id), lang), isPerEvent(o.id))}</p>`;
+  })
+  .join("\n")}
 </section>
-<section><h2>O nas</h2><p>${esc(HOME.about)}</p></section>
-<section><h2>Cennik</h2>
-<p>Ceny mają charakter orientacyjny i mogą się różnić w zależności od lokalizacji, liczby gości oraz indywidualnych ustaleń.</p>
-${SERVICES.map((s) => `<h3>${s.name} — ${esc(s.callout)}</h3>${priceTable(s.tiers, " / os.")}`).join("\n")}
-<h3>${WEDDING.name} — ${esc(WEDDING.callout)}</h3>${priceTable(WEDDING.tiers, " / wydarzenie")}
-</section>
-${contactHtml}
-</main>`;
+${services.length ? `<section><h2>${t.more}</h2><ul>${services.map((s) => `<li>${s}</li>`).join("")}</ul></section>` : ""}
+<section><h2>${esc(about.eyebrow)}</h2><p>${esc(about.description)} ${esc(years.label)}: ${years.num}+ ${lang === "pl" ? "lat" : "years"}.</p></section>
+<section><h2>${esc(offers.heading)}</h2><p>${esc(offers.description)}</p>
+${offers.offers.map((o) => `<h3>${esc(o.title)} — ${esc(o.callout)}</h3>${priceTable(o.id, lang)}`).join("\n")}
+</section>`;
 }
 
-function serviceBody(s: Service) {
-  return `<main id="seo-static">${nav}
-<h1>${esc(s.h1)}</h1>
-<p>${esc(s.lead)}</p>
-<p>Obszar działania: ${esc(AREA)}.</p>
-<section><h2>Jak to wygląda</h2><ul>${s.process.map((p) => `<li>${esc(p.label)} — ${esc(p.time)}</li>`).join("")}</ul></section>
-<section><h2>Organizacja</h2>${list(s.organization)}</section>
-<section><h2>Dla kogo</h2><h3>Dla firm</h3>${list(s.forCompanies)}<h3>Dla osób prywatnych</h3>${list(s.forPrivate)}</section>
-<section><h2>Przykładowe menu</h2>${list(s.menu)}</section>
-<section><h2>Cennik — ${s.name}</h2><p>W cenie: ${s.includes.map(esc).join(", ")}.</p>${priceTable(s.tiers, " / os.")}
-<p>Ceny mają charakter orientacyjny i mogą się różnić w zależności od lokalizacji, liczby gości oraz indywidualnych ustaleń.</p></section>
-<section><h2>Najczęściej zadawane pytania</h2>${s.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}</section>
-${contactHtml}
-</main>`;
+function offerBody(id: OfferPageId, lang: Lang, meta: PageMeta) {
+  const t = LABELS[lang];
+  const c = OFFER_CONTENT[id][lang];
+  const { cards, access } = StickyCardsTranslations[lang];
+  const offers = OfferTranslations[lang];
+  return `<h1>${esc(meta.h1)}</h1>
+<p>${esc(meta.lead)}</p>
+<section><h2>${cards.process}</h2><ul>${c.cardsProcess.map((p) => `<li>${esc(p.label)} — ${esc(p.time)}</li>`).join("")}</ul></section>
+<section><h2>${cards.organization}</h2>${list(c.organization)}</section>
+<section><h2>${esc(cards.forWho)}</h2><h3>${esc(c.chipsTitle)}</h3>${list(c.chips)}<h3>${esc(c.secondaryChipsTitle)}</h3>${list(c.secondaryChips)}</section>
+<section><h2>${t.sampleMenu}</h2>${list(c.menu)}</section>
+<section><h2>${cards.access}</h2><p>${access.city}: ${access.cityLabel}. ${access.country}: ${access.countryLabel}.</p></section>
+<section><h2>${esc(offers.heading)}</h2><p>${t.included}: ${offerText(id, lang).features.map(esc).join(", ")}.</p>${priceTable(id, lang)}
+<p>${esc(offers.description)}</p></section>
+${faqHtml(faqData[id][lang], lang)}`;
 }
 
-/* ============================== PLUGIN ============================== */
+function serviceBody(id: ServicePageId, meta: PageMeta) {
+  const page = SERVICE_PAGES[id];
+  const offers = OfferTranslations.pl;
+  return `<h1>${esc(meta.h1)}</h1>
+<p>${esc(meta.lead)}</p>
+${page.sections.map((s) => `<section><h2>${esc(s.title)}</h2>${s.text ? `<p>${esc(s.text)}</p>` : ""}${s.items ? list(s.items) : ""}</section>`).join("\n")}
+<section><h2>${esc(offers.heading)}</h2>${page.prices.map((p) => priceTable(p, "pl")).join("")}<p>${esc(offers.description)}</p></section>
+<section><h2>${LABELS.pl.seeAlso}</h2><ul>${page.related.map((r) => `<li>${link(r.page, "pl", r.text)}</li>`).join("")}</ul></section>
+${faqHtml(page.faq, "pl")}`;
+}
 
-function headTags(title: string, description: string, url: string) {
+function body(id: PageId, lang: Lang, meta: PageMeta) {
+  const content = isOfferPage(id)
+    ? offerBody(id, lang, meta)
+    : isServicePage(id)
+      ? serviceBody(id, meta)
+      : homeBody(lang, meta);
+  return `<main id="seo-static">${navHtml(lang)}\n${content}\n${contactHtml(lang)}\n</main>`;
+}
+
+/* ============================== <head> ============================== */
+
+function headTags(id: PageId, lang: Lang, meta: PageMeta) {
+  const url = absoluteUrl(meta.path);
+  const hreflang = alternates(id)
+    .map((a) => `\n    <link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
+    .join("");
   return `
-    <link rel="canonical" href="${url}" />
+    <link rel="canonical" href="${url}" />${hreflang}
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:locale" content="${LABELS[lang].locale}" />
     <meta property="og:site_name" content="Event Chef" />
-    <meta property="og:title" content="${esc(title)}" />
-    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:title" content="${esc(meta.title)}" />
+    <meta property="og:description" content="${esc(meta.description)}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:image" content="${OG_IMAGE}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${esc(title)}" />
-    <meta name="twitter:description" content="${esc(description)}" />
+    <meta name="twitter:title" content="${esc(meta.title)}" />
+    <meta name="twitter:description" content="${esc(meta.description)}" />
     <meta name="twitter:image" content="${OG_IMAGE}" />`;
 }
 
-function render(template: string, title: string, description: string, url: string, body: string, ld: string) {
-  let html = template
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
-    .replace(/<meta\s+name="description"[\s\S]*?\/>/, `<meta name="description" content="${esc(description)}" />`)
-    .replace("</head>", `${headTags(title, description, url)}\n    ${ld}\n    ${STYLE}\n  </head>`);
-  if (!html.includes('<div id="root"></div>')) throw new Error('[seo-prerender] Nie znaleziono <div id="root"></div> w index.html');
-  html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
-  return html;
+type HeroFiles = Map<string, { width: number; url: string }[]>;
+
+/** Zdjęcie główne pobiera się od razu, bez czekania na JavaScript. */
+function heroPreload(id: PageId, files: HeroFiles) {
+  const { desktop, mobile } = PAGES[id].hero;
+  const tag = (name: string, media: string, sizes: string) => {
+    const variants = files.get(name);
+    if (!variants) throw new Error(`[seo-prerender] Brak zdjęcia src/assets/hero/${name}-*.webp`);
+    const srcset = variants.map((v) => `${v.url} ${v.width}w`).join(", ");
+    return `\n    <link rel="preload" as="image" type="image/webp" media="${media}" imagesrcset="${srcset}" imagesizes="${sizes}" fetchpriority="high" />`;
+  };
+  return (
+    tag(desktop, DESKTOP_QUERY, DESKTOP_SIZES) +
+    tag(mobile ?? desktop, `not all and ${DESKTOP_QUERY}`, mobileSizes(Boolean(mobile)))
+  );
 }
+
+function render(template: string, id: PageId, lang: Lang, meta: PageMeta, files: HeroFiles) {
+  if (!template.includes('<div id="root"></div>'))
+    throw new Error('[seo-prerender] Nie znaleziono <div id="root"></div> w index.html');
+  return template
+    .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(meta.title)}</title>${heroPreload(id, files)}`)
+    .replace(/<meta\s+name="description"[\s\S]*?\/>/, () => `<meta name="description" content="${esc(meta.description)}" />`)
+    .replace("</head>", () => `${headTags(id, lang, meta)}\n    ${jsonLd(id, lang, meta)}\n    ${STYLE}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body(id, lang, meta)}</div>`);
+}
+
+function sitemap(pages: { id: PageId; meta: PageMeta }[]) {
+  const urls = pages.map(({ id, meta }) => {
+    const links = alternates(id)
+      .map((a) => `\n    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`)
+      .join("");
+    return `  <url>\n    <loc>${absoluteUrl(meta.path)}</loc>\n    <lastmod>${LAST_MODIFIED}</lastmod>${links}\n  </url>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
+}
+
+/* ============================== PLUGIN ============================== */
 
 export function seoPrerender(): Plugin {
   let config: ResolvedConfig;
@@ -357,23 +398,41 @@ export function seoPrerender(): Plugin {
     configResolved(c) {
       config = c;
     },
-    writeBundle() {
+    writeBundle(_, bundle) {
       const outDir = path.resolve(config.root, config.build.outDir);
       const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
 
-      fs.writeFileSync(
-        path.join(outDir, "index.html"),
-        render(template, HOME.title, HOME.description, `${SITE}/`, homeBody(), jsonLd(null)),
-      );
-      for (const s of SERVICES) {
-        const dir = path.join(outDir, s.slug);
-        fs.mkdirSync(dir, { recursive: true });
-        fs.writeFileSync(
-          path.join(dir, "index.html"),
-          render(template, s.title, s.description, `${SITE}/${s.slug}`, serviceBody(s), jsonLd(s)),
-        );
+      const heroFiles: HeroFiles = new Map();
+      for (const file of Object.values(bundle)) {
+        if (file.type !== "asset") continue;
+        const match = file.originalFileNames[0]?.match(/assets\/hero\/(.+)-(\d+)\.webp$/);
+        if (!match) continue;
+        const variants = heroFiles.get(match[1]) ?? [];
+        variants.push({ width: Number(match[2]), url: `/${file.fileName}` });
+        heroFiles.set(match[1], variants.sort((a, b) => a.width - b.width));
       }
-      config.logger.info(`\n[seo-prerender] Gotowe: /, ${SERVICES.map((s) => "/" + s.slug).join(", ")}`);
+
+      const pages = PAGE_IDS.flatMap((id) =>
+        (["pl", "en"] as const).flatMap((lang) => {
+          const meta = PAGES[id][lang];
+          return meta ? [{ id, lang, meta }] : [];
+        }),
+      );
+      for (const { id, lang, meta } of pages) {
+        const dir = path.join(outDir, meta.path);
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, "index.html"), render(template, id, lang, meta, heroFiles));
+      }
+      fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap(pages));
+
+      // Adres bez reguły w vercel.json pokazałby Google stronę główną zamiast podstrony.
+      const { rewrites } = JSON.parse(fs.readFileSync(path.join(config.root, "vercel.json"), "utf8"));
+      const missing = pages
+        .map((p) => p.meta.path)
+        .filter((p) => p !== "/" && !rewrites.some((r: { source: string }) => r.source === p));
+      if (missing.length) throw new Error(`[seo-prerender] Dopisz do vercel.json: ${missing.join(", ")}`);
+
+      config.logger.info(`\n[seo-prerender] Gotowe: ${pages.map((p) => p.meta.path).join(", ")}, /sitemap.xml`);
     },
   };
 }

@@ -17,7 +17,7 @@ export const IntroTranslations = {
         title: "Live Cooking",
         description:
           "Sushi preparation show performed directly in front of your guests. Flavour, interaction and entertainment all in one.",
-        href: "/live",
+        href: "/en/live",
       },
       {
         id: 2,
@@ -25,7 +25,7 @@ export const IntroTranslations = {
         title: "Masterclass",
         description:
           "Guests craft their own sushi under the chef's guidance. Perfect for team building — engaging and full of fun.",
-        href: "/masterclass",
+        href: "/en/masterclass",
       },
       {
         id: 3,
@@ -33,7 +33,7 @@ export const IntroTranslations = {
         title: "Omakase",
         description:
           "An  experience where you put yourself in the chef's hands. A carefully composed menu, uncompromising quality.",
-        href: "/omakase",
+        href: "/en/omakase",
       },
     ],
   },

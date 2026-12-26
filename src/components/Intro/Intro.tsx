@@ -6,7 +6,7 @@ import omakase480 from "../../assets/photos/omakaseIntro-480.webp";
 import omakase960 from "../../assets/photos/omakaseIntro-960.webp";
 import { Button } from "../Button/Button";
 import { Motion } from "../Motion/Motion";
-import { useLanguage } from "../Translations/LanguageContext";
+import { useLanguage } from "../Translations/useLanguage";
 import { IntroTranslations } from "../Translations/IntroTranslations";
 import { Link } from "react-router-dom";
 

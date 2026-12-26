@@ -3,7 +3,7 @@ import { Motion } from "../Motion/Motion";
 import { Images } from "./Images";
 import { Form } from "./Form";
 import { type RepresentType } from "./types";
-import { useLanguage } from "../Translations/LanguageContext";
+import { useLanguage } from "../Translations/useLanguage";
 import { ContactFormTranslations } from "../Translations/ContactFormTranslations";
 
 

@@ -6,9 +6,9 @@ import { Offer } from "../components/Offer/Offer";
 import { smoothScrollTo } from "../components/helpers";
 import { Footer } from "../components/Footer/Footer";
 import { AboutSection } from "../components/AboutUs/AboutUs";
-import { useLanguage } from "../components/Translations/LanguageContext";
+import { useLanguage } from "../components/Translations/useLanguage";
 import { HeroTranslations } from "../components/Translations/HeroTranslations";
-
+import { PAGES } from "../data/pages";
 
 export default function HomePage() {
   const { lang } = useLanguage();
@@ -41,7 +41,8 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        image="home"
+        image={PAGES.home.hero.desktop}
+        mobileImage={PAGES.home.hero.mobile}
         alt={lang === "pl" ? "Szef kuchni przygotowuje sushi na żywo przy stanowisku" : "Chef preparing sushi live at the station"}
         eyebrow={t.eyebrow}
         heading={heading[lang]}

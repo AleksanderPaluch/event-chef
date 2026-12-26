@@ -2,10 +2,10 @@ import { FAQ } from "../components/FAQ/FAQ";
 import { Footer } from "../components/Footer/Footer";
 import { Hero } from "../components/Hero/Hero";
 import { StickyCards } from "../components/StickyCards/StickyCards";
-import { useFAQ } from "../components/Translations/FaqTranslations.ts";
-import { useLanguage } from "../components/Translations/LanguageContext";
-import { OmakaseTranslations } from "../components/Translations/OmakaseTranslations.ts";
-
+import { useFAQ } from "../components/Translations/FaqTranslations";
+import { useLanguage } from "../components/Translations/useLanguage";
+import { OmakaseTranslations } from "../components/Translations/OmakaseTranslations";
+import { PAGES } from "../data/pages";
 
 export default function OmakasePage() {
   const { lang } = useLanguage();
@@ -31,7 +31,8 @@ export default function OmakasePage() {
   return (
     <>
       <Hero
-        image="omakase"
+        image={PAGES.omakase.hero.desktop}
+        mobileImage={PAGES.omakase.hero.mobile}
         alt={lang === "pl" ? "Szef kuchni przy stole z sushi podczas prywatnej kolacji" : "Chef at a sushi table during a private dinner"}
         eyebrow={t.eyebrow}
         heading={heading[lang]}

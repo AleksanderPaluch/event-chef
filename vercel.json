@@ -3,6 +3,14 @@
     { "source": "/live", "destination": "/live/index.html" },
     { "source": "/masterclass", "destination": "/masterclass/index.html" },
     { "source": "/omakase", "destination": "/omakase/index.html" },
+    { "source": "/sushi-catering-warszawa", "destination": "/sushi-catering-warszawa/index.html" },
+    { "source": "/sushi-na-event-firmowy", "destination": "/sushi-na-event-firmowy/index.html" },
+    { "source": "/warsztaty-sushi-dla-firm", "destination": "/warsztaty-sushi-dla-firm/index.html" },
+    { "source": "/sushi-na-wesele", "destination": "/sushi-na-wesele/index.html" },
+    { "source": "/en", "destination": "/en/index.html" },
+    { "source": "/en/live", "destination": "/en/live/index.html" },
+    { "source": "/en/masterclass", "destination": "/en/masterclass/index.html" },
+    { "source": "/en/omakase", "destination": "/en/omakase/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

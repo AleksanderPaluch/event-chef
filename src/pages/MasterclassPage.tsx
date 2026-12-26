@@ -4,8 +4,9 @@ import { Hero } from "../components/Hero/Hero";
 import { StickyCards } from "../components/StickyCards/StickyCards";
 import { useFAQ } from "../components/Translations/FaqTranslations";
 
-import { useLanguage } from "../components/Translations/LanguageContext";
+import { useLanguage } from "../components/Translations/useLanguage";
 import { MasterclassTranslations } from "../components/Translations/MasterclassTranslations";
+import { PAGES } from "../data/pages";
 
 export default function MasterclassPage() {
   const { lang } = useLanguage();
@@ -30,8 +31,8 @@ export default function MasterclassPage() {
   return (
     <>
       <Hero
-        image="masterclass"
-        mobileImage="masterclass-mobile"
+        image={PAGES.masterclass.hero.desktop}
+        mobileImage={PAGES.masterclass.hero.mobile}
         alt={lang === "pl" ? "Zwijanie rolki sushi na macie podczas warsztatów" : "Rolling sushi on a bamboo mat during a workshop"}
         eyebrow={t.eyebrow}
         heading={heading[lang]}

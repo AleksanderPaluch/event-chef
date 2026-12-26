@@ -3,7 +3,7 @@ import { TfiLineDouble } from "react-icons/tfi";
 import { FiX, FiSun, FiMoon } from "react-icons/fi";
 import React from "react";
 import { NavLink } from "./NavLink";
-import { useLanguage } from "../Translations/LanguageContext";
+import { useLanguage } from "../Translations/useLanguage";
 import { useTheme } from "../../hooks/useTheme";
 import { NavTranslations } from "../Translations/NavTranslations";
 

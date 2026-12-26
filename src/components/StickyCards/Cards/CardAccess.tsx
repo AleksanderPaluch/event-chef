@@ -1,4 +1,4 @@
-import { useLanguage } from "../../Translations/LanguageContext";
+import { useLanguage } from "../../Translations/useLanguage";
 import { StickyCardsTranslations } from "../../Translations/StickyCardsTranslations";
 
 export const CardAccess = () => {

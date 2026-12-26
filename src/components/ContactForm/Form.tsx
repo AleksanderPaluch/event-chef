@@ -7,7 +7,7 @@ import { RepresentationSelector } from "./RepresentationSelector";
 import { DateField } from "./Calendar/DateField";
 import { EventSelector } from "./Calendar/EventSelector";
 import SubmitButton from "../Button/SubmitButton";
-import { useLanguage } from "../Translations/LanguageContext";
+import { useLanguage } from "../Translations/useLanguage";
 import { type RepresentType, type SubmitStatus, type FormValues } from "./types";
 
 const BASE_TRANSITION = { duration: 0.4, ease: easeInOut };

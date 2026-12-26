@@ -7,7 +7,7 @@ import {
 } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
 import { useLocation, useNavigate } from "react-router-dom";
-import { smoothScrollTo } from "../helpers";
+import { goToSection } from "../helpers";
 
 const SPRING_OPTIONS = {
   mass: 1.5,
@@ -46,8 +46,7 @@ export const Button: React.FC<ButtonProps> = ({
     onClick?.();
     if (href) { navigate(href); return; }
     const sectionId = order ? "contact" : "offer";
-    if (pathname === "/") smoothScrollTo(sectionId);
-    else navigate(`/#${sectionId}`);
+    goToSection(sectionId, pathname, navigate);
   };
 
 if (variant === "page") {

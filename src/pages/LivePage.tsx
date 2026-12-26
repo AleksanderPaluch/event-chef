@@ -3,8 +3,9 @@ import { Footer } from "../components/Footer/Footer";
 import { Hero } from "../components/Hero/Hero";
 import { StickyCards } from "../components/StickyCards/StickyCards";
 import { useFAQ } from "../components/Translations/FaqTranslations";
-import { useLanguage } from "../components/Translations/LanguageContext";
+import { useLanguage } from "../components/Translations/useLanguage";
 import { LiveTranslations } from "../components/Translations/LiveTranslations";
+import { PAGES } from "../data/pages";
 
 export default function LivePage() {
   const { lang } = useLanguage();
@@ -33,8 +34,8 @@ export default function LivePage() {
   return (
     <>
       <Hero
-        image="live"
-        mobileImage="live-mobile"
+        image={PAGES.live.hero.desktop}
+        mobileImage={PAGES.live.hero.mobile}
         alt={lang === "pl" ? "Stanowisko live cooking z sushi na wydarzeniu" : "Live cooking sushi station at an event"}
         eyebrow={t.eyebrow}
         heading={heading[lang]}

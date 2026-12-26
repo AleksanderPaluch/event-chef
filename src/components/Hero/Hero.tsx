@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useSyncExternalStore } from "react";
 import { Button } from "../Button/Button";
 import { HeroTranslations } from "../Translations/HeroTranslations";
-import { useLanguage } from "../Translations/LanguageContext";
+import { useLanguage } from "../Translations/useLanguage";
 import { DESKTOP_QUERY, DESKTOP_SIZES, mobileSizes } from "../../data/heroSizes";
 import { heroSource } from "./heroImages";
 

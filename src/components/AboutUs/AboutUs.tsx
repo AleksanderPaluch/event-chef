@@ -4,7 +4,7 @@ import { MdStar, MdStarHalf, MdStarBorder } from "react-icons/md";
 import { FcGoogle } from "react-icons/fc";
 import { Motion } from "../Motion/Motion";
 import { getRelativeDatePL } from "./helpers";
-import { useLanguage } from "../Translations/LanguageContext";
+import { useLanguage } from "../Translations/useLanguage";
 import { AboutTranslations } from "../Translations/AboutTranslations";
 
 

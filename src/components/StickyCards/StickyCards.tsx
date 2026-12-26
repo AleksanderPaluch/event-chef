@@ -14,7 +14,7 @@ import { CardMenu } from "./Cards/CardMenu";
 import { CardOrganization } from "./Cards/CardOrganization";
 import { CardProcess } from "./Cards/CardProcess";
 import { CardAccess } from "./Cards/CardAccess";
-import { useLanguage } from "../Translations/LanguageContext";
+import { useLanguage } from "../Translations/useLanguage";
 import {
   StickyCardsTranslations,
   type StickyCardsT,
