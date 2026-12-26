@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 
+# Wyszukiwarka w ChatGPT
+User-agent: OAI-SearchBot
+Allow: /
+
+# Trenowanie modeli OpenAI
+User-agent: GPTBot
+Disallow: /
+
 Sitemap: https://eventchef.pl/sitemap.xml

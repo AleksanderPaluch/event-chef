@@ -196,13 +196,14 @@ const STYLE = `<style>#seo-static{max-width:860px;margin:0 auto;padding:48px 20p
 /* ============================== JSON-LD ============================== */
 
 const business = {
-  "@type": "FoodEstablishment",
-  "@id": `${SITE}/#business`,
+  "@type": "Organization",
+  "@id": `${SITE}/#organization`,
   name: "Event Chef",
   alternateName: "Event Chef — sushi na żywo",
   description: HOME.description,
   url: SITE,
   image: OG_IMAGE,
+  logo: `${SITE}/apple-touch-icon.png`,
   telephone: PHONE_RAW,
   email: EMAIL,
   founder: { "@type": "Person", name: "Aleksander Paluch", jobTitle: "Szef kuchni i właściciel" },
@@ -211,8 +212,6 @@ const business = {
     { "@type": "City", name: "Warszawa" },
     { "@type": "Country", name: "Polska" },
   ],
-  servesCuisine: ["Sushi", "Kuchnia japońska"],
-  priceRange: `${minOf("live")}–${PRICING.omakase["8-14"]!.premium} zł / os.`,
   knowsLanguage: ["pl", "en"],
   sameAs: [INSTAGRAM, FACEBOOK],
   hasOfferCatalog: {
@@ -254,7 +253,7 @@ function jsonLd(page: Service | null) {
       name: `${page.name} — ${page.callout}`,
       description: page.lead,
       url: `${SITE}/${page.slug}`,
-      provider: { "@id": `${SITE}/#business` },
+      provider: { "@id": `${SITE}/#organization` },
       areaServed: business.areaServed,
       offers: {
         "@type": "Offer",
