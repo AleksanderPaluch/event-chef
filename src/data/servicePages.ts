@@ -38,8 +38,8 @@ const SAMPLE_MENU = {
 export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageContent>> = {
   catering: {
     pl: {
-      eyebrow: "Sushi na żywo",
-      heading: ["Catering", "sushi", "w\u00a0Warszawie"],
+      eyebrow: "Catering sushi",
+      heading: ["Sushi", "na żywo", "w\u00a0Warszawie"],
       heroAlt: "Szef kuchni przy stanowisku cateringowym i rzędy świeżych rolek sushi",
       sections: [
         {
@@ -58,8 +58,9 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         {
           title: "Przebieg",
           items: [
-            "Około godziny: przygotowanie stanowiska",
+            "2 godziny: montaż stanowiska",
             "2–4 godziny: sushi na żywo, goście podchodzą, kiedy chcą",
+            "1 godzina: demontaż stanowiska",
           ],
         },
         {
@@ -100,8 +101,8 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       ],
     },
     en: {
-      eyebrow: "Live sushi",
-      heading: ["Sushi", "catering", "in\u00a0Warsaw"],
+      eyebrow: "Sushi catering",
+      heading: ["Sushi", "live cooking", "in\u00a0Warsaw"],
       heroAlt: "Chef at a catering station with rows of fresh sushi rolls",
       sections: [
         {
@@ -120,8 +121,9 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         {
           title: "How it goes",
           items: [
-            "About an hour: setting up the station",
+            "2 hours: setting up the station",
             "2–4 hours: live sushi, guests come up whenever they like",
+            "1 hour: taking the station down",
           ],
         },
         {
@@ -182,8 +184,9 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
           title: "Co to oznacza dla organizatora",
           text: "Przyjeżdżamy, rozstawiamy się i obsługujemy stanowisko od początku do końca.",
           items: [
-            "Około godziny na przygotowanie stanowiska",
+            "2 godziny na montaż stanowiska",
             "2–4 godziny serwowania sushi",
+            "1 godzina na demontaż",
             "Nie podłączamy się do wody ani prądu, więc stanowisko może stanąć w dowolnym miejscu",
             "Obsługa po polsku i po angielsku",
           ],
@@ -213,7 +216,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       related: [
         { page: "workshops", text: "Warsztaty sushi na integrację zespołu" },
         { page: "omakase", text: "Omakase na kolację biznesową" },
-        { page: "catering", text: "Catering sushi na przyjęcie prywatne" },
+        { page: "catering", text: "Sushi na żywo na przyjęcie prywatne" },
       ],
     },
     en: {
@@ -234,8 +237,9 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
           title: "What it means for the organiser",
           text: "We arrive, set up and run the station from start to finish.",
           items: [
-            "About an hour to set up the station",
+            "2 hours to set up the station",
             "2–4 hours of serving sushi",
+            "1 hour to take it down",
             "We don't connect to water or power, so the station can stand anywhere",
             "Service in Polish and English",
           ],
@@ -265,7 +269,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       related: [
         { page: "workshops", text: "A sushi workshop for team building" },
         { page: "omakase", text: "Omakase for a business dinner" },
-        { page: "catering", text: "Sushi catering for a private party" },
+        { page: "catering", text: "Sushi live cooking for a private party" },
       ],
     },
   },
@@ -325,7 +329,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       ],
       related: [
         { page: "corporate", text: "Sushi dla firm: stanowisko na żywo" },
-        { page: "catering", text: "Catering sushi w Warszawie" },
+        { page: "catering", text: "Sushi na żywo: catering w Warszawie" },
         { page: "omakase", text: "Kolacja omakase z szefem kuchni" },
       ],
     },
@@ -383,7 +387,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       ],
       related: [
         { page: "corporate", text: "Sushi for companies: a live station" },
-        { page: "catering", text: "Sushi catering in Warsaw" },
+        { page: "catering", text: "Sushi live cooking: catering in Warsaw" },
         { page: "omakase", text: "Omakase dinner with the chef" },
       ],
     },
@@ -429,7 +433,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         },
         {
           title: "Ile trwa serwowanie sushi?",
-          answer: "Stanowisko live działa zwykle 2–4 godziny. Wcześniej potrzebujemy około godziny na przygotowanie.",
+          answer: "Stanowisko live działa zwykle 2–4 godziny. Wcześniej potrzebujemy 2 godzin na montaż, a po zakończeniu godziny na demontaż.",
         },
         { title: "Czy dojeżdżacie poza Warszawę?", answer: TRAVEL.pl },
         {
@@ -438,7 +442,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         },
       ],
       related: [
-        { page: "catering", text: "Catering sushi, np. na wieczór panieński" },
+        { page: "catering", text: "Sushi na żywo, np. na wieczór panieński" },
         { page: "omakase", text: "Kolacja omakase, np. na zaręczyny" },
         { page: "workshops", text: "Warsztaty sushi dla grup" },
       ],
@@ -482,7 +486,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         },
         {
           title: "How long is sushi served?",
-          answer: "A live station usually runs for 2–4 hours. We need about an hour to set up beforehand.",
+          answer: "A live station usually runs for 2–4 hours. We need 2 hours to set up beforehand and an hour to take it down afterwards.",
         },
         { title: "Do you travel outside Warsaw?", answer: TRAVEL.en },
         {
@@ -491,7 +495,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         },
       ],
       related: [
-        { page: "catering", text: "Sushi catering, e.g. for a bachelorette party" },
+        { page: "catering", text: "Sushi live cooking, e.g. for a bachelorette party" },
         { page: "omakase", text: "Omakase dinner, e.g. for an engagement" },
         { page: "workshops", text: "Sushi workshop for groups" },
       ],
@@ -551,7 +555,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         { title: "Czy dojeżdżacie poza Warszawę?", answer: TRAVEL.pl },
       ],
       related: [
-        { page: "catering", text: "Catering sushi dla większej grupy" },
+        { page: "catering", text: "Sushi na żywo dla większej grupy" },
         { page: "corporate", text: "Sushi dla firm" },
         { page: "workshops", text: "Warsztaty sushi" },
       ],
@@ -608,7 +612,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         { title: "Do you travel outside Warsaw?", answer: TRAVEL.en },
       ],
       related: [
-        { page: "catering", text: "Sushi catering for a larger group" },
+        { page: "catering", text: "Sushi live cooking for a larger group" },
         { page: "corporate", text: "Sushi for companies" },
         { page: "workshops", text: "Sushi workshop" },
       ],

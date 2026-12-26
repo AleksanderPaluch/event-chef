@@ -37,8 +37,8 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
     offers: [
       {
         id: "live",
-        title: "Sushi catering",
-        callout: "Live sushi station",
+        title: "Sushi live cooking",
+        callout: "Sushi catering",
         features: [
           "Custom menu",
           "Premium ingredients",
@@ -91,8 +91,8 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
     offers: [
       {
         id: "live",
-        title: "Catering sushi",
-        callout: "Sushi na żywo",
+        title: "Sushi na żywo",
+        callout: "Catering sushi",
         features: [
           "Indywidualne menu",
           "Produkty premium",

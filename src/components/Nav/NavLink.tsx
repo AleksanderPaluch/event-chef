@@ -43,7 +43,7 @@ export const NavLink: React.FC<NavLinkProps> = ({ text, href, type }) => {
       <a
         href={`${home}#${href}`}
         onClick={handleSectionClick}
-        className="hidden xl:block h-[40px] overflow-hidden font-semibold"
+        className="hidden xl:block whitespace-nowrap h-[40px] overflow-hidden font-semibold"
       >
         {inner}
       </a>
@@ -54,7 +54,7 @@ export const NavLink: React.FC<NavLinkProps> = ({ text, href, type }) => {
     <Link
       to={href}
       onClick={handlePageClick}
-      className="hidden xl:block h-[40px] overflow-hidden font-semibold"
+      className="hidden xl:block whitespace-nowrap h-[40px] overflow-hidden font-semibold"
     >
       {inner}
     </Link>

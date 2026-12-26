@@ -63,9 +63,11 @@ export const Intro = () => {
                 className="object-cover w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
               />
             </div>
-            <h3 className="mb-3 text-3xl font-light tracking-tight text-heading">
-              {PAGES[id][lang].label}
-            </h3>
+            <Motion>
+              <h3 className="mb-3 text-3xl font-light tracking-tight text-heading">
+                {PAGES[id][lang].label}
+              </h3>
+            </Motion>
             <p className="mb-5 text-base leading-relaxed text-body">{t.cards[id]}</p>
             <span className="underline text-heading underline-offset-4 decoration-zinc-400 dark:decoration-zinc-600 group-hover:decoration-zinc-900 dark:group-hover:decoration-zinc-100">
               {t.cta}

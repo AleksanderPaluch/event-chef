@@ -9,7 +9,8 @@ interface NavLinkData {
 
 const pageLinks = (lang: Lang): NavLinkData[] =>
   SERVICE_PAGE_IDS.map((id) => ({
-    text: PAGES[id][lang].label,
+    // W menu krócej, żeby wszystko zmieściło się w jednej linii
+    text: id === "omakase" ? "Omakase" : PAGES[id][lang].label,
     href: PAGES[id][lang].path,
     type: "page",
   }));
@@ -25,7 +26,7 @@ export const NavTranslations: Record<
       { text: "Home", href: PAGES.home.en.path, type: "page" },
       ...pageLinks("en"),
       { text: "Pricing", href: "offer", type: "section" },
-      { text: "Contact", href: "contact", type: "section" },
+      { text: "Plan your event", href: "contact", type: "section" },
     ],
   },
   pl: {
@@ -35,7 +36,7 @@ export const NavTranslations: Record<
       { text: "Home", href: PAGES.home.pl.path, type: "page" },
       ...pageLinks("pl"),
       { text: "Cennik", href: "offer", type: "section" },
-      { text: "Kontakt", href: "contact", type: "section" },
+      { text: "Zaplanuj swój event", href: "contact", type: "section" },
     ],
   },
 };

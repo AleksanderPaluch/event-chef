@@ -19,7 +19,7 @@ export const NavLeft: React.FC<NavLeftProps> = ({ setIsOpen, isOpen }) => {
   const t = NavTranslations[lang];
 
   return (
-    <div className="flex items-center gap-4 ml-auto xl:ml-0">
+    <div className="flex items-center gap-4 ml-auto xl:gap-3 2xl:gap-4 xl:ml-0">
 
       {/* Hamburger — mobile only */}
       <motion.button

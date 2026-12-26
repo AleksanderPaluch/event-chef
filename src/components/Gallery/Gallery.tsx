@@ -48,8 +48,8 @@ const PHOTOS = [
 ];
 
 const TEXT = {
-  pl: { eyebrow: "Galeria", heading: "Tak to wygląda na miejscu" },
-  en: { eyebrow: "Gallery", heading: "What it looks like on site" },
+  pl: { eyebrow: "Galeria", heading: "Zobacz nas w akcji" },
+  en: { eyebrow: "Gallery", heading: "See us in action" },
 };
 
 export const Gallery = () => {

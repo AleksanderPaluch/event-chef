@@ -50,8 +50,8 @@ export default function HomePage() {
         subtitle={t.subtitle}
       />
       <Intro />
-      <Gallery />
       <AboutSection />
+      <Gallery />
       <Offer />
       <ContactForm />
       <Footer />

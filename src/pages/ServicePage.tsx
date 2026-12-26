@@ -45,7 +45,9 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
             key={section.title}
             className="grid gap-6 pt-16 mt-16 border-t border-subtle md:grid-cols-2 md:gap-16"
           >
-            <h2 className={headingClass}>{section.title}</h2>
+            <Motion>
+              <h2 className={headingClass}>{section.title}</h2>
+            </Motion>
             <div>
               {section.text && (
                 <p className="mb-6 text-base leading-relaxed text-body">{section.text}</p>
@@ -66,7 +68,9 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
 
         <section className="grid gap-6 pt-16 mt-16 border-t border-subtle md:grid-cols-2 md:gap-16">
           <div>
-            <h2 className={headingClass}>{offers.heading}</h2>
+            <Motion>
+              <h2 className={headingClass}>{offers.heading}</h2>
+            </Motion>
             <p className="max-w-md mt-6 text-base leading-relaxed text-muted">
               {offers.description}
             </p>
@@ -79,7 +83,9 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
         </section>
 
         <section className="grid gap-6 pt-16 mt-16 border-t border-subtle md:grid-cols-2 md:gap-16">
-          <h2 className={headingClass}>{lang === "pl" ? "Zobacz też" : "See also"}</h2>
+          <Motion>
+            <h2 className={headingClass}>{lang === "pl" ? "Zobacz też" : "See also"}</h2>
+          </Motion>
           <ul className="space-y-4">
             {page.related.map((link) => (
               <li key={link.page}>
@@ -93,9 +99,10 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
             ))}
           </ul>
         </section>
+
+        <FAQ items={page.faq} />
       </main>
 
-      <FAQ items={page.faq} />
       <ContactForm />
       <Footer />
     </>
