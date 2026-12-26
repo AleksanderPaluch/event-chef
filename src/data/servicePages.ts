@@ -26,7 +26,7 @@ const TRAVEL =
 export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
   catering: {
     eyebrow: "Catering sushi",
-    heading: ["Catering", "sushi", "w Warszawie"],
+    heading: ["Catering", "sushi", "w\u00a0Warszawie"],
     heroAlt: "Stoły z sushi i szef kuchni przy stanowisku cateringowym",
     sections: [
       {
