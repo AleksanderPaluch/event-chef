@@ -1,35 +1,35 @@
 import { ReactLenis } from "lenis/react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Button } from "../Button/Button";
 import { HeroTranslations } from "../Translations/HeroTranslations";
 import { useLanguage } from "../Translations/LanguageContext";
+import { DESKTOP_QUERY, DESKTOP_SIZES, mobileSizes } from "../../data/heroSizes";
+import { heroSource } from "./heroImages";
 
 const SECTION_HEIGHT = 150;
 
 export interface HeroProps {
+  /** Nazwa zdjęcia z src/assets/hero (bez szerokości i rozszerzenia) */
   image: string;
+  alt: string;
   eyebrow?: string;
   heading: React.ReactNode;
   subtitle?: string;
   mobileImage?: string;
 }
 
-const useIsDesktop = () => {
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    setIsDesktop(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-
-  return isDesktop;
+const subscribe = (onChange: () => void) => {
+  const mq = window.matchMedia(DESKTOP_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
 };
 
-const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "image">) => {
+// Odczyt od razu przy pierwszym renderze — dzięki temu pobiera się tylko jedno zdjęcie.
+const useIsDesktop = () =>
+  useSyncExternalStore(subscribe, () => window.matchMedia(DESKTOP_QUERY).matches);
+
+const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "image" | "alt">) => {
   const { lang } = useLanguage();
   const t = HeroTranslations[lang];
 
@@ -60,15 +60,14 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "image">) =
   );
 };
 
-const HeroMobile = ({ image, mobileImage, ...contentProps }: HeroProps) => (
+const HeroMobile = ({ image, mobileImage, alt, ...contentProps }: HeroProps) => (
   <section id="home" className="relative h-[100svh] w-full">
-    <div
-      className="absolute inset-0"
-      style={{
-        backgroundImage: `url(${mobileImage || image})`,
-        backgroundSize: "cover",
-        backgroundPosition: "bottom",
-      }}
+    <img
+      {...heroSource(mobileImage || image)}
+      sizes={mobileSizes(Boolean(mobileImage))}
+      alt={alt}
+      fetchPriority="high"
+      className="absolute inset-0 object-cover object-bottom w-full h-full"
     />
     <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
     <div className="absolute inset-0 bg-black/30 dark:bg-black/40" />
@@ -76,24 +75,19 @@ const HeroMobile = ({ image, mobileImage, ...contentProps }: HeroProps) => (
   </section>
 );
 
-const CenterImage = ({ image, ...contentProps }: HeroProps) => {
+const CenterImage = ({ image, alt, ...contentProps }: HeroProps) => {
   const { scrollY } = useScroll();
-  const backgroundSize = useTransform(
-    scrollY,
-    [0, SECTION_HEIGHT + 500],
-    ["100%", "160%"]
-  );
+  const scale = useTransform(scrollY, [0, SECTION_HEIGHT + 500], [1, 1.6]);
 
   return (
     <div className="sticky top-0 h-[115svh] w-full overflow-hidden">
-      <motion.div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `url(${image})`,
-          backgroundPosition: "bottom",
-          backgroundRepeat: "no-repeat",
-          backgroundSize,
-        }}
+      <motion.img
+        {...heroSource(image)}
+        sizes={DESKTOP_SIZES}
+        alt={alt}
+        fetchPriority="high"
+        className="absolute bottom-0 left-0 w-full h-auto origin-bottom"
+        style={{ scale }}
       />
       <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
       <HeroContent {...contentProps} />

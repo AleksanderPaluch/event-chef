@@ -1,5 +1,3 @@
-import liveImage from "../assets/555.png";
-import liveMobileImage from "../assets/live5.png";
 import { FAQ } from "../components/FAQ/FAQ";
 import { Footer } from "../components/Footer/Footer";
 import { Hero } from "../components/Hero/Hero";
@@ -35,8 +33,9 @@ export default function LivePage() {
   return (
     <>
       <Hero
-        image={liveImage}
-        mobileImage={liveMobileImage}
+        image="live"
+        mobileImage="live-mobile"
+        alt={lang === "pl" ? "Stanowisko live cooking z sushi na wydarzeniu" : "Live cooking sushi station at an event"}
         eyebrow={t.eyebrow}
         heading={heading[lang]}
         subtitle={t.subtitle}

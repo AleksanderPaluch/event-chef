@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
-import LiveImage from "../../assets/liveIntro.jpeg";
-import MasterclassImage from "../../assets/masterclassIntro.avif";
-import OmakaseImage from "../../assets/omakaseIntro.jpg";
+import live480 from "../../assets/photos/liveIntro-480.webp";
+import live960 from "../../assets/photos/liveIntro-960.webp";
+import masterclass480 from "../../assets/masterclassIntro.avif";
+import omakase480 from "../../assets/photos/omakaseIntro-480.webp";
+import omakase960 from "../../assets/photos/omakaseIntro-960.webp";
 import { Button } from "../Button/Button";
 import { Motion } from "../Motion/Motion";
 import { useLanguage } from "../Translations/LanguageContext";
@@ -9,7 +11,11 @@ import { IntroTranslations } from "../Translations/IntroTranslations";
 import { Link } from "react-router-dom";
 
 
-const images = [LiveImage, MasterclassImage, OmakaseImage];
+const images = [
+  { src: live960, srcSet: `${live480} 480w, ${live960} 960w` },
+  { src: masterclass480 },
+  { src: omakase960, srcSet: `${omakase480} 480w, ${omakase960} 960w` },
+];
 
 export const Intro = () => {
   const { lang } = useLanguage();
@@ -59,10 +65,11 @@ export const Intro = () => {
             <div className="relative overflow-hidden aspect-[3/4] mb-6 rounded-lg">
               <Link to={feature.href} className="block w-full h-full">
                 <motion.img
-                  src={images[index]}
-                  alt={feature.title}
-                  loading="eager"
-                  decoding="sync"
+                  {...images[index]}
+                  sizes="(min-width: 768px) 400px, 100vw"
+                  alt={`${feature.title} — ${feature.callout}`}
+                  loading="lazy"
+                  decoding="async"
                   className="object-cover w-full h-full"
                   whileHover={{ scale: 1.1 }}
                   transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}

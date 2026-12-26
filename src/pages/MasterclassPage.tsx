@@ -1,5 +1,3 @@
-import masterclassImage from "../assets/masterclass2.png";
-import masterclassMobileImage from "../assets/masterclass-mobile.png";
 import { FAQ } from "../components/FAQ/FAQ";
 import { Footer } from "../components/Footer/Footer";
 import { Hero } from "../components/Hero/Hero";
@@ -32,8 +30,9 @@ export default function MasterclassPage() {
   return (
     <>
       <Hero
-        image={masterclassImage}
-        mobileImage={masterclassMobileImage}
+        image="masterclass"
+        mobileImage="masterclass-mobile"
+        alt={lang === "pl" ? "Zwijanie rolki sushi na macie podczas warsztatów" : "Rolling sushi on a bamboo mat during a workshop"}
         eyebrow={t.eyebrow}
         heading={heading[lang]}
       />

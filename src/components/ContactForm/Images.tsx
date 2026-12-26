@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import homeSushi from "../../assets/home_sushi.jpg";
-import officeSushi from "../../assets/office_sushi.jpg";
+import homeSushi from "../../assets/photos/home_sushi-1080.webp";
+import officeSushi from "../../assets/photos/office_sushi-1080.webp";
 import { type RepresentType } from "./types";
 
 export const Images = ({ selected }: { selected: RepresentType }) => (

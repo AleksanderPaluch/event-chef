@@ -4,7 +4,6 @@ import { Hero } from "../components/Hero/Hero";
 import { Intro } from "../components/Intro/Intro";
 import { Offer } from "../components/Offer/Offer";
 import { smoothScrollTo } from "../components/helpers";
-import heroImage from "../assets/hero.png";
 import { Footer } from "../components/Footer/Footer";
 import { AboutSection } from "../components/AboutUs/AboutUs";
 import { useLanguage } from "../components/Translations/LanguageContext";
@@ -42,7 +41,8 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        image={heroImage}
+        image="home"
+        alt={lang === "pl" ? "Szef kuchni przygotowuje sushi na żywo przy stanowisku" : "Chef preparing sushi live at the station"}
         eyebrow={t.eyebrow}
         heading={heading[lang]}
         subtitle={t.subtitle}

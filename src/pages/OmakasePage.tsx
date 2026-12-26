@@ -1,4 +1,3 @@
-import omakaseImage from "../assets/omakase.png";
 import { FAQ } from "../components/FAQ/FAQ";
 import { Footer } from "../components/Footer/Footer";
 import { Hero } from "../components/Hero/Hero";
@@ -32,7 +31,8 @@ export default function OmakasePage() {
   return (
     <>
       <Hero
-        image={omakaseImage}
+        image="omakase"
+        alt={lang === "pl" ? "Szef kuchni przy stole z sushi podczas prywatnej kolacji" : "Chef at a sushi table during a private dinner"}
         eyebrow={t.eyebrow}
         heading={heading[lang]}
       />
