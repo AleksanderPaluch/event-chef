@@ -22,7 +22,7 @@ interface OfferPricing {
 const people = (range: string) => ({ pl: `${range} os.`, en: `${range} ppl.` });
 const upTo = (max: number) => ({ pl: `do ${max} os.`, en: `up to ${max} ppl.` });
 
-/** Wszystkie kwoty w zł i zawsze jako „od”. */
+/** Wszystkie kwoty w zł brutto. */
 export const PRICING: Record<OfferId, OfferPricing> = {
   live: {
     per: "event",
@@ -62,7 +62,10 @@ export const minPrice = (id: OfferId) =>
 
 export const hasBasic = (id: OfferId) => PRICING[id].tiers.some((t) => t.basic !== undefined);
 
-/** np. „od 2500 zł”, „from 300 PLN per person” */
+/** Kwota w tabeli, np. „2500 zł” */
+export const formatPrice = (value: number, lang: Lang) => `${value} ${lang === "pl" ? "zł" : "PLN"}`;
+
+/** Zapowiedź ceny, np. „od 2500 zł”, „from 300 PLN per person” */
 export const fromPrice = (value: number, per: OfferPricing["per"], lang: Lang) =>
   lang === "pl"
     ? `od ${value} zł${per === "person" ? " / os." : ""}`
@@ -72,13 +75,13 @@ export const PRICE_LABELS = {
   pl: {
     guests: "Liczba gości",
     individual: "Wycena indywidualna",
-    event: "Ceny za całe wydarzenie.",
-    person: "Ceny za osobę.",
+    event: "Ceny brutto za całe wydarzenie.",
+    person: "Ceny brutto za osobę.",
   },
   en: {
     guests: "Guests",
     individual: "Individual quote",
-    event: "Prices per event.",
-    person: "Prices per person.",
+    event: "Gross prices per event.",
+    person: "Gross prices per person.",
   },
 } as const;

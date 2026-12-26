@@ -3,7 +3,6 @@ import { ContactForm } from "../components/ContactForm/ContactForm";
 import { FAQ } from "../components/FAQ/FAQ";
 import { Footer } from "../components/Footer/Footer";
 import { Hero } from "../components/Hero/Hero";
-import { Motion } from "../components/Motion/Motion";
 import { PriceTable } from "../components/PriceTable/PriceTable";
 import { OfferTranslations } from "../components/Translations/OfferTranslations";
 import { useLanguage } from "../components/Translations/useLanguage";
@@ -43,9 +42,7 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
             key={section.title}
             className="grid gap-6 border-t section-y border-subtle md:grid-cols-2 md:gap-16"
           >
-            <Motion>
-              <h2 className={headingClass}>{section.title}</h2>
-            </Motion>
+            <h2 className={headingClass}>{section.title}</h2>
             <div>
               {section.text && (
                 <p className="mb-6 text-base leading-relaxed text-body">{section.text}</p>
@@ -66,9 +63,7 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
 
         <section className="grid gap-6 border-t section-y border-subtle md:grid-cols-2 md:gap-16">
           <div>
-            <Motion>
-              <h2 className={headingClass}>{offers.heading}</h2>
-            </Motion>
+            <h2 className={headingClass}>{offers.heading}</h2>
             <p className="max-w-md mt-6 text-base leading-relaxed text-muted">
               {offers.description}
             </p>
@@ -81,9 +76,7 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
         </section>
 
         <section className="grid gap-6 border-t section-y border-subtle md:grid-cols-2 md:gap-16">
-          <Motion>
-            <h2 className={headingClass}>{lang === "pl" ? "Zobacz też" : "See also"}</h2>
-          </Motion>
+          <h2 className={headingClass}>{lang === "pl" ? "Zobacz też" : "See also"}</h2>
           <ul className="space-y-4">
             {page.related.map((link) => (
               <li key={link.page}>

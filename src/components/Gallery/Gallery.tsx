@@ -1,4 +1,3 @@
-import { Motion } from "../Motion/Motion";
 import { useLanguage } from "../Translations/useLanguage";
 
 /**
@@ -58,12 +57,10 @@ export const Gallery = () => {
 
   return (
     <section className="section-padding">
-      <Motion>
-        <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
-          {t.eyebrow}
-        </p>
-        <h2 className="mb-12 text-4xl font-light tracking-tight text-heading">{t.heading}</h2>
-      </Motion>
+      <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
+        {t.eyebrow}
+      </p>
+      <h2 className="mb-12 text-4xl font-light tracking-tight text-heading">{t.heading}</h2>
 
       <div className="grid grid-cols-2 gap-3 auto-rows-[220px] md:auto-rows-[320px] lg:grid-cols-4 lg:gap-4">
         {PHOTOS.map((photo) => (

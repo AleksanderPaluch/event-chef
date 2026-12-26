@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { animate, motion, useInView } from "framer-motion";
 import { MdStar, MdStarHalf, MdStarBorder } from "react-icons/md";
 import { FcGoogle } from "react-icons/fc";
-import { Motion } from "../Motion/Motion";
 import { getRelativeDatePL } from "./helpers";
 import { useLanguage } from "../Translations/useLanguage";
 import { AboutTranslations } from "../Translations/AboutTranslations";
@@ -155,7 +154,7 @@ export const AboutSection = () => {
     <section className="flex flex-col gap-20 section-padding lg:gap-28">
       {/* About us — two column */}
       <div className="flex flex-col gap-16 md:flex-row md:justify-between">
-        <Motion>
+        <div>
           <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
             {t.eyebrow}
           </p>
@@ -164,33 +163,29 @@ export const AboutSection = () => {
             <br />
             {t.heading2}
           </h2>
-        </Motion>
+        </div>
 
-        <Motion>
+        <div>
           <p className="max-w-md text-base leading-relaxed md:mt-10 text-muted">
             {t.description}
           </p>
-        </Motion>
+        </div>
       </div>
 
       {/* Stats */}
-      <Motion>
-        <div className="flex flex-col items-center justify-between gap-3 pt-12 text-center border-t lg:gap-12 md:flex-row lg:px-0 border-subtle">
-          {t.stats.map((s) => (
-            <StatItem key={s.label} {...s} />
-          ))}
-        </div>
-      </Motion>
+      <div className="flex flex-col items-center justify-between gap-3 pt-12 text-center border-t lg:gap-12 md:flex-row lg:px-0 border-subtle">
+        {t.stats.map((s) => (
+          <StatItem key={s.label} {...s} />
+        ))}
+      </div>
 
       {/* Testimonials */}
       <div>
-        <Motion>
-          <div className="flex items-end justify-between mb-12">
-            <h3 className="text-3xl font-light tracking-tight md:text-4xl text-heading">
-              {t.testimonialsHeading}
-            </h3>
-          </div>
-        </Motion>
+        <div className="flex items-end justify-between mb-12">
+          <h3 className="text-3xl font-light tracking-tight md:text-4xl text-heading">
+            {t.testimonialsHeading}
+          </h3>
+        </div>
 
         <TestimonialStrip testimonials={t.testimonials} />
       </div>

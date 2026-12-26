@@ -1,4 +1,4 @@
-import { PRICE_LABELS, PRICING, fromPrice, hasBasic, type OfferId } from "../../data/pricing";
+import { PRICE_LABELS, PRICING, formatPrice, hasBasic, type OfferId } from "../../data/pricing";
 import { useLanguage } from "../Translations/useLanguage";
 
 export const PriceTable = ({ id }: { id: OfferId }) => {
@@ -6,7 +6,7 @@ export const PriceTable = ({ id }: { id: OfferId }) => {
   const t = PRICE_LABELS[lang];
   const { per, tiers } = PRICING[id];
   const showBasic = hasBasic(id);
-  const price = (value?: number) => (value === undefined ? "—" : fromPrice(value, per, lang));
+  const price = (value?: number) => (value === undefined ? "—" : formatPrice(value, lang));
 
   return (
     <div>

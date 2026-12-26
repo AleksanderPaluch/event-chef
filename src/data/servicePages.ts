@@ -33,8 +33,8 @@ const TRAVEL = {
 export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageContent>> = {
   catering: {
     pl: {
-      eyebrow: "Catering sushi",
-      heading: ["Sushi", "na żywo", "w\u00a0Warszawie"],
+      eyebrow: "Sushi na żywo",
+      heading: ["Catering", "sushi", "w\u00a0Warszawie"],
       heroAlt: "Szef kuchni przy stanowisku cateringowym i rzędy świeżych rolek sushi",
       sections: [
         {
@@ -91,8 +91,8 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       ],
     },
     en: {
-      eyebrow: "Sushi catering",
-      heading: ["Sushi", "live cooking", "in\u00a0Warsaw"],
+      eyebrow: "Live sushi",
+      heading: ["Sushi", "catering", "in\u00a0Warsaw"],
       heroAlt: "Chef at a catering station with rows of fresh sushi rolls",
       sections: [
         {
@@ -201,7 +201,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       related: [
         { page: "workshops", text: "Warsztaty sushi na integrację zespołu" },
         { page: "omakase", text: "Omakase na kolację biznesową" },
-        { page: "catering", text: "Sushi na żywo na przyjęcie prywatne" },
+        { page: "catering", text: "Catering sushi na przyjęcie prywatne" },
       ],
     },
     en: {
@@ -254,7 +254,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       related: [
         { page: "workshops", text: "A sushi workshop for team building" },
         { page: "omakase", text: "Omakase for a business dinner" },
-        { page: "catering", text: "Sushi live cooking for a private party" },
+        { page: "catering", text: "Sushi catering for a private party" },
       ],
     },
   },
@@ -314,7 +314,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       ],
       related: [
         { page: "corporate", text: "Sushi dla firm: stanowisko na żywo" },
-        { page: "catering", text: "Sushi na żywo: catering w Warszawie" },
+        { page: "catering", text: "Catering sushi w Warszawie" },
         { page: "omakase", text: "Kolacja omakase z szefem kuchni" },
       ],
     },
@@ -372,7 +372,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       ],
       related: [
         { page: "corporate", text: "Sushi for companies: a live station" },
-        { page: "catering", text: "Sushi live cooking: catering in Warsaw" },
+        { page: "catering", text: "Sushi catering in Warsaw" },
         { page: "omakase", text: "Omakase dinner with the chef" },
       ],
     },
@@ -427,7 +427,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         },
       ],
       related: [
-        { page: "catering", text: "Sushi na żywo, np. na wieczór panieński" },
+        { page: "catering", text: "Catering sushi, np. na wieczór panieński" },
         { page: "omakase", text: "Kolacja omakase, np. na zaręczyny" },
         { page: "workshops", text: "Warsztaty sushi dla grup" },
       ],
@@ -480,7 +480,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         },
       ],
       related: [
-        { page: "catering", text: "Sushi live cooking, e.g. for a bachelorette party" },
+        { page: "catering", text: "Sushi catering, e.g. for a bachelorette party" },
         { page: "omakase", text: "Omakase dinner, e.g. for an engagement" },
         { page: "workshops", text: "Sushi workshop for groups" },
       ],
@@ -540,7 +540,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         { title: "Czy dojeżdżacie poza Warszawę?", answer: TRAVEL.pl },
       ],
       related: [
-        { page: "catering", text: "Sushi na żywo dla większej grupy" },
+        { page: "catering", text: "Catering sushi dla większej grupy" },
         { page: "corporate", text: "Sushi dla firm" },
         { page: "workshops", text: "Warsztaty sushi" },
       ],
@@ -597,7 +597,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
         { title: "Do you travel outside Warsaw?", answer: TRAVEL.en },
       ],
       related: [
-        { page: "catering", text: "Sushi live cooking for a larger group" },
+        { page: "catering", text: "Sushi catering for a larger group" },
         { page: "corporate", text: "Sushi for companies" },
         { page: "workshops", text: "Sushi workshop" },
       ],

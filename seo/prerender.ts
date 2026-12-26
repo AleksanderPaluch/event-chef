@@ -35,6 +35,7 @@ import {
 import {
   PRICE_LABELS,
   PRICING,
+  formatPrice,
   fromPrice,
   hasBasic,
   minPrice,
@@ -94,7 +95,7 @@ function priceTable(id: OfferId, lang: Lang) {
   const t = PRICE_LABELS[lang];
   const { per, tiers } = PRICING[id];
   const basic = hasBasic(id);
-  const price = (value?: number) => (value === undefined ? "—" : fromPrice(value, per, lang));
+  const price = (value?: number) => (value === undefined ? "—" : formatPrice(value, lang));
   const rows = tiers.map((tier) =>
     tier.premium === undefined
       ? `<tr><td>${tier.group[lang]}</td><td${basic ? ' colspan="2"' : ""}>${t.individual}</td></tr>`

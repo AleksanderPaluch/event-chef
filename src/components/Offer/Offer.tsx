@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { PRICING, fromPrice, minPrice } from "../../data/pricing";
 import { Button } from "../Button/Button";
-import { Motion } from "../Motion/Motion";
 import { PriceTable } from "../PriceTable/PriceTable";
 import { OfferTranslations, type OfferData } from "../Translations/OfferTranslations";
 import { useLanguage } from "../Translations/useLanguage";
@@ -69,23 +68,25 @@ const AccordionItem = ({
             className="overflow-hidden"
           >
             <div className="grid grid-cols-1 gap-10 pt-2 pb-10 md:pl-10 md:grid-cols-3 md:gap-16">
-              <div>
-                <p className="text-xs tracking-[0.15em] font-semibold uppercase text-muted py-3">
-                  {t.includes}
-                </p>
-                <ul className="mt-2 space-y-2">
-                  {offer.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-body">
-                      <span className="text-green-800">✔</span>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
               <div className="md:col-span-2">
                 <PriceTable id={offer.id} />
-                <div className="mt-8 text-sm">
+              </div>
+
+              <div className="flex flex-col justify-between gap-8">
+                <div>
+                  <p className="text-xs tracking-[0.15em] font-semibold uppercase text-muted py-3">
+                    {t.includes}
+                  </p>
+                  <ul className="mt-2 space-y-2">
+                    {offer.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2 text-sm text-body">
+                        <span className="text-green-800">✔</span>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="text-sm md:self-end">
                   <Button variant="page" order text={t.cta} />
                 </div>
               </div>
@@ -105,14 +106,10 @@ export const Offer = () => {
   return (
     <section id="offer" className="section-padding">
       <div className="mb-16">
-        <Motion>
           <h2 className="mb-6 text-4xl font-light tracking-tight md:text-5xl text-heading">
             {t.heading}
           </h2>
-        </Motion>
-        <Motion>
           <p className="max-w-lg text-base leading-relaxed text-muted">{t.description}</p>
-        </Motion>
       </div>
 
       <div className="border-t border-subtle">

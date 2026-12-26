@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { Motion } from "../Motion/Motion";
 import { Images } from "./Images";
 import { Form } from "./Form";
 import { type RepresentType } from "./types";
@@ -21,19 +20,15 @@ export const ContactForm = () => {
     >
       {/* Header */}
       <div className="mb-8 lg:mb-20">
-        <Motion>
-          <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
-            {t.eyebrow}
-          </p>
-          <h2 className="mb-6 text-4xl font-light tracking-tight md:text-5xl text-heading">
-            {t.heading}
-          </h2>
-        </Motion>
-        <Motion>
-          <p className="max-w-lg text-base leading-relaxed text-muted">
-            {t.description}
-          </p>
-        </Motion>
+        <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
+          {t.eyebrow}
+        </p>
+        <h2 className="mb-6 text-4xl font-light tracking-tight md:text-5xl text-heading">
+          {t.heading}
+        </h2>
+        <p className="max-w-lg text-base leading-relaxed text-muted">
+          {t.description}
+        </p>
       </div>
 
       <div className="mb-8 divider lg:mb-16" />
