@@ -19,14 +19,14 @@ export const NavLeft: React.FC<NavLeftProps> = ({ setIsOpen, isOpen }) => {
   const t = NavTranslations[lang];
 
   return (
-    <div className="flex items-center gap-4 ml-auto lg:ml-0">
+    <div className="flex items-center gap-4 ml-auto xl:ml-0">
 
       {/* Hamburger — mobile only */}
       <motion.button
         type="button"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
-        className="relative z-50 flex items-center justify-center w-8 h-8 lg:hidden"
+        className="relative z-50 flex items-center justify-center w-8 h-8 xl:hidden"
         onClick={() => setIsOpen((pv) => !pv)}
         aria-label={isOpen ? t.closeMenu : t.openMenu}
       >
@@ -62,13 +62,13 @@ export const NavLeft: React.FC<NavLeftProps> = ({ setIsOpen, isOpen }) => {
         <React.Fragment key={link.href}>
           <NavLink text={link.text} href={link.href} type={link.type} />
           {index < t.links.length - 1 && (
-            <span className="hidden lg:inline text-amber-500 opacity-80">•</span>
+            <span className="hidden xl:inline text-amber-500 opacity-80">•</span>
           )}
         </React.Fragment>
       ))}
 
       {/* Desktop lang + theme toggle */}
-      <div className="items-center hidden gap-2 ml-2 lg:flex">
+      <div className="items-center hidden gap-2 ml-2 xl:flex">
         <button
           type="button"
           onClick={() => setLang("pl")}

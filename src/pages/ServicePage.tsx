@@ -6,16 +6,18 @@ import { Hero } from "../components/Hero/Hero";
 import { Motion } from "../components/Motion/Motion";
 import { PriceTable } from "../components/PriceTable/PriceTable";
 import { OfferTranslations } from "../components/Translations/OfferTranslations";
+import { useLanguage } from "../components/Translations/useLanguage";
 import { PAGES, type ServicePageId } from "../data/pages";
 import { SERVICE_PAGES } from "../data/servicePages";
 
 const headingClass = "text-3xl font-light tracking-tight md:text-4xl text-heading";
 
 export default function ServicePage({ id }: { id: ServicePageId }) {
-  const { hero, pl } = PAGES[id];
-  const page = SERVICE_PAGES[id];
+  const { lang } = useLanguage();
+  const { hero, [lang]: meta } = PAGES[id];
+  const page = SERVICE_PAGES[id][lang];
   const [before, accent, after] = page.heading;
-  const offers = OfferTranslations.pl;
+  const offers = OfferTranslations[lang];
 
   return (
     <>
@@ -34,7 +36,7 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
       <main className="px-6 mx-auto pt-28 md:px-12 max-w-7xl">
         <Motion>
           <p className="max-w-3xl text-xl font-light leading-relaxed md:text-2xl text-heading">
-            {pl.lead}
+            {meta.lead}
           </p>
         </Motion>
 
@@ -77,12 +79,12 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
         </section>
 
         <section className="grid gap-6 pt-16 mt-16 border-t border-subtle md:grid-cols-2 md:gap-16">
-          <h2 className={headingClass}>Zobacz też</h2>
+          <h2 className={headingClass}>{lang === "pl" ? "Zobacz też" : "See also"}</h2>
           <ul className="space-y-4">
             {page.related.map((link) => (
               <li key={link.page}>
                 <Link
-                  to={PAGES[link.page].pl.path}
+                  to={PAGES[link.page][lang].path}
                   className="underline text-heading underline-offset-4 decoration-zinc-400 dark:decoration-zinc-600 hover:decoration-zinc-900 dark:hover:decoration-zinc-100"
                 >
                   {link.text}

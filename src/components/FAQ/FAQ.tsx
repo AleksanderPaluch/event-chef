@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { FAQItem } from "../../data/servicePages";
 import { FiChevronDown } from "react-icons/fi";
 import { motion } from "framer-motion";
 import useMeasure from "react-use-measure";
@@ -9,11 +10,6 @@ const faqLabels = {
   pl: { heading: "Najczęściej zadawane pytania" },
 } as const;
 
-interface FAQItem {
-  title: string;
-  answer: string;
-}
-
 interface FAQProps {
   items: FAQItem[];
 }
@@ -23,9 +19,9 @@ export const FAQ = ({ items }: FAQProps) => {
   const t = faqLabels[lang];
 
   return (
-    <section className="px-6 py-24 mx-auto max-w-7xl md:px-12 lg:px-20">
+    <section className="px-6 py-24 mx-auto max-w-7xl md:px-12">
       <div className="flex items-center gap-3 mb-12 lg:mb-16">
-        <h2 className="text-2xl font-light tracking-tight md:text-4xl text-heading">
+        <h2 className="text-3xl font-light tracking-tight md:text-4xl text-heading">
           {t.heading}
         </h2>
       </div>

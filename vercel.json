@@ -1,16 +1,20 @@
 {
+  "redirects": [
+    { "source": "/live", "destination": "/sushi-catering-warszawa", "permanent": true },
+    { "source": "/masterclass", "destination": "/warsztaty-sushi-warszawa", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/live", "destination": "/live/index.html" },
-    { "source": "/masterclass", "destination": "/masterclass/index.html" },
-    { "source": "/omakase", "destination": "/omakase/index.html" },
     { "source": "/sushi-catering-warszawa", "destination": "/sushi-catering-warszawa/index.html" },
-    { "source": "/sushi-na-event-firmowy", "destination": "/sushi-na-event-firmowy/index.html" },
-    { "source": "/warsztaty-sushi-dla-firm", "destination": "/warsztaty-sushi-dla-firm/index.html" },
+    { "source": "/en/sushi-catering-warsaw", "destination": "/en/sushi-catering-warsaw/index.html" },
+    { "source": "/sushi-dla-firm", "destination": "/sushi-dla-firm/index.html" },
+    { "source": "/en/corporate-sushi-catering", "destination": "/en/corporate-sushi-catering/index.html" },
+    { "source": "/warsztaty-sushi-warszawa", "destination": "/warsztaty-sushi-warszawa/index.html" },
+    { "source": "/en/sushi-workshop-warsaw", "destination": "/en/sushi-workshop-warsaw/index.html" },
     { "source": "/sushi-na-wesele", "destination": "/sushi-na-wesele/index.html" },
-    { "source": "/en", "destination": "/en/index.html" },
-    { "source": "/en/live", "destination": "/en/live/index.html" },
-    { "source": "/en/masterclass", "destination": "/en/masterclass/index.html" },
+    { "source": "/en/wedding-sushi", "destination": "/en/wedding-sushi/index.html" },
+    { "source": "/omakase", "destination": "/omakase/index.html" },
     { "source": "/en/omakase", "destination": "/en/omakase/index.html" },
+    { "source": "/en", "destination": "/en/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -37,8 +37,8 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
     offers: [
       {
         id: "live",
-        title: "Live Cooking",
-        callout: "Live sushi",
+        title: "Sushi catering",
+        callout: "Live sushi station",
         features: [
           "Custom menu",
           "Premium ingredients",
@@ -47,8 +47,8 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
       },
       {
         id: "masterclass",
-        title: "Masterclass",
-        callout: "Sushi workshop",
+        title: "Sushi workshop",
+        callout: "Masterclass",
         features: [
           "Interactive demonstration",
           "Step-by-step instruction",
@@ -91,7 +91,7 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
     offers: [
       {
         id: "live",
-        title: "Live Cooking",
+        title: "Catering sushi",
         callout: "Sushi na żywo",
         features: [
           "Indywidualne menu",
@@ -101,8 +101,8 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
       },
       {
         id: "masterclass",
-        title: "Masterclass",
-        callout: "Warsztaty sushi",
+        title: "Warsztaty sushi",
+        callout: "Masterclass",
         features: [
           "Interaktywny pokaz",
           "Nauka krok po kroku",

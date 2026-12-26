@@ -13,12 +13,14 @@ export const PriceTable = ({ id }: { id: OfferId }) => {
     return tier ? [{ group, ...tier }] : [];
   });
 
+  const hasBasic = rows.some((row) => row.basic !== undefined);
+
   return (
     <table className="w-full text-left">
       <thead>
         <tr className="text-xs tracking-[0.15em] uppercase text-muted border-b border-subtle">
           <th className="py-3 font-semibold">{lang === "pl" ? "Liczba gości" : "Guests"}</th>
-          <th className="py-3 font-semibold">Basic</th>
+          {hasBasic && <th className="py-3 font-semibold">Basic</th>}
           <th className="py-3 font-semibold">Premium</th>
         </tr>
       </thead>
@@ -28,7 +30,7 @@ export const PriceTable = ({ id }: { id: OfferId }) => {
             <td className="py-4 text-muted">
               {row.group} {t.personSuffix}
             </td>
-            <td className="py-4">{price(row.basic)}</td>
+            {hasBasic && <td className="py-4">{price(row.basic)}</td>}
             <td className="py-4">{price(row.premium)}</td>
           </tr>
         ))}

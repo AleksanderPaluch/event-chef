@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ContactForm } from "../components/ContactForm/ContactForm";
 import { Hero } from "../components/Hero/Hero";
+import { Gallery } from "../components/Gallery/Gallery";
 import { Intro } from "../components/Intro/Intro";
 import { Offer } from "../components/Offer/Offer";
 import { smoothScrollTo } from "../components/helpers";
@@ -49,6 +50,7 @@ export default function HomePage() {
         subtitle={t.subtitle}
       />
       <Intro />
+      <Gallery />
       <AboutSection />
       <Offer />
       <ContactForm />

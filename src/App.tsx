@@ -6,11 +6,10 @@ import { Seo } from "./components/Seo/Seo";
 import { PAGES, SERVICE_PAGE_IDS, pageFromPath } from "./data/pages";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
-const LivePage = lazy(() => import("./pages/LivePage"));
-const MasterclassPage = lazy(() => import("./pages/MasterclassPage"));
-const OmakasePage = lazy(() => import("./pages/OmakasePage"));
 const ServicePage = lazy(() => import("./pages/ServicePage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+
+const LANGS = ["pl", "en"] as const;
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -30,17 +29,16 @@ function App() {
       <Nav />
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          {["", "/en"].map((prefix) => (
-            <Route key={prefix} path={prefix || "/"}>
-              <Route index element={<HomePage />} />
-              <Route path="live" element={<LivePage />} />
-              <Route path="masterclass" element={<MasterclassPage />} />
-              <Route path="omakase" element={<OmakasePage />} />
-            </Route>
-          ))}
-          {SERVICE_PAGE_IDS.map((id) => (
-            <Route key={id} path={PAGES[id].pl.path} element={<ServicePage key={id} id={id} />} />
-          ))}
+          {LANGS.flatMap((lang) => [
+            <Route key={`home-${lang}`} path={PAGES.home[lang].path} element={<HomePage />} />,
+            ...SERVICE_PAGE_IDS.map((id) => (
+              <Route
+                key={`${id}-${lang}`}
+                path={PAGES[id][lang].path}
+                element={<ServicePage key={id} id={id} />}
+              />
+            )),
+          ])}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

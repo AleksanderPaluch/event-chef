@@ -18,22 +18,16 @@ import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
 import type { Lang } from "../src/components/Translations/FormTranslations";
 import { AboutTranslations } from "../src/components/Translations/AboutTranslations";
-import { faqData, type FAQItem } from "../src/components/Translations/FaqTranslations";
-import { LiveTranslations } from "../src/components/Translations/LiveTranslations";
-import { MasterclassTranslations } from "../src/components/Translations/MasterclassTranslations";
+import { IntroTranslations } from "../src/components/Translations/IntroTranslations";
 import { OfferTranslations } from "../src/components/Translations/OfferTranslations";
-import { OmakaseTranslations } from "../src/components/Translations/OmakaseTranslations";
-import { StickyCardsTranslations } from "../src/components/Translations/StickyCardsTranslations";
 import { DESKTOP_QUERY, DESKTOP_SIZES, mobileSizes } from "../src/data/heroSizes";
 import {
-  OFFER_PAGE_IDS,
   PAGES,
   PAGE_IDS,
   SERVICE_PAGE_IDS,
   SITE,
   absoluteUrl,
   alternates,
-  type OfferPageId,
   type PageId,
   type PageMeta,
   type ServicePageId,
@@ -46,7 +40,7 @@ import {
   minPrice,
   type OfferId,
 } from "../src/data/pricing";
-import { SERVICE_PAGES } from "../src/data/servicePages";
+import { SERVICE_PAGES, type FAQItem } from "../src/data/servicePages";
 
 /* ============================== DANE FIRMY ============================== */
 
@@ -72,9 +66,7 @@ const LABELS = {
     perEvent: " / wydarzenie",
     currency: "zł",
     offer: "Nasza oferta",
-    more: "Więcej o naszych usługach",
     included: "W cenie",
-    sampleMenu: "Przykładowe menu",
     faq: "Najczęściej zadawane pytania",
     seeAlso: "Zobacz też",
     locale: "pl_PL",
@@ -91,21 +83,13 @@ const LABELS = {
     perEvent: " per event",
     currency: "PLN",
     offer: "What we offer",
-    more: "More about our services",
     included: "Included",
-    sampleMenu: "Sample menu",
     faq: "Frequently asked questions",
     seeAlso: "See also",
     locale: "en_GB",
     number: "en-GB",
   },
 } as const;
-
-const OFFER_CONTENT = {
-  live: LiveTranslations,
-  masterclass: MasterclassTranslations,
-  omakase: OmakaseTranslations,
-};
 
 /* ============================== POMOCNICZE ============================== */
 
@@ -114,13 +98,11 @@ const esc = (s: string) =>
 const money = (n: number, lang: Lang) =>
   `${n.toLocaleString(LABELS[lang].number).replace(/\s/g, " ")} ${LABELS[lang].currency}`;
 const list = (items: readonly string[]) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
-const offerText = (id: OfferId, lang: Lang) => OfferTranslations[lang].offers.find((o) => o.id === id)!;
 const isPerEvent = (id: OfferId) => PRICED_PER_EVENT.includes(id);
 const link = (id: PageId, lang: Lang, text?: string) => {
   const meta = PAGES[id][lang];
-  return meta ? `<a href="${meta.path}">${esc(text ?? meta.label)}</a>` : "";
+  return `<a href="${meta.path}">${esc(text ?? meta.label)}</a>`;
 };
-const isOfferPage = (id: PageId): id is OfferPageId => (OFFER_PAGE_IDS as PageId[]).includes(id);
 const isServicePage = (id: PageId): id is ServicePageId => (SERVICE_PAGE_IDS as PageId[]).includes(id);
 
 function priceTable(id: OfferId, lang: Lang) {
@@ -140,9 +122,7 @@ function priceTable(id: OfferId, lang: Lang) {
 }
 
 const navHtml = (lang: Lang) =>
-  `<nav>${(["home", ...OFFER_PAGE_IDS, ...SERVICE_PAGE_IDS] as PageId[])
-    .map((id) => link(id, lang))
-    .filter(Boolean)
+  `<nav>${PAGE_IDS.map((id) => link(id, lang))
     .join(" · ")}</nav>`;
 
 const contactHtml = (lang: Lang) => {
@@ -178,8 +158,8 @@ const priceSpec = (id: OfferId) => ({
 });
 
 const OFFER_PAGES: Record<OfferId, PageId> = {
-  live: "live",
-  masterclass: "masterclass",
+  live: "catering",
+  masterclass: "workshops",
   omakase: "omakase",
   wedding: "wedding",
 };
@@ -227,8 +207,9 @@ const website = {
 
 function jsonLd(id: PageId, lang: Lang, meta: PageMeta) {
   const graph: object[] = [organization, website];
-  const offerId = isOfferPage(id) ? id : isServicePage(id) ? SERVICE_PAGES[id].prices[0] : undefined;
-  const faq = isOfferPage(id) ? faqData[id][lang] : isServicePage(id) ? SERVICE_PAGES[id].faq : [];
+  const service = isServicePage(id) ? SERVICE_PAGES[id][lang] : undefined;
+  const offerId = service?.prices[0];
+  const faq = service?.faq ?? [];
 
   if (offerId) {
     graph.push({
@@ -266,61 +247,36 @@ function homeBody(lang: Lang, meta: PageMeta) {
   const t = LABELS[lang];
   const offers = OfferTranslations[lang];
   const about = AboutTranslations[lang];
+  const cards = IntroTranslations[lang].cards;
   const years = about.stats[2];
-  const services = SERVICE_PAGE_IDS.map((id) => link(id, lang)).filter(Boolean);
   return `<h1>${esc(meta.h1)}</h1>
 <p>${esc(meta.lead)}</p>
 <p>${t.areaLabel}: ${t.area}.</p>
 <section><h2>${t.offer}</h2>
-${offers.offers
-  .map((o) => {
-    const page = PAGES[OFFER_PAGES[o.id]][lang];
-    const name = page ? `<a href="${page.path}">${esc(o.title)}</a>` : esc(o.title);
-    return `<h3>${name} — ${esc(o.callout)}</h3>${page ? `<p>${esc(page.lead)}</p>` : ""}${list(o.features)}<p>${t.from(money(minPrice(o.id), lang), isPerEvent(o.id))}</p>`;
-  })
-  .join("\n")}
+${SERVICE_PAGE_IDS.map((id) => {
+  const offerId = SERVICE_PAGES[id][lang].prices[0];
+  return `<h3>${link(id, lang)}</h3><p>${esc(cards[id])}</p><p>${t.from(money(minPrice(offerId), lang), isPerEvent(offerId))}</p>`;
+}).join("\n")}
 </section>
-${services.length ? `<section><h2>${t.more}</h2><ul>${services.map((s) => `<li>${s}</li>`).join("")}</ul></section>` : ""}
 <section><h2>${esc(about.eyebrow)}</h2><p>${esc(about.description)} ${esc(years.label)}: ${years.num}+ ${lang === "pl" ? "lat" : "years"}.</p></section>
 <section><h2>${esc(offers.heading)}</h2><p>${esc(offers.description)}</p>
-${offers.offers.map((o) => `<h3>${esc(o.title)} — ${esc(o.callout)}</h3>${priceTable(o.id, lang)}`).join("\n")}
+${offers.offers.map((o) => `<h3>${esc(o.title)} — ${esc(o.callout)}</h3><p>${t.included}: ${o.features.map(esc).join(", ")}.</p>${priceTable(o.id, lang)}`).join("\n")}
 </section>`;
 }
 
-function offerBody(id: OfferPageId, lang: Lang, meta: PageMeta) {
-  const t = LABELS[lang];
-  const c = OFFER_CONTENT[id][lang];
-  const { cards, access } = StickyCardsTranslations[lang];
+function serviceBody(id: ServicePageId, lang: Lang, meta: PageMeta) {
+  const page = SERVICE_PAGES[id][lang];
   const offers = OfferTranslations[lang];
   return `<h1>${esc(meta.h1)}</h1>
 <p>${esc(meta.lead)}</p>
-<section><h2>${cards.process}</h2><ul>${c.cardsProcess.map((p) => `<li>${esc(p.label)} — ${esc(p.time)}</li>`).join("")}</ul></section>
-<section><h2>${cards.organization}</h2>${list(c.organization)}</section>
-<section><h2>${esc(cards.forWho)}</h2><h3>${esc(c.chipsTitle)}</h3>${list(c.chips)}<h3>${esc(c.secondaryChipsTitle)}</h3>${list(c.secondaryChips)}</section>
-<section><h2>${t.sampleMenu}</h2>${list(c.menu)}</section>
-<section><h2>${cards.access}</h2><p>${access.city}: ${access.cityLabel}. ${access.country}: ${access.countryLabel}.</p></section>
-<section><h2>${esc(offers.heading)}</h2><p>${t.included}: ${offerText(id, lang).features.map(esc).join(", ")}.</p>${priceTable(id, lang)}
-<p>${esc(offers.description)}</p></section>
-${faqHtml(faqData[id][lang], lang)}`;
-}
-
-function serviceBody(id: ServicePageId, meta: PageMeta) {
-  const page = SERVICE_PAGES[id];
-  const offers = OfferTranslations.pl;
-  return `<h1>${esc(meta.h1)}</h1>
-<p>${esc(meta.lead)}</p>
 ${page.sections.map((s) => `<section><h2>${esc(s.title)}</h2>${s.text ? `<p>${esc(s.text)}</p>` : ""}${s.items ? list(s.items) : ""}</section>`).join("\n")}
-<section><h2>${esc(offers.heading)}</h2>${page.prices.map((p) => priceTable(p, "pl")).join("")}<p>${esc(offers.description)}</p></section>
-<section><h2>${LABELS.pl.seeAlso}</h2><ul>${page.related.map((r) => `<li>${link(r.page, "pl", r.text)}</li>`).join("")}</ul></section>
-${faqHtml(page.faq, "pl")}`;
+<section><h2>${esc(offers.heading)}</h2>${page.prices.map((p) => priceTable(p, lang)).join("")}<p>${esc(offers.description)}</p></section>
+<section><h2>${LABELS[lang].seeAlso}</h2><ul>${page.related.map((r) => `<li>${link(r.page, lang, r.text)}</li>`).join("")}</ul></section>
+${faqHtml(page.faq, lang)}`;
 }
 
 function body(id: PageId, lang: Lang, meta: PageMeta) {
-  const content = isOfferPage(id)
-    ? offerBody(id, lang, meta)
-    : isServicePage(id)
-      ? serviceBody(id, meta)
-      : homeBody(lang, meta);
+  const content = isServicePage(id) ? serviceBody(id, lang, meta) : homeBody(lang, meta);
   return `<main id="seo-static">${navHtml(lang)}\n${content}\n${contactHtml(lang)}\n</main>`;
 }
 
@@ -413,10 +369,7 @@ export function seoPrerender(): Plugin {
       }
 
       const pages = PAGE_IDS.flatMap((id) =>
-        (["pl", "en"] as const).flatMap((lang) => {
-          const meta = PAGES[id][lang];
-          return meta ? [{ id, lang, meta }] : [];
-        }),
+        (["pl", "en"] as const).map((lang) => ({ id, lang, meta: PAGES[id][lang] })),
       );
       for (const { id, lang, meta } of pages) {
         const dir = path.join(outDir, meta.path);

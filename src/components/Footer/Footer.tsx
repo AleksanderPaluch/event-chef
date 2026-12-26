@@ -1,12 +1,7 @@
 import { Link } from "react-router-dom";
-import { OFFER_PAGE_IDS, PAGES, SERVICE_PAGE_IDS } from "../../data/pages";
+import { PAGES, SERVICE_PAGE_IDS } from "../../data/pages";
 import { useLanguage } from "../Translations/useLanguage";
 import { FiInstagram, FiFacebook, FiMail, FiPhone } from "react-icons/fi";
-
-const LINKS = {
-  pl: [...OFFER_PAGE_IDS, ...SERVICE_PAGE_IDS],
-  en: OFFER_PAGE_IDS,
-};
 
 export const Footer = () => {
   const { lang } = useLanguage();
@@ -14,20 +9,15 @@ export const Footer = () => {
   return (
     <footer className="w-full border-t border-subtle">
       <nav className="flex flex-wrap px-6 pt-12 mx-auto gap-x-8 gap-y-3 max-w-7xl">
-        {LINKS[lang].map((id) => {
-          const page = PAGES[id][lang];
-          return (
-            page && (
-              <Link
-                key={id}
-                to={page.path}
-                className="text-sm transition-colors duration-200 text-muted hover:text-heading"
-              >
-                {page.label}
-              </Link>
-            )
-          );
-        })}
+        {SERVICE_PAGE_IDS.map((id) => (
+          <Link
+            key={id}
+            to={PAGES[id][lang].path}
+            className="text-sm transition-colors duration-200 text-muted hover:text-heading"
+          >
+            {PAGES[id][lang].label}
+          </Link>
+        ))}
       </nav>
       <div className="flex flex-col items-start justify-between gap-10 px-6 py-12 mx-auto max-w-7xl md:flex-row md:items-center">
 
