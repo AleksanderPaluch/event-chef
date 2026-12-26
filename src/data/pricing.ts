@@ -2,46 +2,83 @@
  * JEDYNE miejsce z cenami. Korzysta z niego strona (cennik), podstrony usługowe
  * oraz HTML dla Google i AI (seo/prerender.ts). Zmień cenę tutaj, a zmieni się wszędzie.
  */
+import type { Lang } from "../components/Translations/FormTranslations";
+
 export type OfferId = "live" | "masterclass" | "omakase" | "wedding";
-export type PeopleTab = "8-14" | "15-19" | "20-29" | "30+" | "50+";
 
 export interface PriceTier {
+  group: Record<Lang, string>;
+  /** Brak obu cen oznacza wycenę indywidualną */
   basic?: number;
-  premium: number;
+  premium?: number;
 }
 
-export type Pricing = Partial<Record<PeopleTab, PriceTier>>;
+interface OfferPricing {
+  /** Cena za całe wydarzenie czy za osobę */
+  per: "event" | "person";
+  tiers: PriceTier[];
+}
 
-export const PEOPLE_TABS: PeopleTab[] = ["8-14", "15-19", "20-29", "30+", "50+"];
+const people = (range: string) => ({ pl: `${range} os.`, en: `${range} ppl.` });
+const upTo = (max: number) => ({ pl: `do ${max} os.`, en: `up to ${max} ppl.` });
 
-/** Ceny w zł za osobę; wesela w zł za całe wydarzenie. */
-export const PRICING: Record<OfferId, Pricing> = {
+/** Wszystkie kwoty w zł i zawsze jako „od”. */
+export const PRICING: Record<OfferId, OfferPricing> = {
   live: {
-    "8-14": { basic: 140, premium: 160 },
-    "15-19": { basic: 110, premium: 130 },
-    "20-29": { basic: 100, premium: 120 },
-    "30+": { basic: 90, premium: 100 },
-    "50+": { basic: 80, premium: 90 },
+    per: "event",
+    tiers: [
+      { group: people("10–19"), basic: 2500, premium: 3000 },
+      { group: people("20–29"), basic: 3000, premium: 3500 },
+      { group: people("30+"), basic: 3500, premium: 4000 },
+      { group: people("50+"), basic: 4000, premium: 5000 },
+    ],
   },
   masterclass: {
-    "8-14": { basic: 150, premium: 160 },
-    "15-19": { basic: 140, premium: 150 },
-    "20-29": { basic: 130, premium: 140 },
-    "30+": { basic: 120, premium: 130 },
+    per: "event",
+    tiers: [
+      { group: upTo(20), basic: 2500, premium: 3000 },
+      { group: people("20–30"), basic: 3000, premium: 3500 },
+      { group: people("30+") },
+    ],
   },
   omakase: {
-    "8-14": { premium: 350 },
-    "15-19": { premium: 300 },
+    per: "person",
+    tiers: [
+      { group: people("8–14"), premium: 350 },
+      { group: people("15–19"), premium: 300 },
+    ],
   },
   wedding: {
-    "20-29": { basic: 3000, premium: 3500 },
-    "30+": { basic: 3500, premium: 4000 },
+    per: "event",
+    tiers: [
+      { group: upTo(40), basic: 3000, premium: 3500 },
+      { group: people("40+"), basic: 4000, premium: 4500 },
+    ],
   },
 };
 
-/** Usługi wyceniane za całe wydarzenie, a nie za osobę. */
-export const PRICED_PER_EVENT: readonly OfferId[] = ["wedding"];
+export const minPrice = (id: OfferId) =>
+  Math.min(...PRICING[id].tiers.flatMap((t) => t.basic ?? t.premium ?? []));
 
-const tiers = (id: OfferId) => Object.values(PRICING[id]);
-export const minPrice = (id: OfferId) => Math.min(...tiers(id).map((t) => t.basic ?? t.premium));
-export const maxPrice = (id: OfferId) => Math.max(...tiers(id).map((t) => t.premium));
+export const hasBasic = (id: OfferId) => PRICING[id].tiers.some((t) => t.basic !== undefined);
+
+/** np. „od 2500 zł”, „from 300 PLN per person” */
+export const fromPrice = (value: number, per: OfferPricing["per"], lang: Lang) =>
+  lang === "pl"
+    ? `od ${value} zł${per === "person" ? " / os." : ""}`
+    : `from ${value} PLN${per === "person" ? " / person" : ""}`;
+
+export const PRICE_LABELS = {
+  pl: {
+    guests: "Liczba gości",
+    individual: "Wycena indywidualna",
+    event: "Ceny za całe wydarzenie.",
+    person: "Ceny za osobę.",
+  },
+  en: {
+    guests: "Guests",
+    individual: "Individual quote",
+    event: "Prices per event.",
+    person: "Prices per person.",
+  },
+} as const;

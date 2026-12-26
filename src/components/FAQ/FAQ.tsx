@@ -20,7 +20,7 @@ export const FAQ = ({ items }: FAQProps) => {
   const t = faqLabels[lang];
 
   return (
-    <section className="pt-16 mt-16 border-t border-subtle">
+    <section className="border-t section-y border-subtle">
       <Motion>
         <h2 className="text-3xl font-light tracking-tight md:text-4xl text-heading">
           {t.heading}

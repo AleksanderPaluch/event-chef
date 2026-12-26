@@ -33,17 +33,15 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
         }
       />
 
-      <main className="px-6 mx-auto pt-28 md:px-12 max-w-7xl">
-        <Motion>
-          <p className="max-w-3xl text-xl font-light leading-relaxed md:text-2xl text-heading">
-            {meta.lead}
-          </p>
-        </Motion>
+      <main className="px-6 mx-auto md:px-12 max-w-7xl">
+        <p className="max-w-3xl text-xl font-light leading-relaxed section-y md:text-2xl text-heading">
+          {meta.lead}
+        </p>
 
         {page.sections.map((section) => (
           <section
             key={section.title}
-            className="grid gap-6 pt-16 mt-16 border-t border-subtle md:grid-cols-2 md:gap-16"
+            className="grid gap-6 border-t section-y border-subtle md:grid-cols-2 md:gap-16"
           >
             <Motion>
               <h2 className={headingClass}>{section.title}</h2>
@@ -66,7 +64,7 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
           </section>
         ))}
 
-        <section className="grid gap-6 pt-16 mt-16 border-t border-subtle md:grid-cols-2 md:gap-16">
+        <section className="grid gap-6 border-t section-y border-subtle md:grid-cols-2 md:gap-16">
           <div>
             <Motion>
               <h2 className={headingClass}>{offers.heading}</h2>
@@ -82,7 +80,7 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
           </div>
         </section>
 
-        <section className="grid gap-6 pt-16 mt-16 border-t border-subtle md:grid-cols-2 md:gap-16">
+        <section className="grid gap-6 border-t section-y border-subtle md:grid-cols-2 md:gap-16">
           <Motion>
             <h2 className={headingClass}>{lang === "pl" ? "Zobacz też" : "See also"}</h2>
           </Motion>

@@ -57,7 +57,7 @@ export const Gallery = () => {
   const t = TEXT[lang];
 
   return (
-    <section className="px-6 py-24 mx-auto md:px-12 max-w-7xl">
+    <section className="section-padding">
       <Motion>
         <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
           {t.eyebrow}

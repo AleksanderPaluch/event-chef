@@ -30,11 +30,6 @@ const TRAVEL = {
   en: "Travel within Warsaw is free. Outside Warsaw we charge 2 PLN per kilometre and we travel anywhere in Poland.",
 };
 
-const SAMPLE_MENU = {
-  pl: ["Futomaki Philadelphia, 6 szt.", "Uramaki z krewetkami, 8 szt.", "Hosomaki Spicy Tuna, 6 szt."],
-  en: ["Futomaki Philadelphia, 6 pcs", "Uramaki with prawns, 8 pcs", "Hosomaki Spicy Tuna, 6 pcs"],
-};
-
 export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageContent>> = {
   catering: {
     pl: {
@@ -64,11 +59,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
           ],
         },
         {
-          title: "Przykładowe menu dla 1 osoby",
-          text: "Każde menu układamy indywidualnie do wydarzenia.",
-          items: SAMPLE_MENU.pl,
-        },
-        {
           title: "Jak zamówić",
           items: [
             "Napisz, kiedy i gdzie odbywa się wydarzenie, ile będzie osób i z jakiej okazji",
@@ -81,12 +71,12 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       faq: [
         {
           title: "Ile kosztuje catering sushi w Warszawie?",
-          answer: `Od ${minPrice("live")} zł za osobę przy grupach od 50 osób. Im mniejsza grupa, tym wyższa stawka za osobę — pełny cennik jest wyżej na tej stronie.`,
+          answer: `Od ${minPrice("live")} zł za wydarzenie dla 10–19 osób. Cena zależy od liczby gości i wariantu, a pełny cennik jest wyżej na tej stronie.`,
         },
         { title: "Czy dojazd jest płatny?", answer: TRAVEL.pl },
         {
           title: "Dla ilu osób można zamówić catering?",
-          answer: "Cennik obejmuje grupy od 8 osób. Przy mniejszej liczbie gości napisz do nas, a przygotujemy osobną wycenę.",
+          answer: "Cennik obejmuje grupy od 10 osób. Przy mniejszej liczbie gości napisz do nas, a przygotujemy osobną wycenę.",
         },
         { title: "Co muszę przygotować?", answer: "Podstawową przestrzeń na stanowisko. Resztę przywozimy ze sobą." },
         {
@@ -127,11 +117,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
           ],
         },
         {
-          title: "Sample menu per person",
-          text: "Every menu is put together individually for the event.",
-          items: SAMPLE_MENU.en,
-        },
-        {
           title: "How to order",
           items: [
             "Tell us the date, place, number of guests and the occasion",
@@ -144,12 +129,12 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       faq: [
         {
           title: "How much does sushi catering in Warsaw cost?",
-          answer: `From ${minPrice("live")} PLN per person for groups of 50 or more. The smaller the group, the higher the price per person — see the full price list above.`,
+          answer: `From ${minPrice("live")} PLN per event for 10–19 people. The price depends on the number of guests and the option you choose — see the full price list above.`,
         },
         { title: "Do you charge for travel?", answer: TRAVEL.en },
         {
           title: "What is the minimum number of guests?",
-          answer: "Our price list starts at 8 people. For a smaller group, write to us and we'll prepare a separate quote.",
+          answer: "Our price list starts at 10 people. For a smaller group, write to us and we'll prepare a separate quote.",
         },
         { title: "What do I need to prepare?", answer: "Basic space for the station. We bring everything else." },
         {
@@ -201,7 +186,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       faq: [
         {
           title: "Ile kosztuje sushi na event firmowy?",
-          answer: `Od ${minPrice("live")} zł za osobę przy grupach od 50 osób. Ostateczna cena zależy od liczby gości, wybranego wariantu i miejsca.`,
+          answer: `Od ${minPrice("live")} zł za wydarzenie dla 10–19 osób. Ostateczna cena zależy od liczby gości, wybranego wariantu i miejsca.`,
         },
         {
           title: "Czy stanowisko może stanąć w biurze albo na targach?",
@@ -254,7 +239,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       faq: [
         {
           title: "How much does sushi for a corporate event cost?",
-          answer: `From ${minPrice("live")} PLN per person for groups of 50 or more. The final price depends on the number of guests, the option you choose and the location.`,
+          answer: `From ${minPrice("live")} PLN per event for 10–19 people. The final price depends on the number of guests, the option you choose and the location.`,
         },
         {
           title: "Can the station stand in an office or at a trade fair?",
@@ -311,7 +296,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       faq: [
         {
           title: "Ile kosztują warsztaty sushi?",
-          answer: `Od ${minPrice("masterclass")} zł za osobę przy grupach od 30 osób. W cenie są produkty, narzędzia, prowadzenie i degustacja.`,
+          answer: `Od ${minPrice("masterclass")} zł za grupę do 20 osób. W cenie są produkty, narzędzia, prowadzenie i degustacja.`,
         },
         {
           title: "Czy trzeba mieć doświadczenie?",
@@ -322,8 +307,8 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
           answer: "Warsztaty trwają zwykle 2–3 godziny, a degustacja około godziny. Dodatkowo potrzebujemy mniej więcej godziny na przygotowanie stanowisk przed startem.",
         },
         {
-          title: "Od ilu osób można zorganizować warsztaty?",
-          answer: "Cennik zaczyna się od grup 8-osobowych. Przy mniejszej liczbie uczestników napisz do nas po indywidualną wycenę.",
+          title: "Ile osób może wziąć udział?",
+          answer: "Cennik obejmuje grupy do 20 osób oraz 20–30 osób. Dla większych grup przygotowujemy wycenę indywidualną.",
         },
         { title: "Czy dojeżdżacie poza Warszawę?", answer: TRAVEL.pl },
       ],
@@ -369,7 +354,7 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
       faq: [
         {
           title: "How much does a sushi workshop cost?",
-          answer: `From ${minPrice("masterclass")} PLN per person for groups of 30 or more. The price covers ingredients, tools, instruction and tasting.`,
+          answer: `From ${minPrice("masterclass")} PLN for a group of up to 20. The price covers ingredients, tools, instruction and tasting.`,
         },
         {
           title: "Do we need any experience?",
@@ -380,8 +365,8 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
           answer: "The workshop usually takes 2–3 hours and the tasting about an hour. We also need roughly an hour to prepare the stations beforehand.",
         },
         {
-          title: "What is the minimum group size?",
-          answer: "Our price list starts at 8 people. For a smaller group, write to us for an individual quote.",
+          title: "How many people can take part?",
+          answer: "Our price list covers groups of up to 20 and of 20–30 people. For larger groups we prepare an individual quote.",
         },
         { title: "Do you travel outside Warsaw?", answer: TRAVEL.en },
       ],

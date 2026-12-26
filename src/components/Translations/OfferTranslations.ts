@@ -12,12 +12,7 @@ export interface OfferData {
 interface OfferTranslation {
   heading: string;
   description: string;
-  personSuffix: string;
-  personTab: string;
-  from: string;
   includes: string;
-  pricing: string;
-  askForQuote: string;
   cta: string;
   offers: OfferData[];
 }
@@ -27,18 +22,13 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
     heading: "Pricing",
     description:
       "Prices are indicative and may vary depending on location, number of guests and individual arrangements.",
-    personSuffix: "ppl.",
-    personTab: "/ per person",
-    from: "from",
     includes: "What's included",
-    pricing: "Pricing",
-    askForQuote: "Price on request",
     cta: "Ask for a quote",
     offers: [
       {
         id: "live",
         title: "Sushi live cooking",
-        callout: "Sushi catering",
+        callout: "Sushi catering • corporate events",
         features: [
           "Custom menu",
           "Premium ingredients",
@@ -81,18 +71,13 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
     heading: "Cennik",
     description:
       "Ceny mają charakter orientacyjny i mogą się różnić w zależności od lokalizacji, liczby gości oraz indywidualnych ustaleń.",
-    personSuffix: "os.",
-    personTab: "/ os.",
-    from: "od",
     includes: "Co zawiera",
-    pricing: "Cennik",
-    askForQuote: "Zapytaj o wycenę",
     cta: "Zapytaj o wycenę",
     offers: [
       {
         id: "live",
         title: "Sushi na żywo",
-        callout: "Catering sushi",
+        callout: "Catering sushi • eventy firmowe",
         features: [
           "Indywidualne menu",
           "Produkty premium",

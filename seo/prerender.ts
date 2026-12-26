@@ -33,10 +33,10 @@ import {
   type ServicePageId,
 } from "../src/data/pages";
 import {
-  PEOPLE_TABS,
-  PRICED_PER_EVENT,
+  PRICE_LABELS,
   PRICING,
-  maxPrice,
+  fromPrice,
+  hasBasic,
   minPrice,
   type OfferId,
 } from "../src/data/pricing";
@@ -60,34 +60,22 @@ const LABELS = {
     areaLabel: "Obszar działania",
     contact: "Kontakt",
     phone: "Telefon",
-    guests: "Liczba gości",
-    from: (price: string, perEvent: boolean) => `Cena: od ${price}${perEvent ? " za wydarzenie" : " / os."}`,
-    perPerson: " / os.",
-    perEvent: " / wydarzenie",
-    currency: "zł",
     offer: "Nasza oferta",
     included: "W cenie",
     faq: "Najczęściej zadawane pytania",
     seeAlso: "Zobacz też",
     locale: "pl_PL",
-    number: "pl-PL",
   },
   en: {
     area: "Warsaw and the surrounding area, events across all of Poland",
     areaLabel: "Service area",
     contact: "Contact",
     phone: "Phone",
-    guests: "Guests",
-    from: (price: string, perEvent: boolean) => `Price: from ${price}${perEvent ? " per event" : " per person"}`,
-    perPerson: " per person",
-    perEvent: " per event",
-    currency: "PLN",
     offer: "What we offer",
     included: "Included",
     faq: "Frequently asked questions",
     seeAlso: "See also",
     locale: "en_GB",
-    number: "en-GB",
   },
 } as const;
 
@@ -95,10 +83,7 @@ const LABELS = {
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const money = (n: number, lang: Lang) =>
-  `${n.toLocaleString(LABELS[lang].number).replace(/\s/g, " ")} ${LABELS[lang].currency}`;
 const list = (items: readonly string[]) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
-const isPerEvent = (id: OfferId) => PRICED_PER_EVENT.includes(id);
 const link = (id: PageId, lang: Lang, text?: string) => {
   const meta = PAGES[id][lang];
   return `<a href="${meta.path}">${esc(text ?? meta.label)}</a>`;
@@ -106,19 +91,16 @@ const link = (id: PageId, lang: Lang, text?: string) => {
 const isServicePage = (id: PageId): id is ServicePageId => (SERVICE_PAGE_IDS as PageId[]).includes(id);
 
 function priceTable(id: OfferId, lang: Lang) {
-  const t = LABELS[lang];
-  const unit = isPerEvent(id) ? t.perEvent : t.perPerson;
-  const rows = PEOPLE_TABS.flatMap((group) => {
-    const tier = PRICING[id][group];
-    return tier ? [{ group: `${group.replace("-", "–")} ${OfferTranslations[lang].personSuffix}`, ...tier }] : [];
-  });
-  const hasBasic = rows.some((r) => r.basic);
-  return `<table><tr><th>${t.guests}</th>${hasBasic ? "<th>Basic</th>" : ""}<th>Premium</th></tr>${rows
-    .map(
-      (r) =>
-        `<tr><td>${r.group}</td>${hasBasic ? `<td>${r.basic ? money(r.basic, lang) + unit : "—"}</td>` : ""}<td>${money(r.premium, lang)}${unit}</td></tr>`,
-    )
-    .join("")}</table>`;
+  const t = PRICE_LABELS[lang];
+  const { per, tiers } = PRICING[id];
+  const basic = hasBasic(id);
+  const price = (value?: number) => (value === undefined ? "—" : fromPrice(value, per, lang));
+  const rows = tiers.map((tier) =>
+    tier.premium === undefined
+      ? `<tr><td>${tier.group[lang]}</td><td${basic ? ' colspan="2"' : ""}>${t.individual}</td></tr>`
+      : `<tr><td>${tier.group[lang]}</td>${basic ? `<td>${price(tier.basic)}</td>` : ""}<td>${price(tier.premium)}</td></tr>`,
+  );
+  return `<table><tr><th>${t.guests}</th>${basic ? "<th>Basic</th>" : ""}<th>Premium</th></tr>${rows.join("")}</table><p>${t[per]}</p>`;
 }
 
 const navHtml = (lang: Lang) =>
@@ -149,12 +131,12 @@ const AREA_SERVED = [
   { "@type": "Country", name: "Polska" },
 ];
 
+// Ceny są podawane jako „od”, dlatego bez ceny maksymalnej.
 const priceSpec = (id: OfferId) => ({
-  "@type": isPerEvent(id) ? "PriceSpecification" : "UnitPriceSpecification",
+  "@type": PRICING[id].per === "event" ? "PriceSpecification" : "UnitPriceSpecification",
   priceCurrency: "PLN",
   minPrice: minPrice(id),
-  maxPrice: maxPrice(id),
-  ...(isPerEvent(id) ? {} : { unitText: "osoba" }),
+  ...(PRICING[id].per === "event" ? {} : { unitText: "osoba" }),
 });
 
 const OFFER_PAGES: Record<OfferId, PageId> = {
@@ -221,8 +203,6 @@ function jsonLd(id: PageId, lang: Lang, meta: PageMeta) {
       areaServed: AREA_SERVED,
       offers: {
         "@type": "Offer",
-        priceCurrency: "PLN",
-        price: minPrice(offerId),
         priceSpecification: priceSpec(offerId),
       },
     });
@@ -255,7 +235,7 @@ function homeBody(lang: Lang, meta: PageMeta) {
 <section><h2>${t.offer}</h2>
 ${SERVICE_PAGE_IDS.map((id) => {
   const offerId = SERVICE_PAGES[id][lang].prices[0];
-  return `<h3>${link(id, lang)}</h3><p>${esc(cards[id])}</p><p>${t.from(money(minPrice(offerId), lang), isPerEvent(offerId))}</p>`;
+  return `<h3>${link(id, lang)}</h3><p>${esc(cards[id])}</p><p>${lang === "pl" ? "Cena" : "Price"}: ${fromPrice(minPrice(offerId), PRICING[offerId].per, lang)}</p>`;
 }).join("\n")}
 </section>
 <section><h2>${esc(about.eyebrow)}</h2><p>${esc(about.description)} ${esc(years.label)}: ${years.num}+ ${lang === "pl" ? "lat" : "years"}.</p></section>
