@@ -3,25 +3,14 @@ import { useState } from "react";
 import { Motion } from "../Motion/Motion";
 import { Button } from "../Button/Button";
 import { useLanguage } from "../Translations/LanguageContext";
-import  { OfferTranslations } from "../Translations/OfferTranslations";
-
-
-export type PeopleTab = "8-14" | "15-19" | "20-29" | "30+" | "50+" ;
-
-export interface PriceTier {
-  basic?: string;
-  premium: string;
-}
-
-export interface OfferData {
-  title: string;
-  callout: string;
-  features: string[];
-  pricing: Partial<Record<PeopleTab, PriceTier>>;
-  pricePerEvent?: boolean;
-}
-
-export const PEOPLE_TABS: PeopleTab[] = ["8-14", "15-19", "20-29", "30+", "50+"];
+import { OfferTranslations, type OfferData } from "../Translations/OfferTranslations";
+import {
+  PEOPLE_TABS,
+  PRICED_PER_EVENT,
+  PRICING,
+  type PeopleTab,
+  type PriceTier,
+} from "../../data/pricing";
 
 // ─── Tabs ─────────────────────────────────────────────────────────────────────
 
@@ -65,7 +54,7 @@ const PriceValue = ({
   personTab,
   pricePerEvent,
 }: {
-  value: string;
+  value: number;
   selectedPeople: PeopleTab;
   personTab: string;
   pricePerEvent?: boolean;
@@ -162,7 +151,7 @@ const AccordionItem = ({
             selectedPeople={selectedPeople}
             from={t.from}
             personTab={t.personTab}
-            pricePerEvent={offer.pricePerEvent}
+            pricePerEvent={PRICED_PER_EVENT.includes(offer.id)}
           />
         )}
 
@@ -219,7 +208,7 @@ const AccordionItem = ({
                         value={pricing.basic}
                         selectedPeople={selectedPeople}
                         personTab={t.personTab}
-                        pricePerEvent={offer.pricePerEvent}
+                        pricePerEvent={PRICED_PER_EVENT.includes(offer.id)}
                       />
                     </div>
                   )}
@@ -231,7 +220,7 @@ const AccordionItem = ({
                       value={pricing.premium}
                       selectedPeople={selectedPeople}
                       personTab={t.personTab}
-                      pricePerEvent={offer.pricePerEvent}
+                      pricePerEvent={PRICED_PER_EVENT.includes(offer.id)}
                     />
                   </div>
                 </div>
@@ -285,7 +274,7 @@ export const Offer = () => {
           <AccordionItem
             key={offer.title}
             offer={offer}
-            pricing={offer.pricing[selectedPeople]}
+            pricing={PRICING[offer.id][selectedPeople]}
             index={i}
             isOpen={openIndex === i}
             onToggle={() => setOpenIndex(openIndex === i ? null : i)}

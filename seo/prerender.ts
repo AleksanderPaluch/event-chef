@@ -9,11 +9,14 @@
  *
  * Gdy strona się załaduje, React podmienia ten tekst na normalny wygląd strony.
  *
- * WAŻNE: gdy zmienisz na stronie ceny, FAQ albo opisy, zmień je też tutaj (sekcja DANE).
+ * Ceny pochodzą z src/data/pricing.ts, a FAQ z FaqTranslations.ts — tych samych plików,
+ * z których korzysta strona. Nie wpisuj ich tutaj.
  */
 import fs from "node:fs";
 import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
+import { PRICING, PEOPLE_TABS, minPrice as minOf, type OfferId } from "../src/data/pricing";
+import { faqData } from "../src/components/Translations/FaqTranslations";
 
 /* ============================== DANE ============================== */
 
@@ -28,6 +31,14 @@ const AREA = "Warszawa i okolice, realizacje na terenie całej Polski";
 
 type Tier = { group: string; basic?: number; premium: number };
 type Faq = { q: string; a: string };
+const tiersOf = (id: OfferId): Tier[] =>
+  PEOPLE_TABS.flatMap((group) => {
+    const tier = PRICING[id][group];
+    return tier ? [{ group: `${group.replace("-", "–")} os.`, ...tier }] : [];
+  });
+const faqOf = (id: "live" | "masterclass" | "omakase"): Faq[] =>
+  faqData[id].pl.map((f) => ({ q: f.title, a: f.answer }));
+
 type Service = {
   slug: "live" | "masterclass" | "omakase";
   name: string;
@@ -53,7 +64,7 @@ const SERVICES: Service[] = [
     callout: "Sushi przygotowywane na żywo",
     title: "Sushi live cooking na eventy i wesela | Event Chef Warszawa",
     description:
-      "Sushi przygotowywane na żywo na oczach gości: eventy firmowe, wesela, urodziny. Bez potrzeby dostępu do wody i prądu. Warszawa i cała Polska, od 80 zł/os.",
+      `Sushi przygotowywane na żywo na oczach gości: eventy firmowe, wesela, urodziny. Bez potrzeby dostępu do wody i prądu. Warszawa i cała Polska, od ${minOf("live")} zł/os.`,
     h1: "Sushi live cooking na Twoim wydarzeniu",
     lead:
       "Live cooking to interaktywny pokaz przygotowywania sushi na żywo, połączony z degustacją serwowaną w trakcie wydarzenia. Przyjeżdżamy, przygotowujemy stanowisko i serwujemy świeże sushi na oczach Twoich gości.",
@@ -71,20 +82,8 @@ const SERVICES: Service[] = [
     forPrivate: ["Wesela", "Urodziny", "Domówki", "Wieczory panieńskie"],
     menu: ["Futomaki Philadelphia", "Uramaki z krewetkami", "Hosomaki Spicy Tuna"],
     includes: ["Indywidualne menu", "Produkty premium", "Pełna organizacja kulinarna"],
-    tiers: [
-      { group: "8–14 os.", basic: 140, premium: 160 },
-      { group: "15–19 os.", basic: 110, premium: 130 },
-      { group: "20–29 os.", basic: 100, premium: 120 },
-      { group: "30+ os.", basic: 90, premium: 100 },
-      { group: "50+ os.", basic: 80, premium: 90 },
-    ],
-    faq: [
-      { q: "Ile trwa live cooking?", a: "Standardowo 2–4 godziny, w zależności od liczby gości i wybranego pakietu." },
-      { q: "Co muszę zapewnić na miejscu?", a: "Podstawową przestrzeń roboczą — resztę organizujemy po naszej stronie." },
-      { q: "Czy sushi przygotowywane jest na bieżąco?", a: "Tak — wszystkie porcje powstają na oczach gości i są serwowane od razu." },
-      { q: "Dla ilu osób jest ta usługa?", a: "Dopasowujemy się indywidualnie — obsługujemy zarówno kameralne eventy, jak i większe wydarzenia." },
-      { q: "Czy zajmujecie się wszystkim na miejscu?", a: "Tak — przyjeżdżamy, przygotowujemy stanowisko i obsługujemy cały proces." },
-    ],
+    tiers: tiersOf("live"),
+    faq: faqOf("live"),
   },
   {
     slug: "masterclass",
@@ -92,7 +91,7 @@ const SERVICES: Service[] = [
     callout: "Warsztaty sushi",
     title: "Warsztaty sushi (masterclass) dla firm i grup | Event Chef Warszawa",
     description:
-      "Praktyczne warsztaty sushi pod okiem doświadczonego sushi mastera — idealne na integrację firmową i spotkania ze znajomymi. Warszawa i cała Polska, od 100 zł/os.",
+      `Praktyczne warsztaty sushi pod okiem doświadczonego sushi mastera — idealne na integrację firmową i spotkania ze znajomymi. Warszawa i cała Polska, od ${minOf("masterclass")} zł/os.`,
     h1: "Sushi masterclass — warsztaty przygotowywania sushi",
     lead:
       "Masterclass sushi to praktyczne warsztaty, podczas których uczestnicy uczą się przygotowywania sushi od podstaw pod okiem doświadczonego sushi mastera. Angażujące i pełne zabawy — świetne na integrację.",
@@ -110,19 +109,8 @@ const SERVICES: Service[] = [
     forPrivate: ["Urodziny", "Spotkania z przyjaciółmi", "Wieczory tematyczne", "Prezent kulinarny"],
     menu: ["Futomaki Philadelphia", "Uramaki z krewetkami", "Hosomaki Spicy Tuna"],
     includes: ["Interaktywny pokaz", "Nauka krok po kroku", "Degustacja przygotowanych dań"],
-    tiers: [
-      { group: "8–14 os.", basic: 150, premium: 160 },
-      { group: "15–19 os.", basic: 120, premium: 130 },
-      { group: "20–29 os.", basic: 110, premium: 120 },
-      { group: "30+ os.", basic: 100, premium: 110 },
-    ],
-    faq: [
-      { q: "Dla kogo jest masterclass?", a: "Dla każdego — zarówno początkujących, jak i osób, które chcą uporządkować technikę." },
-      { q: "Czy potrzebuję własnego sprzętu?", a: "Nie — zapewniamy wszystkie składniki i narzędzia potrzebne do pracy." },
-      { q: "Ile trwa szkolenie?", a: "Zazwyczaj 2–3 godziny, w zależności od zakresu i poziomu grupy." },
-      { q: "Czy po zajęciach można zjeść przygotowane sushi?", a: "Tak — wszystkie przygotowane rolki są degustowane na miejscu." },
-      { q: "Czy to dobry pomysł na event firmowy lub integrację?", a: "Tak — to połączenie nauki i wspólnego doświadczenia, które świetnie sprawdza się jako integracja." },
-    ],
+    tiers: tiersOf("masterclass"),
+    faq: faqOf("masterclass"),
   },
   {
     slug: "omakase",
@@ -130,7 +118,7 @@ const SERVICES: Service[] = [
     callout: "Ekskluzywna kolacja",
     title: "Kolacja omakase z szefem sushi w Twoim miejscu | Event Chef",
     description:
-      "Ekskluzywna kolacja omakase: autorskie menu sushi i sashimi z sezonowych składników, przygotowywane na żywo przez szefa kuchni. Warszawa i cała Polska, od 300 zł/os.",
+      `Ekskluzywna kolacja omakase: autorskie menu sushi i sashimi z sezonowych składników, przygotowywane na żywo przez szefa kuchni. Warszawa i cała Polska, od ${minOf("omakase")} zł/os.`,
     h1: "Omakase — ekskluzywna kolacja z szefem sushi",
     lead:
       "Omakase to ekskluzywne doświadczenie kulinarne, w którym goście oddają się w ręce szefa kuchni. Menu powstaje na bieżąco, w oparciu o najlepsze, sezonowe produkty i autorską wizję sushi mastera.",
@@ -148,17 +136,8 @@ const SERVICES: Service[] = [
     forPrivate: ["Kolacje prywatne", "Rocznice", "Urodziny premium", "Wyjątkowe okazje"],
     menu: ["Sushi i sashimi", "Premium seafood", "Unikalne dodatki i sosy"],
     includes: ["Autorskie menu omakase", "Sezonowe składniki najwyższej jakości", "Indywidualny serwis szefa"],
-    tiers: [
-      { group: "8–14 os.", premium: 350 },
-      { group: "15–19 os.", premium: 300 },
-    ],
-    faq: [
-      { q: "Na czym polega omakase?", a: "To indywidualne doświadczenie — menu dobierane jest na bieżąco przez szefa kuchni." },
-      { q: "Ile trwa kolacja omakase?", a: "Zazwyczaj 1,5–3 godziny — tempo dostosowane jest do gości." },
-      { q: "Czy można zgłosić preferencje lub alergie?", a: "Tak — przed wydarzeniem zbieramy wszystkie informacje i dopasowujemy menu." },
-      { q: "Gdzie odbywa się omakase?", a: "W przestrzeni klienta — tworzymy prywatne doświadczenie kulinarne na miejscu." },
-      { q: "Czy to jest prywatne doświadczenie?", a: "Tak — wszystko odbywa się w kameralnej, dopasowanej formule." },
-    ],
+    tiers: tiersOf("omakase"),
+    faq: faqOf("omakase"),
   },
 ];
 
@@ -166,10 +145,7 @@ const WEDDING = {
   name: "Wesela",
   callout: "Catering weselny",
   includes: ["Specjalne menu weselne", "Sushi w formie bufetu", "Realizacja na terenie całej Polski"],
-  tiers: [
-    { group: "20–29 os.", basic: 3000, premium: 3500 },
-    { group: "30+ os.", basic: 3500, premium: 4000 },
-  ] as Tier[],
+  tiers: tiersOf("wedding"),
 };
 
 const HOME = {
@@ -236,7 +212,7 @@ const business = {
     { "@type": "Country", name: "Polska" },
   ],
   servesCuisine: ["Sushi", "Kuchnia japońska"],
-  priceRange: "80–350 zł / os.",
+  priceRange: `${minOf("live")}–${PRICING.omakase["8-14"]!.premium} zł / os.`,
   knowsLanguage: ["pl", "en"],
   sameAs: [INSTAGRAM, FACEBOOK],
   hasOfferCatalog: {

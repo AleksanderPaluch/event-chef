@@ -1,12 +1,12 @@
 import type { Lang } from "./FormTranslations";
 
 
-interface FAQItem {
+export interface FAQItem {
   title: string;
   answer: string;
 }
 
-const faqData: Record<"live" | "masterclass" | "omakase", Record<Lang, FAQItem[]>> = {
+export const faqData: Record<"live" | "masterclass" | "omakase", Record<Lang, FAQItem[]>> = {
   live: {
     en: [
 

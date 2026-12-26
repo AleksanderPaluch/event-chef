@@ -12,9 +12,7 @@ import { MasterclassTranslations } from "../components/Translations/MasterclassT
 export default function MasterclassPage() {
   const { lang } = useLanguage();
   const t = MasterclassTranslations[lang];
-    
-    const faqItems = useFAQ("live", lang);
-  
+  const faqItems = useFAQ("masterclass", lang);
 
   const heading = {
     en: (

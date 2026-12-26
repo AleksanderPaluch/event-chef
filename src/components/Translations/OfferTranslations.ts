@@ -1,5 +1,13 @@
-import type { OfferData } from "../Offer/Offer";
+import type { OfferId } from "../../data/pricing";
 import type { Lang } from "./FormTranslations";
+
+/** Ceny są w src/data/pricing.ts — tutaj tylko teksty. */
+export interface OfferData {
+  id: OfferId;
+  title: string;
+  callout: string;
+  features: string[];
+}
 
 interface OfferTranslation {
   heading: string;
@@ -28,6 +36,7 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
     cta: "Ask for a quote",
     offers: [
       {
+        id: "live",
         title: "Live Cooking",
         callout: "Live sushi",
         features: [
@@ -35,15 +44,9 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
           "Premium ingredients",
           "Full culinary organisation",
         ],
-        pricing: {
-          "8-14": { basic: "140", premium: "160" },
-          "15-19": { basic: "110", premium: "130" },
-          "20-29": { basic: "100", premium: "120" },
-          "30+": { basic: "90", premium: "100" },
-                  "50+": { basic: "80", premium: "90" },
-        },
       },
       {
+        id: "masterclass",
         title: "Masterclass",
         callout: "Sushi workshop",
         features: [
@@ -51,15 +54,9 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
           "Step-by-step instruction",
           "Tasting of prepared dishes",
         ],
-        pricing: {
-          "8-14": { basic: "150", premium: "160" },
-        "15-19": { basic: "140", premium: "150" },
-          "20-29": { basic: "130", premium: "140" },
-          "30+": { basic: "120", premium: "130" },
-       
-        },
       },
       {
+        id: "omakase",
         title: "Omakase",
         callout: "Exclusive dinner",
         features: [
@@ -67,13 +64,9 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
           "Seasonal top-quality ingredients",
           "Personal chef service",
         ],
-        pricing: {
-          "8-14": { premium: "350" },
-          "15-19": { premium: "300" },
-        },
-        pricePerEvent: true,
       },
       {
+        id: "wedding",
         title: "Weddings",
         callout: "Wedding catering",
         features: [
@@ -81,10 +74,6 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
           "Sushi buffet style",
           "Nationwide delivery across Poland",
         ],
-        pricing: {
-          "20-29": { basic: "3000", premium: "3500" },
-          "30+": { basic: "3500", premium: "4000" },
-        },
       },
     ],
   },
@@ -101,6 +90,7 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
     cta: "Zapytaj o wycenę",
     offers: [
       {
+        id: "live",
         title: "Live Cooking",
         callout: "Sushi na żywo",
         features: [
@@ -108,15 +98,9 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
           "Produkty premium",
           "Pełna organizacja kulinarna",
         ],
-        pricing: {
-          "8-14": { basic: "140", premium: "160" },
-          "15-19": { basic: "110", premium: "130" },
-          "20-29": { basic: "100", premium: "120" },
-          "30+": { basic: "90", premium: "100" },
-             "50+": { basic: "80", premium: "90" },
-        },
       },
       {
+        id: "masterclass",
         title: "Masterclass",
         callout: "Warsztaty sushi",
         features: [
@@ -124,15 +108,9 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
           "Nauka krok po kroku",
           "Degustacja przygotowanych dań",
         ],
-        pricing: {
-          "8-14": { basic: "150", premium: "160" },
-          "15-19": { basic: "140", premium: "150" },
-          "20-29": { basic: "130", premium: "140" },
-          "30+": { basic: "120", premium: "130" },
-          
-        },
       },
       {
+        id: "omakase",
         title: "Omakase",
         callout: "Ekskluzywna kolacja",
         features: [
@@ -140,12 +118,9 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
           "Sezonowe składniki najwyższej jakości",
           "Indywidualny serwis szefa",
         ],
-        pricing: {
-          "8-14": { premium: "350" },
-          "15-19": { premium: "300" },
-        },
       },
       {
+        id: "wedding",
         title: "Wesela",
         callout: "Catering weselny",
         features: [
@@ -153,11 +128,6 @@ export const OfferTranslations: Record<Lang, OfferTranslation> = {
           "Sushi w formie bufetu",
           "Realizacja na terenie całej Polski",
         ],
-        pricing: {
-          "20-29": { basic: "3000", premium: "3500" },
-          "30+": { basic: "3500", premium: "4000" },
-        },
-        pricePerEvent: true,
       },
     ],
   },
