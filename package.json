@@ -4,7 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "zdjecia": "node scripts/zdjecia.mjs",
+    "predev": "npm run zdjecia",
     "dev": "vite",
+    "prebuild": "npm run zdjecia",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -34,6 +37,7 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "postcss": "^8.5.6",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.17",
     "tailwindcss-cli": "^0.1.2",
     "typescript": "~5.9.3",

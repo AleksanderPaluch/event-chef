@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Robione z folderu zdjecia/ (scripts/zdjecia.mjs)
+src/assets/photos
