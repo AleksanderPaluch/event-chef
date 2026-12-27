@@ -65,6 +65,9 @@ const FOCUS: Partial<Record<PageId, string>> = {
   corporate: "70% 30%",
 };
 
+/** Te zdjęcia mają przejście w czerń po lewej już w samym pliku. */
+const FADED_PHOTOS: PageId[] = ["omakase", "workshops"];
+
 const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
   const landscape = photoSource(`hero-${page}`);
   const portrait = photoSource(`hero-${page}-mobile`);
@@ -100,7 +103,11 @@ export const Hero = ({ page, alt, ...contentProps }: HeroProps) => {
         className="relative w-full h-[100svh] md:portrait:h-[70svh] overflow-hidden"
       >
         <HeroPhoto page={page} alt={alt} />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-black/40 md:bg-black/25" />
+        {/* Lewa strona zdjęcia przechodzi w czerń (tablet i komputer) */}
+        {!FADED_PHOTOS.includes(page) && (
+          <div className="absolute inset-0 hidden md:block bg-[linear-gradient(to_right,#000_6%,rgb(0_0_0/0.85)_20%,rgb(0_0_0/0.45)_36%,transparent_54%)]" />
+        )}
         {/* Ciemniej pod tekstem, w lewym dolnym rogu */}
         <div className="absolute inset-0 bg-gradient-to-tr from-black/70 via-black/20 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
