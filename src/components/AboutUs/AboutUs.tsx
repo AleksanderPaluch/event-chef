@@ -3,7 +3,6 @@ import { animate, useInView } from "framer-motion";
 import { MdStar, MdStarHalf, MdStarBorder } from "react-icons/md";
 import { FcGoogle } from "react-icons/fc";
 import { getRelativeDate } from "./helpers";
-import { Reveal } from "../Reveal/Reveal";
 import { useLanguage } from "../Translations/useLanguage";
 import { AboutTranslations, type Testimonial } from "../Translations/AboutTranslations";
 
@@ -88,7 +87,7 @@ const ReviewCard = ({
     ];
 
   return (
-    <div className="flex flex-col h-full gap-3 p-6 bg-white border shadow-sm rounded-xl dark:bg-zinc-950 border-zinc-300 dark:border-zinc-800 dark:shadow-none">
+    <div className="flex flex-col flex-shrink-0 w-72 gap-3 p-6 bg-white border shadow-sm rounded-xl dark:bg-zinc-950 border-zinc-300 dark:border-zinc-800 dark:shadow-none">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div
@@ -116,6 +115,30 @@ const ReviewCard = ({
     </div>
   );
 };
+
+// ─── Scrolling strip ──────────────────────────────────────────────────────────
+
+/** Każda opinia jest raz; druga, ukryta dla czytników kopia tylko domyka pętlę. */
+const TestimonialStrip = ({ testimonials }: { testimonials: Testimonial[] }) => (
+  <div className="relative overflow-hidden motion-reduce:overflow-x-auto">
+    <div className="absolute top-0 bottom-0 left-0 z-10 w-16 pointer-events-none bg-gradient-to-r from-neutral-50 dark:from-black to-transparent motion-reduce:hidden" />
+    <div className="absolute top-0 bottom-0 right-0 z-10 w-16 pointer-events-none bg-gradient-to-l from-neutral-50 dark:from-black to-transparent motion-reduce:hidden" />
+
+    <div className="flex w-max animate-reviews hover:[animation-play-state:paused] motion-reduce:animate-none">
+      {[false, true].map((copy) => (
+        <div
+          key={String(copy)}
+          aria-hidden={copy}
+          className={`flex gap-4 pr-4 ${copy ? "motion-reduce:hidden" : ""}`}
+        >
+          {testimonials.map((t) => (
+            <ReviewCard key={t.id} {...t} />
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+);
 
 // ─── Main section ─────────────────────────────────────────────────────────────
 
@@ -160,13 +183,7 @@ export const AboutSection = () => {
           </h3>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
-          {t.testimonials.map((review, i) => (
-            <Reveal key={review.id} delay={(i % 3) * 0.12}>
-              <ReviewCard {...review} />
-            </Reveal>
-          ))}
-        </div>
+        <TestimonialStrip testimonials={t.testimonials} />
       </div>
     </section>
   );
