@@ -32,7 +32,7 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "a
   const t = HeroTranslations[lang];
 
   return (
-    <div className="absolute inset-x-0 z-10 page-width bottom-32 md:bottom-16 lg:bottom-20">
+    <div className="absolute inset-x-0 z-10 page-width max-w-7xl bottom-32 md:bottom-16 lg:bottom-20">
       {eyebrow && (
         <span className="uppercase tracking-[0.4em] text-amber-400 text-sm font-bold">
           {eyebrow}
