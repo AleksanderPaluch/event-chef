@@ -59,13 +59,6 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "a
   );
 };
 
-/** Najważniejszy punkt zdjęcia (poziomo pionowo), gdy ekran przycina boki. Domyślnie środek. */
-const FOCUS: Partial<Record<PageId, string>> = {
-  workshops: "45% 30%",
-  omakase: "45% 30%",
-  corporate: "70% 30%",
-};
-
 const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
   const landscape = photoSource(`hero-${page}`);
   const portrait = photoSource(`hero-${page}-mobile`);
@@ -79,20 +72,24 @@ const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
 
   if (!mobile) return <div className="absolute inset-0 bg-zinc-500" />;
 
+  // Tablet i komputer: prawie kwadratowe zdjęcie na środku, po bokach czerń.
+  // Dłuższe przejście po lewej (pod tekstem), krótsze po prawej.
   return (
-    <picture>
-      {landscape && (
-        <source media={DESKTOP_QUERY} srcSet={landscape.srcSet} sizes={DESKTOP_SIZES} />
-      )}
-      <motion.img
-        {...mobile}
-        sizes={mobileSizes(Boolean(portrait))}
-        alt={alt}
-        fetchPriority="high"
-        style={{ objectPosition: FOCUS[page] ?? "50% 30%", scale: isDesktop && !reducedMotion ? scale : 1 }}
-        className="absolute inset-0 object-cover w-full h-full origin-bottom"
-      />
-    </picture>
+    <div className="absolute inset-0 overflow-hidden md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-full md:max-w-[120svh] md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.15)_10%,rgb(0_0_0/0.55)_26%,#000_44%,#000_80%,transparent)]">
+      <picture>
+        {landscape && (
+          <source media={DESKTOP_QUERY} srcSet={landscape.srcSet} sizes={DESKTOP_SIZES} />
+        )}
+        <motion.img
+          {...mobile}
+          sizes={mobileSizes(Boolean(portrait))}
+          alt={alt}
+          fetchPriority="high"
+          style={{ scale: isDesktop && !reducedMotion ? scale : 1 }}
+          className="absolute inset-0 object-cover w-full h-full origin-bottom object-[50%_30%]"
+        />
+      </picture>
+    </div>
   );
 };
 
@@ -105,12 +102,10 @@ export const Hero = ({ page, alt, ...contentProps }: HeroProps) => {
       {/* Na pionowym tablecie niżej, żeby poziome zdjęcie nie traciło boków */}
       <section
         id="home"
-        className="relative w-full h-[100svh] md:portrait:h-[70svh] overflow-hidden"
+        className="relative w-full h-[100svh] md:portrait:h-[70svh] overflow-hidden bg-black"
       >
         <HeroPhoto page={page} alt={alt} />
-        <div className="absolute inset-0 bg-black/40 md:bg-black/25" />
-        {/* Krótkie przejście w czerń na obu bokach (tablet i komputer) */}
-        <div className="absolute inset-0 hidden md:block bg-[linear-gradient(to_right,#000,rgb(0_0_0/0.6)_8%,transparent_20%,transparent_80%,rgb(0_0_0/0.6)_92%,#000)]" />
+        <div className="absolute inset-0 bg-black/40 md:bg-black/10" />
         {/* Ciemniej pod tekstem, w lewym dolnym rogu */}
         <div className="absolute inset-0 bg-gradient-to-tr from-black/70 via-black/20 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />

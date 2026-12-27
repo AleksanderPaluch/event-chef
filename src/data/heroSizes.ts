@@ -2,7 +2,7 @@
 
 /** Od tej szerokości (tablet i komputer) pokazuje się zdjęcie poziome, poniżej (telefon) wersja -mobile. */
 export const DESKTOP_QUERY = "(min-width: 768px)";
-/** Na pionowym tablecie zdjęcie jest wyższe niż wynika z szerokości ekranu. */
-export const DESKTOP_SIZES = "max(100vw, 125vh)";
+/** Zdjęcie ma proporcje 6:5 i wypełnia całą wysokość ekranu. */
+export const DESKTOP_SIZES = "120vh";
 /** Na telefonie zdjęcie wypełnia całą wysokość ekranu, więc poziome kadry są szersze niż ekran. */
 export const mobileSizes = (portrait: boolean) => (portrait ? "max(100vw, 60vh)" : "max(100vw, 178vh)");
