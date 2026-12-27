@@ -1,4 +1,5 @@
 import { ReactLenis } from "lenis/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useSyncExternalStore } from "react";
 import { Button } from "../Button/Button";
 import { HeroTranslations } from "../Translations/HeroTranslations";
@@ -60,18 +61,22 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "a
 
 /** Najważniejszy punkt zdjęcia (poziomo pionowo), gdy ekran przycina boki. Domyślnie środek. */
 const FOCUS: Partial<Record<PageId, string>> = {
-  workshops: "67% 30%",
-  omakase: "68% 30%",
+  workshops: "45% 30%",
+  omakase: "45% 30%",
   corporate: "70% 30%",
 };
-
-/** Te zdjęcia mają przejście w czerń po lewej już w samym pliku. */
-const FADED_PHOTOS: PageId[] = ["omakase", "workshops"];
 
 const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
   const landscape = photoSource(`hero-${page}`);
   const portrait = photoSource(`hero-${page}-mobile`);
   const mobile = portrait ?? landscape;
+
+  // Zoom przy przewijaniu, tylko na tablecie i komputerze
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const reducedMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  const scale = useTransform(scrollY, [0, 650], [1, 1.6]);
+
   if (!mobile) return <div className="absolute inset-0 bg-zinc-500" />;
 
   return (
@@ -79,13 +84,13 @@ const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
       {landscape && (
         <source media={DESKTOP_QUERY} srcSet={landscape.srcSet} sizes={DESKTOP_SIZES} />
       )}
-      <img
+      <motion.img
         {...mobile}
         sizes={mobileSizes(Boolean(portrait))}
         alt={alt}
         fetchPriority="high"
-        style={{ objectPosition: FOCUS[page] ?? "50% 30%" }}
-        className="absolute inset-0 object-cover w-full h-full"
+        style={{ objectPosition: FOCUS[page] ?? "50% 30%", scale: isDesktop && !reducedMotion ? scale : 1 }}
+        className="absolute inset-0 object-cover w-full h-full origin-bottom"
       />
     </picture>
   );
@@ -104,10 +109,8 @@ export const Hero = ({ page, alt, ...contentProps }: HeroProps) => {
       >
         <HeroPhoto page={page} alt={alt} />
         <div className="absolute inset-0 bg-black/40 md:bg-black/25" />
-        {/* Lewa strona zdjęcia przechodzi w czerń (tablet i komputer) */}
-        {!FADED_PHOTOS.includes(page) && (
-          <div className="absolute inset-0 hidden md:block bg-[linear-gradient(to_right,#000_6%,rgb(0_0_0/0.85)_20%,rgb(0_0_0/0.45)_36%,transparent_54%)]" />
-        )}
+        {/* Krótkie przejście w czerń na obu bokach (tablet i komputer) */}
+        <div className="absolute inset-0 hidden md:block bg-[linear-gradient(to_right,#000,rgb(0_0_0/0.6)_8%,transparent_20%,transparent_80%,rgb(0_0_0/0.6)_92%,#000)]" />
         {/* Ciemniej pod tekstem, w lewym dolnym rogu */}
         <div className="absolute inset-0 bg-gradient-to-tr from-black/70 via-black/20 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
