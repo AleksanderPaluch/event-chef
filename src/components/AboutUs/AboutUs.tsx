@@ -5,7 +5,7 @@ import { FcGoogle } from "react-icons/fc";
 import { getRelativeDate } from "./helpers";
 import { Reveal } from "../Reveal/Reveal";
 import { useLanguage } from "../Translations/useLanguage";
-import { AboutTranslations } from "../Translations/AboutTranslations";
+import { AboutTranslations, type Testimonial } from "../Translations/AboutTranslations";
 
 
 
@@ -57,22 +57,31 @@ const AVATAR_COLORS = [
   "bg-pink-500",
 ];
 
+const Stars = ({ rating }: { rating: number }) => {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  const empty = 5 - full - (half ? 1 : 0);
+
+  return (
+    <div className="flex items-center gap-0.5" role="img" aria-label={`${rating}/5`}>
+      {[...Array(full)].map((_, i) => (
+        <MdStar key={`f${i}`} className="text-[#FBBC04] text-lg" />
+      ))}
+      {half && <MdStarHalf className="text-[#FBBC04] text-lg" />}
+      {[...Array(empty)].map((_, i) => (
+        <MdStarBorder key={`e${i}`} className="text-[#FBBC04] text-lg" />
+      ))}
+    </div>
+  );
+};
+
 const ReviewCard = ({
   name,
   info,
   rating,
   createdAt,
-}: {
-  name: string;
-  info: string;
-  rating: number;
-  createdAt: string;
-}) => {
+}: Testimonial) => {
   const { lang } = useLanguage();
-  const full = Math.floor(rating);
-  const half = rating % 1 >= 0.5;
-  const empty = 5 - full - (half ? 1 : 0);
-
   const colorClass =
     AVATAR_COLORS[
       name.split("").reduce((acc, c) => acc + c.charCodeAt(0), 0) % AVATAR_COLORS.length
@@ -91,27 +100,19 @@ const ReviewCard = ({
             <p className="text-sm font-medium leading-tight text-zinc-900 dark:text-zinc-100">
               {name}
             </p>
-            <p className="text-xs text-zinc-400 dark:text-zinc-500 leading-tight mt-0.5">
-              {getRelativeDate(createdAt, lang)}
-            </p>
+            {createdAt && (
+              <p className="text-xs text-zinc-400 dark:text-zinc-500 leading-tight mt-0.5">
+                {getRelativeDate(createdAt, lang)}
+              </p>
+            )}
           </div>
         </div>
         <FcGoogle className="flex-shrink-0 text-2xl" />
       </div>
 
-      <div className="flex items-center gap-0.5">
-        {[...Array(full)].map((_, i) => (
-          <MdStar key={`f${i}`} className="text-[#FBBC04] text-lg" />
-        ))}
-        {half && <MdStarHalf className="text-[#FBBC04] text-lg" />}
-        {[...Array(empty)].map((_, i) => (
-          <MdStarBorder key={`e${i}`} className="text-[#FBBC04] text-lg" />
-        ))}
-      </div>
+      {rating !== undefined && <Stars rating={rating} />}
 
-      <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-        {info}
-      </p>
+      {info && <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{info}</p>}
     </div>
   );
 };
@@ -161,7 +162,7 @@ export const AboutSection = () => {
 
         <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
           {t.testimonials.map((review, i) => (
-            <Reveal key={review.id} delay={i * 0.12}>
+            <Reveal key={review.id} delay={(i % 3) * 0.12}>
               <ReviewCard {...review} />
             </Reveal>
           ))}

@@ -1,24 +1,7 @@
 import { Resend } from "resend";
+import { confirmationEmail } from "./_confirmation-email.js";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-
-// Potwierdzenie dla klienta, w języku, w którym wypełnił formularz
-const CONFIRMATION = {
-  pl: {
-    subject: "Otrzymaliśmy Twoje zapytanie – EventChef",
-    greeting: (name) => `Cześć, ${name}! 👋`,
-    thanks:
-      "Dziękujemy za przesłanie zapytania. Otrzymaliśmy Twoją wiadomość i już pracujemy nad spersonalizowaną ofertą.",
-    reply: "Odpiszemy do Ciebie w ciągu <strong>24 godzin</strong>.",
-  },
-  en: {
-    subject: "We've received your enquiry – EventChef",
-    greeting: (name) => `Hi ${name}! 👋`,
-    thanks:
-      "Thank you for your enquiry. We've received your message and are already working on a personalised offer.",
-    reply: "We'll get back to you within <strong>24 hours</strong>.",
-  },
-};
 
 // Treść z formularza trafia do HTML-a maila, więc nie może zawierać własnych znaczników
 const escapeHtml = (value) =>
@@ -39,7 +22,6 @@ export default async function handler(req, res) {
   ].map((field) => escapeHtml(req.body[field]));
 
   const isEnglish = lang === "en";
-  const confirmation = CONFIRMATION[isEnglish ? "en" : "pl"];
     const langLabel = isEnglish
       ? "🇬🇧 English — odpowiedz po angielsku"
       : "🇵🇱 Polski — odpowiedz po polsku";
@@ -47,24 +29,11 @@ export default async function handler(req, res) {
     try {
     // ── Email 1: Confirmation to the client ──────────────────────────────
     await resend.emails.send({
-      from: "EventChef <no-reply@eventchef.pl>",
+      from: "Event Chef <no-reply@eventchef.pl>",
       to: req.body.email,
-      subject: confirmation.subject,
-      html: `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
-          <h2 style="font-size: 22px; margin-bottom: 8px;">${confirmation.greeting(name)}</h2>
-          <p style="font-size: 16px; line-height: 1.6; color: #444;">
-            ${confirmation.thanks}
-          </p>
-          <p style="font-size: 16px; line-height: 1.6; color: #444;">
-            ${confirmation.reply}
-          </p>
-          <hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;" />
-          <p style="font-size: 13px; color: #999;">
-            EventChef · eventchef.pl
-          </p>
-        </div>
-      `,
+      // Odpowiedź klienta trafia do Was, a nie na skrzynkę no-reply
+      replyTo: "kontakt@eventchef.pl",
+      ...confirmationEmail({ lang: isEnglish ? "en" : "pl", name, eventType, date, guests, location }),
     });
 
     // ── Email 2: Lead notification to owner ──────────────────────────────

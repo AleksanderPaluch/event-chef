@@ -1,8 +1,25 @@
 import type { Lang } from "./FormTranslations";
 
+/** Opinie: tekst, ocena i data są opcjonalne — czego nie ma, tego karta nie pokazuje. */
+export interface Testimonial {
+  id: number;
+  name: string;
+  info?: string;
+  rating?: number;
+  createdAt?: string;
+}
 
+interface AboutT {
+  eyebrow: string;
+  heading1: string;
+  heading2: string;
+  description: string;
+  testimonialsHeading: string;
+  stats: { num: number; suffix: string; label: string }[];
+  testimonials: Testimonial[];
+}
 
-export const AboutTranslations = {
+export const AboutTranslations: Record<Lang, AboutT> = {
   en: {
     eyebrow: "About us",
     heading1: "A passion for sushi,",
@@ -36,6 +53,22 @@ export const AboutTranslations = {
         info: "Professional service and delicious sushi. Will definitely use again!",
         rating: 5,
         createdAt: "2025-02-09",
+      },
+      {
+        id: 4,
+        name: "Dima",
+        rating: 5,
+      },
+      {
+        id: 5,
+        name: "Weronika Łebkowska",
+        info: "Highly recommend. Professional approach and tasty sushi! 😊",
+        rating: 5,
+      },
+      {
+        id: 6,
+        name: "Emil H.",
+        info: "Super!! I warmly recommend them!",
       },
     ],
   },
@@ -73,8 +106,22 @@ export const AboutTranslations = {
         rating: 5,
         createdAt: "2025-02-09",
       },
+      {
+        id: 4,
+        name: "Dima",
+        rating: 5,
+      },
+      {
+        id: 5,
+        name: "Weronika Łebkowska",
+        info: "Bardzo polecam. Profesjonalne podejście i smaczne sushi! 😊",
+        rating: 5,
+      },
+      {
+        id: 6,
+        name: "Emil H.",
+        info: "Super!! Polecam serdecznie!",
+      },
     ],
   },
-} as const;
-
-export type AboutT = typeof AboutTranslations[Lang];
+};
