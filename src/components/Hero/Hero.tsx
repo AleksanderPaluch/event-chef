@@ -5,7 +5,7 @@ import { Button } from "../Button/Button";
 import { HeroTranslations } from "../Translations/HeroTranslations";
 import { useLanguage } from "../Translations/useLanguage";
 import type { PageId } from "../../data/pages";
-import { DESKTOP_QUERY, DESKTOP_SIZES, mobileSizes } from "../../data/heroSizes";
+import { DESKTOP_QUERY, FADED_HERO, desktopSizes, mobileSizes } from "../../data/heroSizes";
 import { photoSource } from "../Photo/photos";
 
 export interface HeroProps {
@@ -59,6 +59,11 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "a
   );
 };
 
+// Tablet i komputer: prawie kwadratowe zdjęcie na środku, po bokach czerń.
+// Dłuższe przejście po lewej (pod tekstem), krótsze po prawej.
+const FADE =
+  "md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-full md:max-w-7xl md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.15)_5%,rgb(0_0_0/0.55)_13%,#000_22%,#000_90%,transparent)]";
+
 const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
   const landscape = photoSource(`hero-${page}`);
   const portrait = photoSource(`hero-${page}-mobile`);
@@ -72,13 +77,11 @@ const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
 
   if (!mobile) return <div className="absolute inset-0 bg-zinc-500" />;
 
-  // Tablet i komputer: prawie kwadratowe zdjęcie na środku, po bokach czerń.
-  // Dłuższe przejście po lewej (pod tekstem), krótsze po prawej.
   return (
-    <div className="absolute inset-0 overflow-hidden md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-full md:max-w-7xl md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.15)_5%,rgb(0_0_0/0.55)_13%,#000_22%,#000_90%,transparent)]">
+    <div className={`absolute inset-0 overflow-hidden ${FADED_HERO.includes(page) ? FADE : ""}`}>
       <picture>
         {landscape && (
-          <source media={DESKTOP_QUERY} srcSet={landscape.srcSet} sizes={DESKTOP_SIZES} />
+          <source media={DESKTOP_QUERY} srcSet={landscape.srcSet} sizes={desktopSizes(page)} />
         )}
         <motion.img
           {...mobile}
@@ -105,7 +108,9 @@ export const Hero = ({ page, alt, ...contentProps }: HeroProps) => {
         className="relative w-full h-[100svh] md:portrait:h-[70svh] overflow-hidden bg-black"
       >
         <HeroPhoto page={page} alt={alt} />
-        <div className="absolute inset-0 bg-black/40 md:bg-black/10" />
+        <div
+          className={`absolute inset-0 bg-black/40 ${FADED_HERO.includes(page) ? "md:bg-black/10" : "md:bg-black/20"}`}
+        />
         {/* Ciemniej pod tekstem, w lewym dolnym rogu */}
         <div className="absolute inset-0 bg-gradient-to-tr from-black/70 via-black/20 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
