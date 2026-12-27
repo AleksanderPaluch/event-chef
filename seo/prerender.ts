@@ -124,7 +124,11 @@ const contactHtml = (lang: Lang) => {
 const faqHtml = (faq: readonly FAQItem[], lang: Lang) =>
   `<section><h2>${LABELS[lang].faq}</h2>${faq.map((f) => `<h3>${esc(f.title)}</h3><p>${esc(f.answer)}</p>`).join("")}</section>`;
 
-const STYLE = `<style>#seo-static{max-width:860px;margin:0 auto;padding:48px 20px;font-family:Manrope,system-ui,sans-serif;color:#d6d3d1;background:#000;line-height:1.6}#seo-static h1,#seo-static h2,#seo-static h3{color:#fafaf9;line-height:1.25}#seo-static a{color:#f59e0b}#seo-static table{border-collapse:collapse;margin:8px 0 16px}#seo-static td,#seo-static th{border-bottom:1px solid #292524;padding:6px 14px 6px 0;text-align:left}</style>`;
+// Zanim wczyta się aplikacja, tekst dla wyszukiwarek przykrywa czarne tło, żeby nie migał przy wejściu.
+// Gdy strona ładuje się dłużej niż 6 s albo JavaScript jest wyłączony, tło znika i tekst da się czytać.
+const COVER = `#seo-static::before{content:"";position:fixed;inset:0;z-index:1;background:#000;animation:seo-cover 0s 6s forwards}@keyframes seo-cover{to{visibility:hidden}}`;
+
+const STYLE = `<style>${COVER}#seo-static{max-width:860px;margin:0 auto;padding:48px 20px;font-family:Manrope,system-ui,sans-serif;color:#d6d3d1;background:#000;line-height:1.6}#seo-static h1,#seo-static h2,#seo-static h3{color:#fafaf9;line-height:1.25}#seo-static a{color:#f59e0b}#seo-static table{border-collapse:collapse;margin:8px 0 16px}#seo-static td,#seo-static th{border-bottom:1px solid #292524;padding:6px 14px 6px 0;text-align:left}</style><noscript><style>#seo-static::before{display:none}</style></noscript>`;
 
 /* ============================== JSON-LD ============================== */
 
