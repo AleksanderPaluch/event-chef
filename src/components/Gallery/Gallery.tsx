@@ -1,54 +1,18 @@
+import { Photo } from "../Photo/Photo";
+import { Reveal } from "../Reveal/Reveal";
 import { useLanguage } from "../Translations/useLanguage";
 
-/**
- * Zdjęcia: src/assets/gallery/<nazwa>-<szerokość>.webp, w dwóch szerokościach.
- * Podmiana zdjęcia pod tą samą nazwą nie wymaga zmian w kodzie.
- */
-const files = import.meta.glob<string>("../../assets/gallery/*.webp", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-
-const source = (name: string) => {
-  const variants = Object.entries(files)
-    .flatMap(([file, url]) => {
-      const match = file.match(/\/([^/]+)-(\d+)\.webp$/);
-      return match?.[1] === name ? [{ url, width: Number(match[2]) }] : [];
-    })
-    .sort((a, b) => a.width - b.width);
-  return {
-    src: variants[variants.length - 1]?.url,
-    srcSet: variants.map((v) => `${v.url} ${v.width}w`).join(", "),
-  };
-};
-
 const PHOTOS = [
-  {
-    name: "chef",
-    className: "lg:row-span-2",
-    pl: "Szef kuchni układa sushi na desce",
-    en: "Chef arranging sushi on a board",
-  },
-  {
-    name: "dinner",
-    className: "col-span-2 order-first lg:order-none",
-    pl: "Stół z sushi i szef kuchni w domu klienta",
-    en: "Sushi table and chef in a private home",
-  },
-  {
-    name: "party",
-    className: "lg:row-span-2",
-    pl: "Deska kolorowych rolek na przyjęciu",
-    en: "Board of colourful rolls at a party",
-  },
-  { name: "platter", className: "", pl: "Nigiri z łososiem i tuńczykiem", en: "Salmon and tuna nigiri" },
-  { name: "rolls", className: "", pl: "Rolki sushi z różnymi dodatkami", en: "Sushi rolls with assorted toppings" },
+  { name: "gallery-1", className: "lg:row-span-2" },
+  { name: "gallery-2", className: "col-span-2 order-first lg:order-none" },
+  { name: "gallery-4", className: "lg:row-span-2" },
+  { name: "gallery-3", className: "" },
+  { name: "gallery-5", className: "" },
 ];
 
 const TEXT = {
-  pl: { eyebrow: "Galeria", heading: "Zobacz nas w akcji" },
-  en: { eyebrow: "Gallery", heading: "See us in action" },
+  pl: { eyebrow: "Galeria", heading: "Tak wyglądają nasze realizacje", alt: "Realizacja Event Chef" },
+  en: { eyebrow: "Gallery", heading: "This is what our events look like", alt: "Event by Event Chef" },
 };
 
 export const Gallery = () => {
@@ -62,18 +26,20 @@ export const Gallery = () => {
       </p>
       <h2 className="mb-12 text-4xl font-light tracking-tight text-heading">{t.heading}</h2>
 
-      <div className="grid grid-cols-2 gap-3 auto-rows-[220px] md:auto-rows-[320px] lg:grid-cols-4 lg:gap-4">
-        {PHOTOS.map((photo) => (
-          <div key={photo.name} className={`overflow-hidden rounded-lg group ${photo.className}`}>
-            <img
-              {...source(photo.name)}
-              sizes={photo.name === "dinner" ? "(min-width: 1024px) 600px, 100vw" : "(min-width: 1024px) 300px, 50vw"}
-              alt={photo[lang]}
-              loading="lazy"
-              decoding="async"
-              className="object-cover w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
+      <div className="grid grid-cols-2 gap-3 auto-rows-[220px] md:auto-rows-[320px] lg:auto-rows-[280px] lg:grid-cols-4 lg:gap-4">
+        {PHOTOS.map((photo, i) => (
+          <Reveal
+            key={photo.name}
+            delay={i * 0.1}
+            className={`overflow-hidden rounded-lg group ${photo.className}`}
+          >
+            <Photo
+              name={photo.name}
+              alt={t.alt}
+              sizes={photo.name === "gallery-2" ? "(min-width: 1024px) 520px, 100vw" : "(min-width: 1024px) 260px, 50vw"}
+              className="transition-transform duration-700 ease-out group-hover:scale-105"
             />
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

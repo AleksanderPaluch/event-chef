@@ -308,17 +308,15 @@ type HeroFiles = Map<string, { width: number; url: string }[]>;
 
 /** Zdjęcie główne pobiera się od razu, bez czekania na JavaScript. */
 function heroPreload(id: PageId, files: HeroFiles) {
-  const { desktop, mobile } = PAGES[id].hero;
-  if (!desktop) return "";
-  const tag = (name: string, media: string, sizes: string) => {
-    const variants = files.get(name);
-    if (!variants) throw new Error(`[seo-prerender] Brak zdjęcia src/assets/hero/${name}-*.webp`);
-    const srcset = variants.map((v) => `${v.url} ${v.width}w`).join(", ");
-    return `\n    <link rel="preload" as="image" type="image/webp" media="${media}" imagesrcset="${srcset}" imagesizes="${sizes}" fetchpriority="high" />`;
-  };
+  const desktop = files.get(id);
+  const portrait = files.get(`${id}-mobile`);
+  const tag = (variants: { width: number; url: string }[] | undefined, media: string, sizes: string) =>
+    variants
+      ? `\n    <link rel="preload" as="image" type="image/webp" media="${media}" imagesrcset="${variants.map((v) => `${v.url} ${v.width}w`).join(", ")}" imagesizes="${sizes}" fetchpriority="high" />`
+      : "";
   return (
     tag(desktop, DESKTOP_QUERY, DESKTOP_SIZES) +
-    tag(mobile ?? desktop, `not all and ${DESKTOP_QUERY}`, mobileSizes(Boolean(mobile)))
+    tag(portrait ?? desktop, `not all and ${DESKTOP_QUERY}`, mobileSizes(Boolean(portrait)))
   );
 }
 
@@ -360,7 +358,7 @@ export function seoPrerender(): Plugin {
       const heroFiles: HeroFiles = new Map();
       for (const file of Object.values(bundle)) {
         if (file.type !== "asset") continue;
-        const match = file.originalFileNames[0]?.match(/assets\/hero\/(.+)-(\d+)\.webp$/);
+        const match = file.originalFileNames[0]?.match(/assets\/photos\/hero-(.+)-(\d+)\.webp$/);
         if (!match) continue;
         const variants = heroFiles.get(match[1]) ?? [];
         variants.push({ width: Number(match[2]), url: `/${file.fileName}` });

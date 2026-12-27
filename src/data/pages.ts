@@ -23,15 +23,12 @@ export interface PageMeta {
 }
 
 interface PageEntry {
-  /** Nazwy zdjęć z src/assets/hero (puste na stronach bez zdjęcia głównego) */
-  hero: { desktop: string; mobile?: string };
   pl: PageMeta;
   en: PageMeta;
 }
 
 export const PAGES: Record<PageId, PageEntry> = {
   home: {
-    hero: { desktop: "home" },
     pl: {
       path: "/",
       label: "Strona główna",
@@ -52,7 +49,6 @@ export const PAGES: Record<PageId, PageEntry> = {
     },
   },
   catering: {
-    hero: { desktop: "catering", mobile: "live-mobile" },
     pl: {
       path: "/sushi-catering-warszawa",
       label: "Catering sushi",
@@ -71,7 +67,6 @@ export const PAGES: Record<PageId, PageEntry> = {
     },
   },
   corporate: {
-    hero: { desktop: "corporate", mobile: "live-mobile" },
     pl: {
       path: "/sushi-dla-firm",
       label: "Sushi dla firm",
@@ -90,7 +85,6 @@ export const PAGES: Record<PageId, PageEntry> = {
     },
   },
   workshops: {
-    hero: { desktop: "masterclass", mobile: "masterclass-mobile" },
     pl: {
       path: "/warsztaty-sushi-warszawa",
       label: "Warsztaty sushi",
@@ -109,7 +103,6 @@ export const PAGES: Record<PageId, PageEntry> = {
     },
   },
   wedding: {
-    hero: { desktop: "live", mobile: "live-mobile" },
     pl: {
       path: "/sushi-na-wesele",
       label: "Sushi na wesele",
@@ -128,7 +121,6 @@ export const PAGES: Record<PageId, PageEntry> = {
     },
   },
   omakase: {
-    hero: { desktop: "omakase" },
     pl: {
       path: "/omakase",
       label: "Kolacja omakase",
@@ -147,7 +139,6 @@ export const PAGES: Record<PageId, PageEntry> = {
     },
   },
   privacy: {
-    hero: { desktop: "" },
     pl: {
       path: "/polityka-prywatnosci",
       label: "Polityka prywatności",

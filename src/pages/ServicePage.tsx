@@ -4,6 +4,7 @@ import { FAQ } from "../components/FAQ/FAQ";
 import { Footer } from "../components/Footer/Footer";
 import { Hero } from "../components/Hero/Hero";
 import { PriceTable } from "../components/PriceTable/PriceTable";
+import { Reveal } from "../components/Reveal/Reveal";
 import { OfferTranslations } from "../components/Translations/OfferTranslations";
 import { useLanguage } from "../components/Translations/useLanguage";
 import { PAGES, type ServicePageId } from "../data/pages";
@@ -13,7 +14,7 @@ const headingClass = "text-3xl font-light tracking-tight md:text-4xl text-headin
 
 export default function ServicePage({ id }: { id: ServicePageId }) {
   const { lang } = useLanguage();
-  const { hero, [lang]: meta } = PAGES[id];
+  const meta = PAGES[id][lang];
   const page = SERVICE_PAGES[id][lang];
   const [before, accent, after] = page.heading;
   const offers = OfferTranslations[lang];
@@ -21,9 +22,8 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
   return (
     <>
       <Hero
-        image={hero.desktop}
-        mobileImage={hero.mobile}
-        alt={page.heroAlt}
+        page={id}
+        alt={meta.h1}
         eyebrow={page.eyebrow}
         heading={
           <>
@@ -32,7 +32,7 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
         }
       />
 
-      <main className="px-6 mx-auto md:px-12 max-w-7xl">
+      <main className="page-width">
         <p className="max-w-3xl text-xl font-light leading-relaxed section-y md:text-2xl text-heading">
           {meta.lead}
         </p>
@@ -45,15 +45,17 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
             <h2 className={headingClass}>{section.title}</h2>
             <div>
               {section.text && (
-                <p className="mb-6 text-base leading-relaxed text-body">{section.text}</p>
+                <Reveal className="mb-6">
+                  <p className="text-base leading-relaxed text-body">{section.text}</p>
+                </Reveal>
               )}
               {section.items && (
                 <ul className="space-y-4">
-                  {section.items.map((item) => (
-                    <li key={item} className="flex gap-4 text-base leading-relaxed text-body">
+                  {section.items.map((item, i) => (
+                    <Reveal as="li" key={item} delay={i * 0.08} className="flex gap-4 text-base leading-relaxed text-body">
                       <span className="w-4 h-px mt-3 shrink-0 bg-amber-500 dark:bg-amber-400" />
                       {item}
-                    </li>
+                    </Reveal>
                   ))}
                 </ul>
               )}

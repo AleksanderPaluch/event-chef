@@ -8,7 +8,7 @@ export const Footer = () => {
 
   return (
     <footer className="w-full border-t border-subtle">
-      <nav className="flex flex-wrap px-6 pt-12 mx-auto gap-x-8 gap-y-3 max-w-7xl">
+      <nav className="flex flex-wrap pt-12 page-width gap-x-8 gap-y-3">
         {SERVICE_PAGE_IDS.map((id) => (
           <Link
             key={id}
@@ -19,7 +19,7 @@ export const Footer = () => {
           </Link>
         ))}
       </nav>
-      <div className="flex flex-col items-start justify-between gap-10 px-6 py-12 mx-auto max-w-7xl md:flex-row md:items-center">
+      <div className="flex flex-col items-start justify-between gap-10 py-12 page-width md:flex-row md:items-center">
 
         {/* Brand */}
         <p className="text-sm font-light tracking-[0.2em] uppercase text-muted">

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useScroll, useMotionValueEvent } from "framer-motion";
 import { useLocation } from "react-router-dom";
-import { PAGES, pageFromPath } from "../../data/pages";
+import { pageFromPath } from "../../data/pages";
 import { NavLeft } from "./NavLeft";
 import { NavMenu } from "./NavMenu";
 
@@ -11,7 +11,7 @@ export const Nav = () => {
 
   const { pathname } = useLocation();
   const page = pageFromPath(pathname);
-  const hasHero = Boolean(page && PAGES[page].hero.desktop);
+  const hasHero = page !== undefined && page !== "privacy";
 
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (latest) => {

@@ -15,7 +15,7 @@ export const IntroTranslations = {
       corporate: "Conferences, product launches, Christmas parties. A station that feeds your guests and gets them talking.",
       workshops: "Your team or friends roll sushi with a sushi master, then eat it together.",
       wedding: "A live station or a buffet, with a menu agreed with the couple.",
-      omakase: "An intimate dinner with a menu the chef composes on the spot.",
+      omakase: "An exclusive dinner. A signature menu and the finest ingredients.",
     },
   },
   pl: {
@@ -31,7 +31,7 @@ export const IntroTranslations = {
       corporate: "Konferencje, premiery, wigilie. Stanowisko, które karmi gości i zachęca do rozmowy.",
       workshops: "Zespół lub znajomi zwijają sushi pod okiem sushi mastera, a potem wspólnie je zjadają.",
       wedding: "Stanowisko na żywo albo bufet, z menu ustalonym z parą młodą.",
-      omakase: "Kameralna kolacja z menu, które szef kuchni układa na bieżąco.",
+      omakase: "Ekskluzywna kolacja. Autorskie menu i najwyższej jakości składniki.",
     },
   },
 } as const;

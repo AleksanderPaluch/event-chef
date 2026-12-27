@@ -18,7 +18,6 @@ export interface ServicePageContent {
   eyebrow: string;
   /** Nagłówek na zdjęciu; środkowa część jest wyróżniona kolorem */
   heading: [string, string, string];
-  heroAlt: string;
   sections: ServiceSection[];
   prices: OfferId[];
   faq: FAQItem[];
@@ -35,7 +34,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
     pl: {
       eyebrow: "Sushi na żywo",
       heading: ["Catering", "sushi", "w\u00a0Warszawie"],
-      heroAlt: "Szef kuchni przy stanowisku cateringowym i rzędy świeżych rolek sushi",
       sections: [
         {
           title: "Czym różni się od sushi z dostawą",
@@ -93,7 +91,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
     en: {
       eyebrow: "Live sushi",
       heading: ["Sushi", "catering", "in\u00a0Warsaw"],
-      heroAlt: "Chef at a catering station with rows of fresh sushi rolls",
       sections: [
         {
           title: "How it differs from delivery",
@@ -154,7 +151,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
     pl: {
       eyebrow: "Eventy firmowe",
       heading: ["Sushi", "dla firm", ""],
-      heroAlt: "Szefowie kuchni przygotowują sushi na wydarzeniu firmowym",
       sections: [
         {
           title: "Na jakie wydarzenia",
@@ -207,7 +203,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
     en: {
       eyebrow: "Corporate events",
       heading: ["Sushi", "for companies", ""],
-      heroAlt: "Chefs preparing sushi at a corporate event",
       sections: [
         {
           title: "What events it suits",
@@ -263,7 +258,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
     pl: {
       eyebrow: "Sushi masterclass",
       heading: ["Warsztaty", "sushi", "w\u00a0Warszawie"],
-      heroAlt: "Uczestnik warsztatów zwija rolkę sushi na bambusowej macie",
       sections: [
         {
           title: "Jak przebiegają warsztaty",
@@ -322,7 +316,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
     en: {
       eyebrow: "Sushi masterclass",
       heading: ["Sushi", "workshop", "in\u00a0Warsaw"],
-      heroAlt: "Workshop participant rolling sushi on a bamboo mat",
       sections: [
         {
           title: "How the workshop goes",
@@ -384,7 +377,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
     pl: {
       eyebrow: "Wesela",
       heading: ["Sushi na", "wesele", ""],
-      heroAlt: "Szef kuchni przy stanowisku sushi w eleganckiej sali",
       sections: [
         {
           title: "Dwie formy do wyboru",
@@ -437,7 +429,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
     en: {
       eyebrow: "Weddings",
       heading: ["Sushi for your", "wedding", ""],
-      heroAlt: "Chef at a sushi station in an elegant venue",
       sections: [
         {
           title: "Two ways to serve it",
@@ -493,7 +484,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
     pl: {
       eyebrow: "Omakase",
       heading: ["Jedyna w swoim rodzaju", "kolacja", ""],
-      heroAlt: "Szef kuchni przy stole z sushi podczas prywatnej kolacji",
       sections: [
         {
           title: "Jak przebiega kolacja",
@@ -551,7 +541,6 @@ export const SERVICE_PAGES: Record<ServicePageId, Record<Lang, ServicePageConten
     en: {
       eyebrow: "Omakase",
       heading: ["A one-of-a-kind", "dining", "experience"],
-      heroAlt: "Chef at a sushi table during a private dinner",
       sections: [
         {
           title: "How the dinner goes",

@@ -35,7 +35,7 @@ export const ContactForm = () => {
       <div className="mb-8 divider lg:mb-16" />
 
       {/* Form + Image grid */}
-      <div className="grid items-stretch grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-28">
+      <div className="grid items-stretch grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
         <div className="order-2 lg:order-1">
           <Form selected={selected} setSelected={setSelected} sectionRef={sectionRef} />
         </div>

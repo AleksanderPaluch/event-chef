@@ -61,9 +61,12 @@ input:-webkit-autofill:active {
   /* Border */
   .border-subtle      { @apply border-zinc-400 dark:border-zinc-800; }
 
+  /* Szerokość treści na całej stronie — zmieniaj tylko tutaj */
+  .page-width         { @apply w-full max-w-6xl px-6 mx-auto md:px-12; }
+
   /* Section spacing — wspólne dla wszystkich stron, zmieniaj tylko tutaj */
   .section-y          { @apply py-16 md:py-24 lg:py-32; }
-  .section-padding    { @apply section-y px-6 mx-auto md:px-12 max-w-7xl; }
+  .section-padding    { @apply section-y page-width; }
 
 }
 

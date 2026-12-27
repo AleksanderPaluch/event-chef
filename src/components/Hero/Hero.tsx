@@ -4,19 +4,19 @@ import { useSyncExternalStore } from "react";
 import { Button } from "../Button/Button";
 import { HeroTranslations } from "../Translations/HeroTranslations";
 import { useLanguage } from "../Translations/useLanguage";
+import type { PageId } from "../../data/pages";
 import { DESKTOP_QUERY, DESKTOP_SIZES, mobileSizes } from "../../data/heroSizes";
-import { heroSource } from "./heroImages";
+import { photoSource } from "../Photo/photos";
 
 const SECTION_HEIGHT = 150;
 
 export interface HeroProps {
-  /** Nazwa zdjęcia z src/assets/hero (bez szerokości i rozszerzenia) */
-  image: string;
+  /** Zdjęcie hero-<page> (i opcjonalnie hero-<page>-mobile) z src/assets/photos */
+  page: PageId;
   alt: string;
   eyebrow?: string;
   heading: React.ReactNode;
   subtitle?: string;
-  mobileImage?: string;
 }
 
 const subscribe = (onChange: () => void) => {
@@ -29,12 +29,12 @@ const subscribe = (onChange: () => void) => {
 const useIsDesktop = () =>
   useSyncExternalStore(subscribe, () => window.matchMedia(DESKTOP_QUERY).matches);
 
-const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "image" | "alt">) => {
+const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "alt">) => {
   const { lang } = useLanguage();
   const t = HeroTranslations[lang];
 
   return (
-    <div className="absolute left-0 z-10 w-full max-w-4xl px-2 bottom-32 md:bottom-16 lg:bottom-52 md:px-12 lg:px-20">
+    <div className="absolute inset-x-0 z-10 page-width bottom-32 md:bottom-16 lg:bottom-52">
       {eyebrow && (
         <span className="uppercase tracking-[0.4em] text-amber-500 dark:text-amber-400 text-sm font-semibold">
           {eyebrow}
@@ -60,35 +60,51 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "image" | "
   );
 };
 
-const HeroMobile = ({ image, mobileImage, alt, ...contentProps }: HeroProps) => (
-  <section id="home" className="relative h-[100svh] w-full">
-    <img
-      {...heroSource(mobileImage || image)}
-      sizes={mobileSizes(Boolean(mobileImage))}
-      alt={alt}
-      fetchPriority="high"
-      className="absolute inset-0 object-cover object-bottom w-full h-full"
-    />
-    <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
-    <div className="absolute inset-0 bg-black/30 dark:bg-black/40" />
-    <HeroContent {...contentProps} />
-  </section>
-);
+const PLACEHOLDER = "absolute inset-0 bg-zinc-500";
 
-const CenterImage = ({ image, alt, ...contentProps }: HeroProps) => {
+const HeroMobile = ({ page, alt, ...contentProps }: HeroProps) => {
+  const portrait = photoSource(`hero-${page}-mobile`);
+  const source = portrait ?? photoSource(`hero-${page}`);
+
+  return (
+    <section id="home" className="relative h-[100svh] w-full">
+      {source ? (
+        <img
+          {...source}
+          sizes={mobileSizes(Boolean(portrait))}
+          alt={alt}
+          fetchPriority="high"
+          className="absolute inset-0 object-cover object-bottom w-full h-full"
+        />
+      ) : (
+        <div className={PLACEHOLDER} />
+      )}
+      <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
+      <div className="absolute inset-0 bg-black/30 dark:bg-black/40" />
+      <HeroContent {...contentProps} />
+    </section>
+  );
+};
+
+const CenterImage = ({ page, alt, ...contentProps }: HeroProps) => {
   const { scrollY } = useScroll();
   const scale = useTransform(scrollY, [0, SECTION_HEIGHT + 500], [1, 1.6]);
+  const source = photoSource(`hero-${page}`);
 
   return (
     <div className="sticky top-0 h-[115svh] w-full overflow-hidden">
-      <motion.img
-        {...heroSource(image)}
-        sizes={DESKTOP_SIZES}
-        alt={alt}
-        fetchPriority="high"
-        className="absolute bottom-0 left-0 w-full h-auto origin-bottom"
-        style={{ scale }}
-      />
+      {source ? (
+        <motion.img
+          {...source}
+          sizes={DESKTOP_SIZES}
+          alt={alt}
+          fetchPriority="high"
+          className="absolute inset-0 object-cover object-bottom w-full h-full origin-bottom"
+          style={{ scale }}
+        />
+      ) : (
+        <div className={PLACEHOLDER} />
+      )}
       <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
       <HeroContent {...contentProps} />
       <div className="absolute inset-0 bg-black/30 dark:bg-black/40" />
