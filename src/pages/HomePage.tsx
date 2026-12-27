@@ -27,13 +27,13 @@ export default function HomePage() {
     en: (
       <>
       A sushi experience  <br /> brought to
-        <span className="text-amber-500 dark:text-amber-400"> Your</span> space
+        <span className="text-amber-400"> Your</span> space
       </>
     ),
     pl: (
       <>
         Sushi tworzone
-        <br />w <span className="text-amber-500 dark:text-amber-400">Twojej</span> przestrzeni
+        <br />w <span className="text-amber-400">Twojej</span> przestrzeni
       </>
     ),
   };

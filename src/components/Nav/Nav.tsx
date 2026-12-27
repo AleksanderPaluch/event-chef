@@ -22,8 +22,9 @@ export const Nav = () => {
 
   return (
     <nav
+      data-solid={scrolled || !hasHero}
       className={[
-        "fixed top-0 left-0 right-0 z-40 flex items-center justify-center px-4 py-2 lg:py-0 transition-all duration-300",
+        "group/nav fixed top-0 left-0 right-0 z-40 flex items-center justify-center px-4 py-2 lg:py-0 transition-all duration-300",
         scrolled || !hasHero
           ? "bg-neutral-50 border-b border-zinc-200 dark:bg-black dark:border-zinc-900"
           : "bg-transparent border-transparent shadow-none text-white dark:bg-transparent dark:border-transparent",

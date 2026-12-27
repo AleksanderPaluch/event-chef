@@ -36,19 +36,19 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "a
   return (
     <div className="absolute inset-x-0 z-10 page-width bottom-32 md:bottom-16 lg:bottom-52">
       {eyebrow && (
-        <span className="uppercase tracking-[0.4em] text-amber-500 dark:text-amber-400 text-sm font-semibold">
+        <span className="uppercase tracking-[0.4em] text-amber-400 text-sm font-bold">
           {eyebrow}
         </span>
       )}
 
-      <h1 className="mt-4 text-4xl leading-tight lg:mt-5 md:text-5xl lg:text-[67px] text-zinc-100">
+      <h1 className="mt-4 text-4xl leading-tight lg:mt-5 md:text-5xl lg:text-[67px] text-white">
         {heading}
       </h1>
 
-      <div className="w-16 h-px mt-6 lg:mt-8 bg-amber-500/60" />
+      <div className="w-16 h-px mt-6 lg:mt-8 bg-amber-400" />
 
       {subtitle && (
-        <p className="mx-auto mt-32 font-semibold tracking-wide uppercase text-[12px] w-fit md:text-sm md:mt-6 text-zinc-300 md:mx-0">
+        <p className="mx-auto mt-32 font-semibold tracking-wide uppercase text-[12px] w-fit md:text-sm md:mt-6 text-white md:mx-0">
           {subtitle}
         </p>
       )}
@@ -80,7 +80,9 @@ const HeroMobile = ({ page, alt, ...contentProps }: HeroProps) => {
         <div className={PLACEHOLDER} />
       )}
       <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
-      <div className="absolute inset-0 bg-black/30 dark:bg-black/40" />
+      <div className="absolute inset-0 bg-black/40" />
+      {/* Ciemniejsza góra, żeby menu było czytelne na jasnym zdjęciu */}
+      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/60 to-transparent" />
       <HeroContent {...contentProps} />
     </section>
   );
@@ -107,7 +109,9 @@ const CenterImage = ({ page, alt, ...contentProps }: HeroProps) => {
       )}
       <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
       <HeroContent {...contentProps} />
-      <div className="absolute inset-0 bg-black/30 dark:bg-black/40" />
+      <div className="absolute inset-0 bg-black/40" />
+      {/* Ciemniejsza góra, żeby menu było czytelne na jasnym zdjęciu */}
+      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/60 to-transparent" />
     </div>
   );
 };

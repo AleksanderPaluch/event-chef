@@ -2,15 +2,44 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// Potwierdzenie dla klienta, w języku, w którym wypełnił formularz
+const CONFIRMATION = {
+  pl: {
+    subject: "Otrzymaliśmy Twoje zapytanie – EventChef",
+    greeting: (name) => `Cześć, ${name}! 👋`,
+    thanks:
+      "Dziękujemy za przesłanie zapytania. Otrzymaliśmy Twoją wiadomość i już pracujemy nad spersonalizowaną ofertą.",
+    reply: "Odpiszemy do Ciebie w ciągu <strong>24 godzin</strong>.",
+  },
+  en: {
+    subject: "We've received your enquiry – EventChef",
+    greeting: (name) => `Hi ${name}! 👋`,
+    thanks:
+      "Thank you for your enquiry. We've received your message and are already working on a personalised offer.",
+    reply: "We'll get back to you within <strong>24 hours</strong>.",
+  },
+};
+
+// Treść z formularza trafia do HTML-a maila, więc nie może zawierać własnych znaczników
+const escapeHtml = (value) =>
+  String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { name, email, company, eventType, guests, date, location, message, representType, lang = "pl" } = req.body;
-  console.log("lang received:", lang);
+  const { representType, lang = "pl" } = req.body;
+  const [name, email, company, eventType, guests, date, location, message] = [
+    "name", "email", "company", "eventType", "guests", "date", "location", "message",
+  ].map((field) => escapeHtml(req.body[field]));
 
   const isEnglish = lang === "en";
+  const confirmation = CONFIRMATION[isEnglish ? "en" : "pl"];
     const langLabel = isEnglish
       ? "🇬🇧 English — odpowiedz po angielsku"
       : "🇵🇱 Polski — odpowiedz po polsku";
@@ -19,16 +48,16 @@ export default async function handler(req, res) {
     // ── Email 1: Confirmation to the client ──────────────────────────────
     await resend.emails.send({
       from: "EventChef <no-reply@eventchef.pl>",
-      to: email,
-      subject: "Otrzymaliśmy Twoje zapytanie – EventChef",
+      to: req.body.email,
+      subject: confirmation.subject,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
-          <h2 style="font-size: 22px; margin-bottom: 8px;">Cześć, ${name}! 👋</h2>
+          <h2 style="font-size: 22px; margin-bottom: 8px;">${confirmation.greeting(name)}</h2>
           <p style="font-size: 16px; line-height: 1.6; color: #444;">
-            Dziękujemy za przesłanie zapytania. Otrzymaliśmy Twoją wiadomość i już pracujemy nad spersonalizowaną ofertą.
+            ${confirmation.thanks}
           </p>
           <p style="font-size: 16px; line-height: 1.6; color: #444;">
-            Odpiszemy do Ciebie w ciągu <strong>24 godzin</strong>.
+            ${confirmation.reply}
           </p>
           <hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;" />
           <p style="font-size: 13px; color: #999;">
@@ -42,7 +71,7 @@ export default async function handler(req, res) {
     await resend.emails.send({
       from: "EventChef Forms <no-reply@eventchef.pl>",
       to: "biuro@eventchef.pl",
-      subject: `Nowe zapytanie od ${name} – ${eventType}`,
+      subject: `Nowe zapytanie od ${req.body.name} – ${req.body.eventType}`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
           <h2 style="font-size: 20px; margin-bottom: 4px;">📋 Nowe zapytanie</h2>

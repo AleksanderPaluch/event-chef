@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
-import { animate, motion, useInView } from "framer-motion";
+import { animate, useInView } from "framer-motion";
 import { MdStar, MdStarHalf, MdStarBorder } from "react-icons/md";
 import { FcGoogle } from "react-icons/fc";
-import { getRelativeDatePL } from "./helpers";
+import { getRelativeDate } from "./helpers";
+import { Reveal } from "../Reveal/Reveal";
 import { useLanguage } from "../Translations/useLanguage";
 import { AboutTranslations } from "../Translations/AboutTranslations";
 
@@ -67,6 +68,7 @@ const ReviewCard = ({
   rating: number;
   createdAt: string;
 }) => {
+  const { lang } = useLanguage();
   const full = Math.floor(rating);
   const half = rating % 1 >= 0.5;
   const empty = 5 - full - (half ? 1 : 0);
@@ -77,7 +79,7 @@ const ReviewCard = ({
     ];
 
   return (
-    <div className="flex flex-col flex-shrink-0 gap-3 p-5 bg-white border shadow-sm w-72 rounded-xl dark:bg-zinc-950 border-zinc-300 dark:border-zinc-800 dark:shadow-none">
+    <div className="flex flex-col h-full gap-3 p-6 bg-white border shadow-sm rounded-xl dark:bg-zinc-950 border-zinc-300 dark:border-zinc-800 dark:shadow-none">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div
@@ -90,7 +92,7 @@ const ReviewCard = ({
               {name}
             </p>
             <p className="text-xs text-zinc-400 dark:text-zinc-500 leading-tight mt-0.5">
-              {getRelativeDatePL(createdAt)}
+              {getRelativeDate(createdAt, lang)}
             </p>
           </div>
         </div>
@@ -113,36 +115,6 @@ const ReviewCard = ({
     </div>
   );
 };
-
-// ─── Scrolling strip ──────────────────────────────────────────────────────────
-
-type Testimonial = {
-  id: number;
-  name: string;
-  info: string;
-  rating: number;
-  createdAt: string;
-};
-
-const TestimonialStrip = ({ testimonials }: { testimonials: readonly Testimonial[] }) => (
-  <div className="relative overflow-hidden">
-    <div className="absolute top-0 bottom-0 left-0 z-10 w-16 pointer-events-none bg-gradient-to-r from-white dark:from-black to-transparent" />
-    <div className="absolute top-0 bottom-0 right-0 z-10 w-16 pointer-events-none bg-gradient-to-l from-white dark:from-black to-transparent" />
-
-    <div className="flex">
-      <motion.div
-        initial={{ translateX: "0%" }}
-        animate={{ translateX: "-100%" }}
-        transition={{ duration: 100, repeat: Infinity, ease: "linear" }}
-        className="flex gap-4 px-2"
-      >
-        {[...testimonials, ...testimonials].map((t, i) => (
-          <ReviewCard key={`${t.id}-${i}`} {...t} />
-        ))}
-      </motion.div>
-    </div>
-  </div>
-);
 
 // ─── Main section ─────────────────────────────────────────────────────────────
 
@@ -187,7 +159,13 @@ export const AboutSection = () => {
           </h3>
         </div>
 
-        <TestimonialStrip testimonials={t.testimonials} />
+        <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
+          {t.testimonials.map((review, i) => (
+            <Reveal key={review.id} delay={i * 0.12}>
+              <ReviewCard {...review} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

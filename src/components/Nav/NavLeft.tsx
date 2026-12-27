@@ -62,7 +62,7 @@ export const NavLeft: React.FC<NavLeftProps> = ({ setIsOpen, isOpen }) => {
         <React.Fragment key={link.href}>
           <NavLink text={link.text} href={link.href} type={link.type} />
           {index < t.links.length - 1 && (
-            <span className="hidden xl:inline text-amber-500 opacity-80">•</span>
+            <span className="hidden xl:inline text-amber-400 group-data-[solid=true]/nav:text-amber-700 dark:group-data-[solid=true]/nav:text-amber-400">•</span>
           )}
         </React.Fragment>
       ))}
@@ -73,23 +73,23 @@ export const NavLeft: React.FC<NavLeftProps> = ({ setIsOpen, isOpen }) => {
           type="button"
           onClick={() => setLang("pl")}
           className={`text-xs font-semibold uppercase tracking-widest transition-colors ${
-            lang === "pl" ? "text-amber-500" : "hover:text-amber-500 dark:hover:text-amber-400"
+            lang === "pl" ? "text-amber-400 group-data-[solid=true]/nav:text-amber-700 dark:group-data-[solid=true]/nav:text-amber-400" : "hover:text-amber-500 dark:hover:text-amber-400"
           }`}
         >
           PL
         </button>
-        <span className="text-xs text-zinc-300 dark:text-zinc-700">|</span>
+        <span className="text-xs opacity-50">|</span>
         <button
           type="button"
           onClick={() => setLang("en")}
           className={`text-xs font-semibold uppercase tracking-widest transition-colors ${
-            lang === "en" ? "text-amber-500" : "hover:text-amber-500 dark:hover:text-amber-400"
+            lang === "en" ? "text-amber-400 group-data-[solid=true]/nav:text-amber-700 dark:group-data-[solid=true]/nav:text-amber-400" : "hover:text-amber-500 dark:hover:text-amber-400"
           }`}
         >
           EN
         </button>
 
-        <span className="text-xs text-zinc-300 dark:text-zinc-700">|</span>
+        <span className="text-xs opacity-50">|</span>
 
         <motion.button
           type="button"

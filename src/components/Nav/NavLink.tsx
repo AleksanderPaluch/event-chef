@@ -29,10 +29,10 @@ export const NavLink: React.FC<NavLinkProps> = ({ text, href, type }) => {
 
   const inner = (
     <motion.div whileHover={{ y: -40 }}>
-      <span className="flex items-center h-[40px] tracking-[0.1em] opacity-80 text-xs font-semibold uppercase">
+      <span className="flex items-center h-[40px] tracking-[0.1em] text-xs font-semibold uppercase">
         {text}
       </span>
-      <span className="flex items-center h-[40px] tracking-[0.1em] text-amber-500 dark:text-amber-400 font-semibold text-xs uppercase">
+      <span className="flex items-center h-[40px] tracking-[0.1em] text-amber-400 group-data-[solid=true]/nav:text-amber-700 dark:group-data-[solid=true]/nav:text-amber-400 font-semibold text-xs uppercase">
         {text}
       </span>
     </motion.div>

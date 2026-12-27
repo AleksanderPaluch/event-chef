@@ -27,7 +27,7 @@ export default function ServicePage({ id }: { id: ServicePageId }) {
         eyebrow={page.eyebrow}
         heading={
           <>
-            {before} <span className="text-amber-500 dark:text-amber-400">{accent}</span> {after}
+            {before} <span className="text-amber-400">{accent}</span> {after}
           </>
         }
       />
