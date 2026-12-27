@@ -1,5 +1,8 @@
 /** Wspólne dla Hero i preloadu w HTML — muszą być identyczne, inaczej zdjęcie pobierze się dwa razy. */
-export const DESKTOP_QUERY = "(min-width: 1024px)";
-export const DESKTOP_SIZES = "100vw";
+
+/** Od tej szerokości (tablet i komputer) pokazuje się zdjęcie poziome, poniżej (telefon) wersja -mobile. */
+export const DESKTOP_QUERY = "(min-width: 768px)";
+/** Na pionowym tablecie zdjęcie jest wyższe niż wynika z szerokości ekranu. */
+export const DESKTOP_SIZES = "max(100vw, 125vh)";
 /** Na telefonie zdjęcie wypełnia całą wysokość ekranu, więc poziome kadry są szersze niż ekran. */
-export const mobileSizes = (portrait: boolean) => (portrait ? "max(100vw, 75vh)" : "max(100vw, 150vh)");
+export const mobileSizes = (portrait: boolean) => (portrait ? "max(100vw, 60vh)" : "max(100vw, 178vh)");

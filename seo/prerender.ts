@@ -160,8 +160,10 @@ const organization = {
   image: OG_IMAGE,
   telephone: PHONE_RAW,
   email: EMAIL,
+  legalName: "EVENT CHEF OLEKSANDR PALYUKH",
+  taxID: "1132906399",
   founder: { "@type": "Person", name: "Aleksander Paluch", jobTitle: "Szef kuchni i właściciel" },
-  address: { "@type": "PostalAddress", addressLocality: "Warszawa", addressCountry: "PL" },
+  address: { "@type": "PostalAddress", addressLocality: "Zielonka", postalCode: "05-220", addressCountry: "PL" },
   areaServed: AREA_SERVED,
   knowsLanguage: ["pl", "en"],
   sameAs: [INSTAGRAM, FACEBOOK],
@@ -358,7 +360,10 @@ export function seoPrerender(): Plugin {
       const heroFiles: HeroFiles = new Map();
       for (const file of Object.values(bundle)) {
         if (file.type !== "asset") continue;
-        const match = file.originalFileNames[0]?.match(/assets\/photos\/hero-(.+)-(\d+)\.webp$/);
+        // Identyczne pliki (np. karta i zdjęcie główne) Vite łączy w jeden, z kilkoma nazwami źródłowymi
+        const match = file.originalFileNames
+          .map((name) => name.match(/assets\/photos\/hero-(.+)-(\d+)\.webp$/))
+          .find(Boolean);
         if (!match) continue;
         const variants = heroFiles.get(match[1]) ?? [];
         variants.push({ width: Number(match[2]), url: `/${file.fileName}` });

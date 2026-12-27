@@ -17,7 +17,7 @@ export const PRIVACY_POLICY: Record<Lang, PrivacyPolicy> = {
     sections: [
       {
         title: "Administrator danych",
-        text: "Administratorem danych osobowych jest Event Chef, Aleksander Paluch, z siedzibą w Warszawie. W sprawach dotyczących danych osobowych napisz na kontakt@eventchef.pl lub zadzwoń: +48 519 776 124.",
+        text: "Administratorem danych osobowych jest firma EVENT CHEF OLEKSANDR PALYUKH, ul. Mazowiecka 13/12, 05-220 Zielonka, NIP 1132906399. W sprawach dotyczących danych osobowych napisz na kontakt@eventchef.pl lub zadzwoń: +48 519 776 124.",
       },
       {
         title: "Jakie dane zbieramy",
@@ -94,7 +94,7 @@ export const PRIVACY_POLICY: Record<Lang, PrivacyPolicy> = {
     sections: [
       {
         title: "Data controller",
-        text: "The controller of your personal data is Event Chef, Aleksander Paluch, based in Warsaw, Poland. For anything concerning personal data, write to kontakt@eventchef.pl or call +48 519 776 124.",
+        text: "The controller of your personal data is EVENT CHEF OLEKSANDR PALYUKH, ul. Mazowiecka 13/12, 05-220 Zielonka, Poland, tax ID (NIP) 1132906399. For anything concerning personal data, write to kontakt@eventchef.pl or call +48 519 776 124.",
       },
       {
         title: "What data we collect",

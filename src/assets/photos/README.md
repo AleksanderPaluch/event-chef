@@ -6,7 +6,7 @@ Dopóki pliku nie ma, w danym miejscu widać szare tło. W kodzie nie trzeba nic
 | Miejsce | Nazwa | Kadr |
 |---|---|---|
 | Górne zdjęcie strony | `hero-home`, `hero-catering`, `hero-corporate`, `hero-workshops`, `hero-wedding`, `hero-omakase` | poziomy |
-| To samo na telefonie (opcjonalnie) | `hero-home-mobile` itd. | pionowy |
+| To samo tylko na telefonie, do 767 px (opcjonalnie) | `hero-home-mobile` itd. | pionowy |
 | Karty na stronie głównej | `card-catering`, `card-corporate` | poziomy 4:3 |
 | | `card-workshops`, `card-wedding`, `card-omakase` | pionowy 4:5 |
 | Galeria | `gallery-1`, `gallery-4` | pionowy |
