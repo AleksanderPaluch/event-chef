@@ -1,4 +1,4 @@
-/** Zdjęcia z src/assets/photos — nazwy miejsc są opisane w README w tym katalogu. */
+/** Zdjęcia robi scripts/zdjecia.mjs z folderu zdjecia/ — tam je podmieniaj (instrukcja w zdjecia/README.md). */
 const files = import.meta.glob<string>("../../assets/photos/*.webp", {
   eager: true,
   query: "?url",
