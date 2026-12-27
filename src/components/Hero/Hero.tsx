@@ -38,7 +38,8 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "a
         </span>
       )}
 
-      <h1 className="mt-4 text-4xl leading-tight lg:mt-5 md:text-5xl lg:text-[67px] text-white">
+      {/* Krótkie linijki, żeby tekst nie zasłaniał zdjęcia */}
+      <h1 className="max-w-[11em] text-balance mt-4 text-4xl leading-tight lg:mt-5 md:text-5xl lg:text-[67px] text-white">
         {heading}
       </h1>
 
