@@ -5,7 +5,7 @@ import { Button } from "../Button/Button";
 import { HeroTranslations } from "../Translations/HeroTranslations";
 import { useLanguage } from "../Translations/useLanguage";
 import type { PageId } from "../../data/pages";
-import { DESKTOP_QUERY, FADED_HERO, desktopSizes, mobileSizes } from "../../data/heroSizes";
+import { DESKTOP_QUERY, DESKTOP_SIZES, mobileSizes } from "../../data/heroSizes";
 import { photoSource } from "../Photo/photos";
 
 export interface HeroProps {
@@ -32,7 +32,7 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "a
   const t = HeroTranslations[lang];
 
   return (
-    <div className="absolute inset-x-0 z-10 page-width max-w-7xl bottom-32 md:bottom-16 lg:bottom-20">
+    <div className="absolute left-0 z-10 w-full max-w-4xl px-6 bottom-32 md:px-12 md:bottom-16 lg:px-20 lg:landscape:bottom-52">
       {eyebrow && (
         <span className="uppercase tracking-[0.4em] text-amber-400 text-sm font-bold">
           {eyebrow}
@@ -59,13 +59,8 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "a
   );
 };
 
-// Przyciemnienie na tablecie i komputerze. Jasne zdjęcie warsztatów potrzebuje mocniejszego, żeby tekst był czytelny.
-const DIM: Partial<Record<PageId, string>> = { omakase: "md:bg-black/10", workshops: "md:bg-black/35" };
-
-// Tablet i komputer: prawie kwadratowe zdjęcie na środku, po bokach czerń.
-// Dłuższe przejście po lewej (pod tekstem), krótsze po prawej.
-const FADE =
-  "md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-full md:max-w-7xl md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.15)_5%,rgb(0_0_0/0.55)_13%,#000_22%,#000_90%,transparent)]";
+// Zdjęcia jasne po lewej: dodatkowe przyciemnienie pod tekstem, żeby był czytelny.
+const BRIGHT_LEFT: PageId[] = ["workshops", "catering"];
 
 const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
   const landscape = photoSource(`hero-${page}`);
@@ -81,10 +76,10 @@ const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
   if (!mobile) return <div className="absolute inset-0 bg-zinc-500" />;
 
   return (
-    <div className={`absolute inset-0 overflow-hidden ${FADED_HERO.includes(page) ? FADE : ""}`}>
+    <div className="absolute inset-0 overflow-hidden">
       <picture>
         {landscape && (
-          <source media={DESKTOP_QUERY} srcSet={landscape.srcSet} sizes={desktopSizes(page)} />
+          <source media={DESKTOP_QUERY} srcSet={landscape.srcSet} sizes={DESKTOP_SIZES} />
         )}
         <motion.img
           {...mobile}
@@ -92,7 +87,7 @@ const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
           alt={alt}
           fetchPriority="high"
           style={{ scale: isDesktop && !reducedMotion ? scale : 1 }}
-          className="absolute inset-0 object-cover w-full h-full origin-bottom object-[50%_30%]"
+          className="absolute inset-0 object-cover object-bottom w-full h-full origin-bottom lg:landscape:top-auto lg:landscape:h-auto"
         />
       </picture>
     </div>
@@ -105,20 +100,18 @@ export const Hero = ({ page, alt, ...contentProps }: HeroProps) => {
   return (
     <>
       {smoothScroll && <ReactLenis root options={{ lerp: 0.05, syncTouch: true }} />}
-      {/* Na pionowym tablecie niżej, żeby poziome zdjęcie nie traciło boków */}
+      {/* Komputer: zdjęcie na całą szerokość, bez przycinania boków, dosunięte do dołu sekcji wyższej niż ekran.
+          Tablet i telefon: zdjęcie wypełnia sekcję. */}
       <section
         id="home"
-        className="relative w-full h-[100svh] md:portrait:h-[70svh] overflow-hidden bg-black"
+        className="relative w-full h-[100svh] md:portrait:h-[70svh] lg:landscape:h-[115svh] overflow-hidden bg-black"
       >
         <HeroPhoto page={page} alt={alt} />
-        <div
-          className={`absolute inset-0 bg-black/40 ${DIM[page] ?? "md:bg-black/20"}`}
-        />
-        {/* Ciemniej pod tekstem, w lewym dolnym rogu */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-black/70 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-black/40" />
+        {BRIGHT_LEFT.includes(page) && (
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 via-30% to-transparent to-60%" />
+        )}
         <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
-        {/* Ciemniejsza góra, żeby menu było czytelne na jasnym zdjęciu */}
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/60 to-transparent" />
         <HeroContent {...contentProps} />
       </section>
     </>

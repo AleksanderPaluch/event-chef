@@ -20,7 +20,7 @@ import type { Lang } from "../src/components/Translations/FormTranslations";
 import { AboutTranslations } from "../src/components/Translations/AboutTranslations";
 import { IntroTranslations } from "../src/components/Translations/IntroTranslations";
 import { OfferTranslations } from "../src/components/Translations/OfferTranslations";
-import { DESKTOP_QUERY, desktopSizes, mobileSizes } from "../src/data/heroSizes";
+import { DESKTOP_QUERY, DESKTOP_SIZES, mobileSizes } from "../src/data/heroSizes";
 import {
   PAGES,
   PAGE_IDS,
@@ -321,7 +321,7 @@ function heroPreload(id: PageId, files: HeroFiles) {
       ? `\n    <link rel="preload" as="image" type="image/webp" media="${media}" imagesrcset="${variants.map((v) => `${v.url} ${v.width}w`).join(", ")}" imagesizes="${sizes}" fetchpriority="high" />`
       : "";
   return (
-    tag(desktop, DESKTOP_QUERY, desktopSizes(id)) +
+    tag(desktop, DESKTOP_QUERY, DESKTOP_SIZES) +
     tag(portrait ?? desktop, `not all and ${DESKTOP_QUERY}`, mobileSizes(Boolean(portrait)))
   );
 }
