@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
-import { Motion } from "../Motion/Motion";
 import { Images } from "./Images";
 import { Form } from "./Form";
 import { type RepresentType } from "./types";
-import { useLanguage } from "../Translations/LanguageContext";
+import { useLanguage } from "../Translations/useLanguage";
+import { PAGES } from "../../data/pages";
 import { ContactFormTranslations } from "../Translations/ContactFormTranslations";
 
 
@@ -17,29 +17,25 @@ export const ContactForm = () => {
     <section
       id="contact"
       ref={sectionRef}
-      className="px-6 py-24 mx-auto md:px-12 lg:py-32 max-w-7xl"
+      className="section-padding"
     >
       {/* Header */}
       <div className="mb-8 lg:mb-20">
-        <Motion>
-          <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
-            {t.eyebrow}
-          </p>
-          <h2 className="mb-6 text-4xl font-light tracking-tight md:text-5xl text-heading">
-            {t.heading}
-          </h2>
-        </Motion>
-        <Motion>
-          <p className="max-w-lg text-base leading-relaxed text-muted">
-            {t.description}
-          </p>
-        </Motion>
+        <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
+          {t.eyebrow}
+        </p>
+        <h2 className="mb-6 text-4xl font-light tracking-tight md:text-5xl text-heading">
+          {t.heading}
+        </h2>
+        <p className="max-w-lg text-base leading-relaxed text-muted">
+          {t.description}
+        </p>
       </div>
 
       <div className="mb-8 divider lg:mb-16" />
 
       {/* Form + Image grid */}
-      <div className="grid items-stretch grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-28">
+      <div className="grid items-stretch grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
         <div className="order-2 lg:order-1">
           <Form selected={selected} setSelected={setSelected} sectionRef={sectionRef} />
         </div>
@@ -52,7 +48,16 @@ export const ContactForm = () => {
 
       {/* GDPR note */}
       <p className="max-w-full mt-6 text-xs leading-relaxed text-justify text-muted">
-        {t.gdpr}
+        {t.gdpr} {t.gdprDetails}{" "}
+        {/* Nowa karta, żeby nie stracić wypełnionego formularza */}
+        <a
+          href={PAGES.privacy[lang].path}
+          target="_blank"
+          rel="noopener"
+          className="underline text-heading underline-offset-2"
+        >
+          {t.gdprLink}
+        </a>.
       </p>
     </section>
   );

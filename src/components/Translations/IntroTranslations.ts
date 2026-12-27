@@ -9,33 +9,14 @@ export const IntroTranslations = {
     heading3: "event",
     description:
       "We arrive, set up our station and serve fresh sushi right in front of your guests. This isn't just catering — it's an experience.",
-    cta: "Discover the experience",
-    features: [
-      {
-        id: 1,
-        callout: "Sushi prepared live",
-        title: "Live Cooking",
-        description:
-          "Sushi preparation show performed directly in front of your guests. Flavour, interaction and entertainment all in one.",
-        href: "/live",
-      },
-      {
-        id: 2,
-        callout: "Sushi Workshop",
-        title: "Masterclass",
-        description:
-          "Guests craft their own sushi under the chef's guidance. Perfect for team building — engaging and full of fun.",
-        href: "/masterclass",
-      },
-      {
-        id: 3,
-        callout: "Exclusive dinner",
-        title: "Omakase",
-        description:
-          "An  experience where you put yourself in the chef's hands. A carefully composed menu, uncompromising quality.",
-        href: "/omakase",
-      },
-    ],
+    cta: "See details",
+    cards: {
+      catering: "Birthdays, house parties and garden receptions. The chef makes sushi in front of your guests and serves it straight away.",
+      corporate: "Conferences, product launches, Christmas parties. A station that feeds your guests and gets them talking.",
+      workshops: "Your team or friends roll sushi with a sushi master, then eat it together.",
+      wedding: "A live station or a buffet, with a menu agreed with the couple.",
+      omakase: "An exclusive dinner. A signature menu and the finest ingredients.",
+    },
   },
   pl: {
     heading1: "Tworzymy wyjątkowe sushi",
@@ -44,33 +25,14 @@ export const IntroTranslations = {
     heading3: "wydarzeniu",
     description:
       "Przyjeżdżamy, przygotowujemy stanowisko i serwujemy świeże sushi na oczach Twoich gości. To nie tylko catering — to doświadczenie.",
-    cta: "Poznaj doświadczenie",
-    features: [
-      {
-        id: 1,
-        callout: "Sushi przygotowywane na żywo",
-        title: "Live Cooking",
-        description:
-          " Pokaz przygotowywania sushi bezpośrednio przed Twoimi gośćmi. Smak, interakcja i show w jednym.",
-        href: "/live",
-      },
-      {
-        id: 2,
-        callout: "Warsztaty Sushi",
-        title: "Masterclass",
-        description:
-          "Uczestnicy samodzielnie tworzą sushi pod okiem chefa. Idealne na integrację — angażujące i pełne zabawy.",
-        href: "/masterclass",
-      },
-      {
-        id: 3,
-        callout: "Ekskluzywna kolacja",
-        title: "Omakase",
-        description:
-          "Kameralne doświadczenie, w którym oddajesz się w ręce chefa. Starannie skomponowane menu, najwyższa jakość.",
-        href: "/omakase",
-      },
-    ],
+    cta: "Zobacz szczegóły",
+    cards: {
+      catering: "Urodziny, domówki i przyjęcia w ogrodzie. Szef kuchni przygotowuje sushi na oczach gości i od razu je podaje.",
+      corporate: "Konferencje, premiery, wigilie. Stanowisko, które karmi gości i zachęca do rozmowy.",
+      workshops: "Zespół lub znajomi zwijają sushi pod okiem sushi mastera, a potem wspólnie je zjadają.",
+      wedding: "Stanowisko na żywo albo bufet, z menu ustalonym z parą młodą.",
+      omakase: "Ekskluzywna kolacja. Autorskie menu i najwyższej jakości składniki.",
+    },
   },
 } as const;
 

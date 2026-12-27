@@ -1,9 +1,25 @@
+import { Link } from "react-router-dom";
+import { PAGES, SERVICE_PAGE_IDS } from "../../data/pages";
+import { useLanguage } from "../Translations/useLanguage";
 import { FiInstagram, FiFacebook, FiMail, FiPhone } from "react-icons/fi";
 
 export const Footer = () => {
+  const { lang } = useLanguage();
+
   return (
     <footer className="w-full border-t border-subtle">
-      <div className="flex flex-col items-start justify-between gap-10 px-6 py-12 mx-auto max-w-7xl md:flex-row md:items-center">
+      <nav className="flex flex-wrap pt-12 page-width gap-x-8 gap-y-3">
+        {SERVICE_PAGE_IDS.map((id) => (
+          <Link
+            key={id}
+            to={PAGES[id][lang].path}
+            className="text-sm transition-colors duration-200 text-muted hover:text-heading"
+          >
+            {PAGES[id][lang].label}
+          </Link>
+        ))}
+      </nav>
+      <div className="flex flex-col items-start justify-between gap-10 py-12 page-width md:flex-row md:items-center">
 
         {/* Brand */}
         <p className="text-sm font-light tracking-[0.2em] uppercase text-muted">
@@ -53,9 +69,15 @@ export const Footer = () => {
         </div>
 
         {/* Legal */}
-        <p className="text-xs text-ghost">
-          © {new Date().getFullYear()} Event Chef
-        </p>
+        <div className="flex flex-col gap-3 text-xs">
+          <Link
+            to={PAGES.privacy[lang].path}
+            className="transition-colors duration-200 text-muted hover:text-heading"
+          >
+            {PAGES.privacy[lang].label}
+          </Link>
+          <p className="text-ghost">© {new Date().getFullYear()} Event Chef</p>
+        </div>
 
       </div>
     </footer>

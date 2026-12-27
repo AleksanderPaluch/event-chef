@@ -1,3 +1,5 @@
+import { langFromPath, pathFor } from "../data/pages";
+
 export const smoothScrollTo = (id: string, duration = 1200) => {
   const element = document.getElementById(id);
   if (!element) return;
@@ -19,4 +21,10 @@ export const smoothScrollTo = (id: string, duration = 1200) => {
   };
 
   requestAnimationFrame(step);
+};
+
+/** Przewija do sekcji na bieżącej podstronie, a gdy jej tu nie ma — otwiera ją na stronie głównej. */
+export const goToSection = (id: string, pathname: string, navigate: (to: string) => void) => {
+  if (document.getElementById(id)) smoothScrollTo(id);
+  else navigate(`${pathFor("home", langFromPath(pathname))}#${id}`);
 };

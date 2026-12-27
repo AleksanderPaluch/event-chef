@@ -1,18 +1,14 @@
 import { useState } from "react";
+import type { FAQItem } from "../../data/servicePages";
 import { FiChevronDown } from "react-icons/fi";
 import { motion } from "framer-motion";
 import useMeasure from "react-use-measure";
-import { useLanguage } from "../Translations/LanguageContext";
+import { useLanguage } from "../Translations/useLanguage";
 
 const faqLabels = {
   en: { heading: "Frequently asked questions" },
   pl: { heading: "Najczęściej zadawane pytania" },
 } as const;
-
-interface FAQItem {
-  title: string;
-  answer: string;
-}
 
 interface FAQProps {
   items: FAQItem[];
@@ -23,14 +19,12 @@ export const FAQ = ({ items }: FAQProps) => {
   const t = faqLabels[lang];
 
   return (
-    <section className="px-6 py-24 mx-auto max-w-7xl md:px-12 lg:px-20">
-      <div className="flex items-center gap-3 mb-12 lg:mb-16">
-        <h2 className="text-2xl font-light tracking-tight md:text-4xl text-heading">
-          {t.heading}
-        </h2>
-      </div>
+    <section className="border-t section-y border-subtle">
+      <h2 className="text-3xl font-light tracking-tight md:text-4xl text-heading">
+        {t.heading}
+      </h2>
 
-      <div className="max-w-7xl">
+      <div className="mt-8">
         {items.map((item, i) => (
           <Question key={i} title={item.title} defaultOpen={i === 0}>
             {item.answer}

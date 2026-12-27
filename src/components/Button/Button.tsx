@@ -7,7 +7,7 @@ import {
 } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
 import { useLocation, useNavigate } from "react-router-dom";
-import { smoothScrollTo } from "../helpers";
+import { goToSection } from "../helpers";
 
 const SPRING_OPTIONS = {
   mass: 1.5,
@@ -46,8 +46,7 @@ export const Button: React.FC<ButtonProps> = ({
     onClick?.();
     if (href) { navigate(href); return; }
     const sectionId = order ? "contact" : "offer";
-    if (pathname === "/") smoothScrollTo(sectionId);
-    else navigate(`/#${sectionId}`);
+    goToSection(sectionId, pathname, navigate);
   };
 
 if (variant === "page") {
@@ -67,7 +66,7 @@ return (
     style={{ transform }}
     onClick={handleClick}
     onMouseDown={handleReset}
-    className="relative flex items-center justify-between w-full max-w-sm px-5 py-3 overflow-hidden transition-colors duration-500 border rounded-lg bg-black/80 group md:ml-0 border-white/15 hover:border-white/40"
+    className="relative flex items-center justify-between w-full max-w-sm px-5 py-3 overflow-hidden transition-colors duration-500 border rounded-lg bg-black/80 group md:ml-0 border-white/30 hover:border-white/40"
   >
     <span
       className="absolute inset-0 transition-transform duration-700 ease-in-out -translate-x-full pointer-events-none group-hover:translate-x-full"
@@ -76,7 +75,7 @@ return (
       }}
     />
     <TypewriterText text={text} />
-    <FiArrowRight className="relative flex-shrink-0 text-xl text-zinc-300" />
+    <FiArrowRight className="relative flex-shrink-0 text-xl text-white" />
   </motion.button>
 );
 };
@@ -102,11 +101,11 @@ const TypewriterText = ({ text }: { text: string }) => {
   }, []);
 
   return (
-    <span className="relative font-semibold text-[12px] md:text-sm uppercase tracking-[0.15em] text-zinc-300">
+    <span className="relative font-semibold text-[12px] md:text-sm uppercase tracking-[0.15em] text-white">
       {chars.slice(0, count).join("").replace(/ /g, "\u00A0")}
       {!done && (
         <motion.span
-          className="inline-block w-px h-[1em] bg-zinc-300 align-middle ml-px"
+          className="inline-block w-px h-[1em] bg-white align-middle ml-px"
           animate={{ opacity: [1, 0] }}
           transition={{ repeat: Infinity, duration: 0.5, ease: "linear" }}
         />

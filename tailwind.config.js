@@ -6,7 +6,14 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      keyframes: {
+        reviews: { to: { transform: "translateX(-50%)" } },
+      },
+      animation: {
+        reviews: "reviews 40s linear infinite",
+      },
+    },
   },
   plugins: [],
 }

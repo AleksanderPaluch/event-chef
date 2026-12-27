@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import React from "react";
-import { smoothScrollTo } from "../helpers";
+import { goToSection } from "../helpers";
+import { langFromPath, pathFor } from "../../data/pages";
 
 interface NavLinkProps {
   text: string;
@@ -12,15 +13,15 @@ interface NavLinkProps {
 export const NavLink: React.FC<NavLinkProps> = ({ text, href, type }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const home = pathFor("home", langFromPath(pathname));
 
   const handleSectionClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (pathname === "/") smoothScrollTo(href);
-    else navigate(`/#${href}`);
+    goToSection(href, pathname, navigate);
   };
 
   const handlePageClick = (e: React.MouseEvent) => {
-    if (href === "/" && pathname === "/") {
+    if (href === home && pathname === home) {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -28,10 +29,10 @@ export const NavLink: React.FC<NavLinkProps> = ({ text, href, type }) => {
 
   const inner = (
     <motion.div whileHover={{ y: -40 }}>
-      <span className="flex items-center h-[40px] tracking-[0.1em] opacity-80 text-xs font-semibold uppercase">
+      <span className="flex items-center h-[40px] tracking-[0.1em] text-xs font-semibold uppercase">
         {text}
       </span>
-      <span className="flex items-center h-[40px] tracking-[0.1em] text-amber-500 dark:text-amber-400 font-semibold text-xs uppercase">
+      <span className="flex items-center h-[40px] tracking-[0.1em] text-amber-400 group-data-[solid=true]/nav:text-amber-700 dark:group-data-[solid=true]/nav:text-amber-400 font-semibold text-xs uppercase">
         {text}
       </span>
     </motion.div>
@@ -40,9 +41,9 @@ export const NavLink: React.FC<NavLinkProps> = ({ text, href, type }) => {
   if (type === "section") {
     return (
       <a
-        href={`/#${href}`}
+        href={`${home}#${href}`}
         onClick={handleSectionClick}
-        className="hidden lg:block h-[40px] overflow-hidden font-semibold"
+        className="hidden xl:block whitespace-nowrap h-[40px] overflow-hidden font-semibold"
       >
         {inner}
       </a>
@@ -53,7 +54,7 @@ export const NavLink: React.FC<NavLinkProps> = ({ text, href, type }) => {
     <Link
       to={href}
       onClick={handlePageClick}
-      className="hidden lg:block h-[40px] overflow-hidden font-semibold"
+      className="hidden xl:block whitespace-nowrap h-[40px] overflow-hidden font-semibold"
     >
       {inner}
     </Link>

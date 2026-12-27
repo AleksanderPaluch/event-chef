@@ -1,4 +1,6 @@
- const pluralizeWeeksPL = (n: number) => {
+import type { Lang } from "../Translations/FormTranslations";
+
+const pluralizeWeeksPL = (n: number) => {
   if (n === 1) return "tydzień";
 
   const mod10 = n % 10;
@@ -12,7 +14,7 @@
 };
 
 
-export const getRelativeDatePL = (dateString: string) => {
+export const getRelativeDate = (dateString: string, lang: Lang) => {
   const date = new Date(`${dateString}T12:00:00`);
   const now = new Date();
 
@@ -20,6 +22,14 @@ export const getRelativeDatePL = (dateString: string) => {
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
 
   if (isNaN(diffDays)) return "";
+
+  if (lang === "en") {
+    if (diffDays < 1) return "today";
+    if (diffDays < 7) return `${diffDays} ${diffDays === 1 ? "day" : "days"} ago`;
+    const weeksAgo = Math.floor(diffDays / 7);
+    if (weeksAgo < 5) return `${weeksAgo} ${weeksAgo === 1 ? "week" : "weeks"} ago`;
+    return date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  }
 
   if (diffDays < 1) return "dzisiaj";
   if (diffDays < 7) return `${diffDays} dni temu`;

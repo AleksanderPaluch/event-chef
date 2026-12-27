@@ -1,8 +1,9 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import React from "react";
-import { smoothScrollTo } from "../helpers";
-import { useLanguage } from "../Translations/LanguageContext";
+import { goToSection } from "../helpers";
+import { langFromPath, pathFor } from "../../data/pages";
+import { useLanguage } from "../Translations/useLanguage";
 import { useTheme } from "../../hooks/useTheme";
 import { FiSun, FiMoon } from "react-icons/fi";
 import { NavTranslations } from "../Translations/NavTranslations";
@@ -122,19 +123,19 @@ export const NavMenu: React.FC<NavMenuProps> = ({ isOpen, setIsOpen }) => {
 const MenuLink: React.FC<MenuLinkProps> = ({ text, href, type, index, setIsOpen }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const home = pathFor("home", langFromPath(pathname));
 
   const close = () => setIsOpen(false);
 
   const handleSectionClick = (e: React.MouseEvent) => {
     e.preventDefault();
     close();
-    if (pathname === "/") smoothScrollTo(href);
-    else navigate(`/#${href}`);
+    goToSection(href, pathname, navigate);
   };
 
   const handlePageClick = () => {
     close();
-    if (href === "/" && pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" });
+    if (href === home && pathname === home) window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const isSection = type === "section";
@@ -157,7 +158,7 @@ const MenuLink: React.FC<MenuLinkProps> = ({ text, href, type, index, setIsOpen 
 
   if (type === "section") {
     return (
-      <a href={`/#${href}`} onClick={handleSectionClick} className="py-2 w-fit">
+      <a href={`${home}#${href}`} onClick={handleSectionClick} className="py-2 w-fit">
         {inner}
       </a>
     );

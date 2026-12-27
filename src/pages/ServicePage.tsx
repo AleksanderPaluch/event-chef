@@ -1,0 +1,103 @@
+import { Link } from "react-router-dom";
+import { ContactForm } from "../components/ContactForm/ContactForm";
+import { FAQ } from "../components/FAQ/FAQ";
+import { Footer } from "../components/Footer/Footer";
+import { Hero } from "../components/Hero/Hero";
+import { PriceTable } from "../components/PriceTable/PriceTable";
+import { Reveal } from "../components/Reveal/Reveal";
+import { OfferTranslations } from "../components/Translations/OfferTranslations";
+import { useLanguage } from "../components/Translations/useLanguage";
+import { PAGES, type ServicePageId } from "../data/pages";
+import { SERVICE_PAGES } from "../data/servicePages";
+
+const headingClass = "text-3xl font-light tracking-tight md:text-4xl text-heading";
+
+export default function ServicePage({ id }: { id: ServicePageId }) {
+  const { lang } = useLanguage();
+  const meta = PAGES[id][lang];
+  const page = SERVICE_PAGES[id][lang];
+  const [before, accent, after] = page.heading;
+  const offers = OfferTranslations[lang];
+
+  return (
+    <>
+      <Hero
+        page={id}
+        alt={meta.h1}
+        eyebrow={page.eyebrow}
+        heading={
+          <>
+            {before} <span className="text-amber-400">{accent}</span> {after}
+          </>
+        }
+      />
+
+      <main className="page-width">
+        <p className="max-w-3xl text-xl font-light leading-relaxed section-y md:text-2xl text-heading">
+          {meta.lead}
+        </p>
+
+        {page.sections.map((section) => (
+          <section
+            key={section.title}
+            className="grid gap-6 border-t section-y border-subtle md:grid-cols-2 md:gap-16"
+          >
+            <h2 className={headingClass}>{section.title}</h2>
+            <div>
+              {section.text && (
+                <Reveal className="mb-6">
+                  <p className="text-base leading-relaxed text-body">{section.text}</p>
+                </Reveal>
+              )}
+              {section.items && (
+                <ul className="space-y-4">
+                  {section.items.map((item, i) => (
+                    <Reveal as="li" key={item} delay={i * 0.08} className="flex gap-4 text-base leading-relaxed text-body">
+                      <span className="w-4 h-px mt-3 shrink-0 bg-amber-500 dark:bg-amber-400" />
+                      {item}
+                    </Reveal>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        ))}
+
+        <section className="grid gap-6 border-t section-y border-subtle md:grid-cols-2 md:gap-16">
+          <div>
+            <h2 className={headingClass}>{offers.heading}</h2>
+            <p className="max-w-md mt-6 text-base leading-relaxed text-muted">
+              {offers.description}
+            </p>
+          </div>
+          <div>
+            {page.prices.map((offerId) => (
+              <PriceTable key={offerId} id={offerId} />
+            ))}
+          </div>
+        </section>
+
+        <section className="grid gap-6 border-t section-y border-subtle md:grid-cols-2 md:gap-16">
+          <h2 className={headingClass}>{lang === "pl" ? "Zobacz też" : "See also"}</h2>
+          <ul className="space-y-4">
+            {page.related.map((link) => (
+              <li key={link.page}>
+                <Link
+                  to={PAGES[link.page][lang].path}
+                  className="underline text-heading underline-offset-4 decoration-zinc-400 dark:decoration-zinc-600 hover:decoration-zinc-900 dark:hover:decoration-zinc-100"
+                >
+                  {link.text}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <FAQ items={page.faq} />
+      </main>
+
+      <ContactForm />
+      <Footer />
+    </>
+  );
+}

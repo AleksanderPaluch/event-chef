@@ -1,8 +1,25 @@
 import type { Lang } from "./FormTranslations";
 
+/** Opinie: tekst, ocena i data są opcjonalne — czego nie ma, tego karta nie pokazuje. */
+export interface Testimonial {
+  id: number;
+  name: string;
+  info?: string;
+  rating?: number;
+  createdAt?: string;
+}
 
+interface AboutT {
+  eyebrow: string;
+  heading1: string;
+  heading2: string;
+  description: string;
+  testimonialsHeading: string;
+  stats: { num: number; suffix: string; label: string }[];
+  testimonials: Testimonial[];
+}
 
-export const AboutTranslations = {
+export const AboutTranslations: Record<Lang, AboutT> = {
   en: {
     eyebrow: "About us",
     heading1: "A passion for sushi,",
@@ -39,38 +56,20 @@ export const AboutTranslations = {
       },
       {
         id: 4,
-        name: "Magdalena S.",
-        info: "Highly recommend — professional approach and quick delivery.",
+        name: "Dima",
         rating: 5,
-        createdAt: "2025-02-09",
       },
       {
         id: 5,
-        name: "Gabriella S.",
-        info: "Highly recommend — professional approach and quick delivery.",
+        name: "Weronika Łebkowska",
+        info: "Highly recommend. Professional approach and tasty sushi! 😊",
         rating: 5,
-        createdAt: "2026-02-05",
       },
       {
         id: 6,
-        name: "Daniel A.",
-        info: "Excellent live sushi organisation at a birthday party. The guests were delighted!",
+        name: "Emil H.",
+        info: "Super!! I warmly recommend them!",
         rating: 5,
-        createdAt: "2026-02-02",
-      },
-      {
-        id: 7,
-        name: "Paweł W.",
-        info: "Professional service and delicious sushi. Will definitely use again!",
-        rating: 5,
-        createdAt: "2025-02-09",
-      },
-      {
-        id: 8,
-        name: "Magdalena S.",
-        info: "Highly recommend — professional approach and quick delivery.",
-        rating: 5,
-        createdAt: "2025-02-09",
       },
     ],
   },
@@ -110,41 +109,21 @@ export const AboutTranslations = {
       },
       {
         id: 4,
-        name: "Magdalena S.",
-        info: "Polecam, profesjonalne podejście do klienta i szybka realizacja.",
+        name: "Dima",
         rating: 5,
-        createdAt: "2025-02-09",
       },
       {
         id: 5,
-        name: "Gabriella S.",
-        info: "Polecam, profesjonalne podejście do klienta i szybka realizacja.",
+        name: "Weronika Łebkowska",
+        info: "Bardzo polecam. Profesjonalne podejście i smaczne sushi! 😊",
         rating: 5,
-        createdAt: "2026-02-05",
       },
       {
         id: 6,
-        name: "Daniel A.",
-        info: "Bardzo dobra organizacja live sushi na imprezie urodzinowej. Goście byli zachwyceni!",
+        name: "Emil H.",
+        info: "Super!! Polecam serdecznie!",
         rating: 5,
-        createdAt: "2026-02-02",
-      },
-      {
-        id: 7,
-        name: "Paweł W.",
-        info: "Profesjonalna obsługa i pyszne sushi. Z pewnością skorzystam ponownie!",
-        rating: 5,
-        createdAt: "2025-02-09",
-      },
-      {
-        id: 8,
-        name: "Magdalena S.",
-        info: "Polecam, profesjonalne podejście do klienta i szybka realizacja.",
-        rating: 5,
-        createdAt: "2025-02-09",
       },
     ],
   },
-} as const;
-
-export type AboutT = typeof AboutTranslations[Lang];
+};

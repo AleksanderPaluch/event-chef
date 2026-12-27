@@ -1,5 +1,5 @@
 import { FiLoader, FiCheck } from "react-icons/fi";
-import { useLanguage } from "../Translations/LanguageContext";
+import { useLanguage } from "../Translations/useLanguage";
 
 
 type SubmitStatus = "idle" | "sending" | "success" | "error";

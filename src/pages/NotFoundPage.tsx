@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { langFromPath, pathFor } from "../data/pages";
 
 export default function NotFound() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen px-6 bg-zinc-100 dark:bg-black">
@@ -51,7 +53,7 @@ export default function NotFound() {
         className="flex items-center gap-8"
       >
         <button
-          onClick={() => navigate("/")}
+          onClick={() => navigate(pathFor("home", langFromPath(pathname)))}
           className="text-sm underline transition-colors text-heading underline-offset-4 decoration-zinc-300 dark:decoration-zinc-600 hover:decoration-zinc-900 dark:hover:decoration-zinc-100"
         >
           Wróć na stronę główną

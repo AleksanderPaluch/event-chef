@@ -1,11 +1,10 @@
 import { useEffect, useRef } from "react";
-import { animate, motion, useInView } from "framer-motion";
+import { animate, useInView } from "framer-motion";
 import { MdStar, MdStarHalf, MdStarBorder } from "react-icons/md";
 import { FcGoogle } from "react-icons/fc";
-import { Motion } from "../Motion/Motion";
-import { getRelativeDatePL } from "./helpers";
-import { useLanguage } from "../Translations/LanguageContext";
-import { AboutTranslations } from "../Translations/AboutTranslations";
+import { getRelativeDate } from "./helpers";
+import { useLanguage } from "../Translations/useLanguage";
+import { AboutTranslations, type Testimonial } from "../Translations/AboutTranslations";
 
 
 
@@ -57,28 +56,38 @@ const AVATAR_COLORS = [
   "bg-pink-500",
 ];
 
+const Stars = ({ rating }: { rating: number }) => {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  const empty = 5 - full - (half ? 1 : 0);
+
+  return (
+    <div className="flex items-center gap-0.5" role="img" aria-label={`${rating}/5`}>
+      {[...Array(full)].map((_, i) => (
+        <MdStar key={`f${i}`} className="text-[#FBBC04] text-lg" />
+      ))}
+      {half && <MdStarHalf className="text-[#FBBC04] text-lg" />}
+      {[...Array(empty)].map((_, i) => (
+        <MdStarBorder key={`e${i}`} className="text-[#FBBC04] text-lg" />
+      ))}
+    </div>
+  );
+};
+
 const ReviewCard = ({
   name,
   info,
   rating,
   createdAt,
-}: {
-  name: string;
-  info: string;
-  rating: number;
-  createdAt: string;
-}) => {
-  const full = Math.floor(rating);
-  const half = rating % 1 >= 0.5;
-  const empty = 5 - full - (half ? 1 : 0);
-
+}: Testimonial) => {
+  const { lang } = useLanguage();
   const colorClass =
     AVATAR_COLORS[
       name.split("").reduce((acc, c) => acc + c.charCodeAt(0), 0) % AVATAR_COLORS.length
     ];
 
   return (
-    <div className="flex flex-col flex-shrink-0 gap-3 p-5 bg-white border shadow-sm w-72 rounded-xl dark:bg-zinc-950 border-zinc-300 dark:border-zinc-800 dark:shadow-none">
+    <div className="flex flex-col flex-shrink-0 w-72 gap-3 p-6 bg-white border shadow-sm rounded-xl dark:bg-zinc-950 border-zinc-300 dark:border-zinc-800 dark:shadow-none">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div
@@ -90,57 +99,43 @@ const ReviewCard = ({
             <p className="text-sm font-medium leading-tight text-zinc-900 dark:text-zinc-100">
               {name}
             </p>
-            <p className="text-xs text-zinc-400 dark:text-zinc-500 leading-tight mt-0.5">
-              {getRelativeDatePL(createdAt)}
-            </p>
+            {createdAt && (
+              <p className="text-xs text-zinc-400 dark:text-zinc-500 leading-tight mt-0.5">
+                {getRelativeDate(createdAt, lang)}
+              </p>
+            )}
           </div>
         </div>
         <FcGoogle className="flex-shrink-0 text-2xl" />
       </div>
 
-      <div className="flex items-center gap-0.5">
-        {[...Array(full)].map((_, i) => (
-          <MdStar key={`f${i}`} className="text-[#FBBC04] text-lg" />
-        ))}
-        {half && <MdStarHalf className="text-[#FBBC04] text-lg" />}
-        {[...Array(empty)].map((_, i) => (
-          <MdStarBorder key={`e${i}`} className="text-[#FBBC04] text-lg" />
-        ))}
-      </div>
+      {rating !== undefined && <Stars rating={rating} />}
 
-      <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-        {info}
-      </p>
+      {info && <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{info}</p>}
     </div>
   );
 };
 
 // ─── Scrolling strip ──────────────────────────────────────────────────────────
 
-type Testimonial = {
-  id: number;
-  name: string;
-  info: string;
-  rating: number;
-  createdAt: string;
-};
+/** Każda opinia jest raz; druga, ukryta dla czytników kopia tylko domyka pętlę. */
+const TestimonialStrip = ({ testimonials }: { testimonials: Testimonial[] }) => (
+  <div className="relative overflow-hidden motion-reduce:overflow-x-auto">
+    <div className="absolute top-0 bottom-0 left-0 z-10 w-16 pointer-events-none bg-gradient-to-r from-neutral-50 dark:from-black to-transparent motion-reduce:hidden" />
+    <div className="absolute top-0 bottom-0 right-0 z-10 w-16 pointer-events-none bg-gradient-to-l from-neutral-50 dark:from-black to-transparent motion-reduce:hidden" />
 
-const TestimonialStrip = ({ testimonials }: { testimonials: readonly Testimonial[] }) => (
-  <div className="relative overflow-hidden">
-    <div className="absolute top-0 bottom-0 left-0 z-10 w-16 pointer-events-none bg-gradient-to-r from-white dark:from-black to-transparent" />
-    <div className="absolute top-0 bottom-0 right-0 z-10 w-16 pointer-events-none bg-gradient-to-l from-white dark:from-black to-transparent" />
-
-    <div className="flex">
-      <motion.div
-        initial={{ translateX: "0%" }}
-        animate={{ translateX: "-100%" }}
-        transition={{ duration: 100, repeat: Infinity, ease: "linear" }}
-        className="flex gap-4 px-2"
-      >
-        {[...testimonials, ...testimonials].map((t, i) => (
-          <ReviewCard key={`${t.id}-${i}`} {...t} />
-        ))}
-      </motion.div>
+    <div className="flex w-max animate-reviews hover:[animation-play-state:paused] motion-reduce:animate-none">
+      {[false, true].map((copy) => (
+        <div
+          key={String(copy)}
+          aria-hidden={copy}
+          className={`flex gap-4 pr-4 ${copy ? "motion-reduce:hidden" : ""}`}
+        >
+          {testimonials.map((t) => (
+            <ReviewCard key={t.id} {...t} />
+          ))}
+        </div>
+      ))}
     </div>
   </div>
 );
@@ -152,10 +147,10 @@ export const AboutSection = () => {
   const t = AboutTranslations[lang];
 
   return (
-    <section className="flex flex-col gap-20 px-6 py-24 mx-auto md:px-12 max-w-7xl lg:py-32 lg:pb-24 lg:gap-28">
+    <section className="flex flex-col gap-20 section-padding lg:gap-28">
       {/* About us — two column */}
       <div className="flex flex-col gap-16 md:flex-row md:justify-between">
-        <Motion>
+        <div>
           <p className="text-sm font-semibold tracking-[0.2em] uppercase text-accent mb-4">
             {t.eyebrow}
           </p>
@@ -164,33 +159,29 @@ export const AboutSection = () => {
             <br />
             {t.heading2}
           </h2>
-        </Motion>
+        </div>
 
-        <Motion>
+        <div>
           <p className="max-w-md text-base leading-relaxed md:mt-10 text-muted">
             {t.description}
           </p>
-        </Motion>
+        </div>
       </div>
 
       {/* Stats */}
-      <Motion>
-        <div className="flex flex-col items-center justify-between gap-3 pt-12 text-center border-t lg:gap-12 md:flex-row lg:px-0 border-subtle">
-          {t.stats.map((s) => (
-            <StatItem key={s.label} {...s} />
-          ))}
-        </div>
-      </Motion>
+      <div className="flex flex-col items-center justify-between gap-3 pt-12 text-center border-t lg:gap-12 md:flex-row lg:px-0 border-subtle">
+        {t.stats.map((s) => (
+          <StatItem key={s.label} {...s} />
+        ))}
+      </div>
 
       {/* Testimonials */}
       <div>
-        <Motion>
-          <div className="flex items-end justify-between mb-12">
-            <h3 className="text-3xl font-light tracking-tight md:text-4xl text-heading">
-              {t.testimonialsHeading}
-            </h3>
-          </div>
-        </Motion>
+        <div className="flex items-end justify-between mb-12">
+          <h3 className="text-3xl font-light tracking-tight md:text-4xl text-heading">
+            {t.testimonialsHeading}
+          </h3>
+        </div>
 
         <TestimonialStrip testimonials={t.testimonials} />
       </div>

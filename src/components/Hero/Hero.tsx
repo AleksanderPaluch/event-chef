@@ -1,54 +1,53 @@
 import { ReactLenis } from "lenis/react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useSyncExternalStore } from "react";
 import { Button } from "../Button/Button";
 import { HeroTranslations } from "../Translations/HeroTranslations";
-import { useLanguage } from "../Translations/LanguageContext";
-
-const SECTION_HEIGHT = 150;
+import { useLanguage } from "../Translations/useLanguage";
+import type { PageId } from "../../data/pages";
+import { DESKTOP_QUERY, FADED_HERO, desktopSizes, mobileSizes } from "../../data/heroSizes";
+import { photoSource } from "../Photo/photos";
 
 export interface HeroProps {
-  image: string;
+  /** Zdjęcie hero-<page> (i opcjonalnie hero-<page>-mobile) z src/assets/photos */
+  page: PageId;
+  alt: string;
   eyebrow?: string;
   heading: React.ReactNode;
   subtitle?: string;
-  mobileImage?: string;
 }
 
-const useIsDesktop = () => {
-  const [isDesktop, setIsDesktop] = useState(false);
+const useMediaQuery = (query: string) =>
+  useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+  );
 
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    setIsDesktop(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-
-  return isDesktop;
-};
-
-const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "image">) => {
+const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "alt">) => {
   const { lang } = useLanguage();
   const t = HeroTranslations[lang];
 
   return (
-    <div className="absolute left-0 z-10 w-full max-w-4xl px-2 bottom-32 md:bottom-16 lg:bottom-52 md:px-12 lg:px-20">
+    <div className="absolute inset-x-0 z-10 page-width max-w-7xl bottom-32 md:bottom-16 lg:bottom-20">
       {eyebrow && (
-        <span className="uppercase tracking-[0.4em] text-amber-500 dark:text-amber-400 text-sm font-semibold">
+        <span className="uppercase tracking-[0.4em] text-amber-400 text-sm font-bold">
           {eyebrow}
         </span>
       )}
 
-      <h1 className="mt-4 text-4xl leading-tight lg:mt-5 md:text-5xl lg:text-[67px] text-zinc-100">
+      {/* Krótkie linijki, żeby tekst nie zasłaniał zdjęcia */}
+      <h1 className="max-w-[11em] text-balance mt-4 text-4xl leading-tight lg:mt-5 md:text-5xl lg:text-[67px] text-white">
         {heading}
       </h1>
 
-      <div className="w-16 h-px mt-6 lg:mt-8 bg-amber-500/60" />
+      <div className="w-16 h-px mt-6 lg:mt-8 bg-amber-400" />
 
       {subtitle && (
-        <p className="mx-auto mt-32 font-semibold tracking-wide uppercase text-[12px] w-fit md:text-sm md:mt-6 text-zinc-300 md:mx-0">
+        <p className="mx-auto mt-32 font-semibold tracking-wide uppercase text-[12px] w-fit md:text-sm md:mt-6 text-white md:mx-0">
           {subtitle}
         </p>
       )}
@@ -60,67 +59,65 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "image">) =
   );
 };
 
-const HeroMobile = ({ image, mobileImage, ...contentProps }: HeroProps) => (
-  <section id="home" className="relative h-[100svh] w-full">
-    <div
-      className="absolute inset-0"
-      style={{
-        backgroundImage: `url(${mobileImage || image})`,
-        backgroundSize: "cover",
-        backgroundPosition: "bottom",
-      }}
-    />
-    <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
-    <div className="absolute inset-0 bg-black/30 dark:bg-black/40" />
-    <HeroContent {...contentProps} />
-  </section>
-);
+// Tablet i komputer: prawie kwadratowe zdjęcie na środku, po bokach czerń.
+// Dłuższe przejście po lewej (pod tekstem), krótsze po prawej.
+const FADE =
+  "md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-full md:max-w-7xl md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.15)_5%,rgb(0_0_0/0.55)_13%,#000_22%,#000_90%,transparent)]";
 
-const CenterImage = ({ image, ...contentProps }: HeroProps) => {
+const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
+  const landscape = photoSource(`hero-${page}`);
+  const portrait = photoSource(`hero-${page}-mobile`);
+  const mobile = portrait ?? landscape;
+
+  // Zoom przy przewijaniu, tylko na tablecie i komputerze
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const reducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
-  const backgroundSize = useTransform(
-    scrollY,
-    [0, SECTION_HEIGHT + 500],
-    ["100%", "160%"]
-  );
+  const scale = useTransform(scrollY, [0, 650], [1, 1.6]);
+
+  if (!mobile) return <div className="absolute inset-0 bg-zinc-500" />;
 
   return (
-    <div className="sticky top-0 h-[115svh] w-full overflow-hidden">
-      <motion.div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `url(${image})`,
-          backgroundPosition: "bottom",
-          backgroundRepeat: "no-repeat",
-          backgroundSize,
-        }}
-      />
-      <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
-      <HeroContent {...contentProps} />
-      <div className="absolute inset-0 bg-black/30 dark:bg-black/40" />
+    <div className={`absolute inset-0 overflow-hidden ${FADED_HERO.includes(page) ? FADE : ""}`}>
+      <picture>
+        {landscape && (
+          <source media={DESKTOP_QUERY} srcSet={landscape.srcSet} sizes={desktopSizes(page)} />
+        )}
+        <motion.img
+          {...mobile}
+          sizes={mobileSizes(Boolean(portrait))}
+          alt={alt}
+          fetchPriority="high"
+          style={{ scale: isDesktop && !reducedMotion ? scale : 1 }}
+          className="absolute inset-0 object-cover w-full h-full origin-bottom object-[50%_30%]"
+        />
+      </picture>
     </div>
   );
 };
 
-const HeroDesktop = (props: HeroProps) => (
-  <section
-    style={{ height: `calc(${SECTION_HEIGHT}px + 100svh)` }}
-    className="relative w-full"
-  >
-    <CenterImage {...props} />
-  </section>
-);
-
-export const Hero = (props: HeroProps) => {
-  const isDesktop = useIsDesktop();
-
-  if (!isDesktop) return <HeroMobile {...props} />;
+export const Hero = ({ page, alt, ...contentProps }: HeroProps) => {
+  const smoothScroll = useMediaQuery("(min-width: 1024px)");
 
   return (
-    <div id="Home" className="overflow-x-hidden">
-      <ReactLenis root options={{ lerp: 0.05, syncTouch: true }}>
-        <HeroDesktop {...props} />
-      </ReactLenis>
-    </div>
+    <>
+      {smoothScroll && <ReactLenis root options={{ lerp: 0.05, syncTouch: true }} />}
+      {/* Na pionowym tablecie niżej, żeby poziome zdjęcie nie traciło boków */}
+      <section
+        id="home"
+        className="relative w-full h-[100svh] md:portrait:h-[70svh] overflow-hidden bg-black"
+      >
+        <HeroPhoto page={page} alt={alt} />
+        <div
+          className={`absolute inset-0 bg-black/40 ${FADED_HERO.includes(page) ? "md:bg-black/10" : "md:bg-black/20"}`}
+        />
+        {/* Ciemniej pod tekstem, w lewym dolnym rogu */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-black/70 via-black/20 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
+        {/* Ciemniejsza góra, żeby menu było czytelne na jasnym zdjęciu */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/60 to-transparent" />
+        <HeroContent {...contentProps} />
+      </section>
+    </>
   );
 };
