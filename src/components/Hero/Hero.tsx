@@ -1,5 +1,4 @@
 import { ReactLenis } from "lenis/react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useSyncExternalStore } from "react";
 import { Button } from "../Button/Button";
 import { HeroTranslations } from "../Translations/HeroTranslations";
@@ -67,12 +66,6 @@ const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
   const portrait = photoSource(`hero-${page}-mobile`);
   const mobile = portrait ?? landscape;
 
-  // Zoom przy przewijaniu, tylko na tablecie i komputerze
-  const isDesktop = useMediaQuery(DESKTOP_QUERY);
-  const reducedMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const scale = useTransform(scrollY, [0, 650], [1, 1.6]);
-
   if (!mobile) return <div className="absolute inset-0 bg-zinc-500" />;
 
   return (
@@ -81,13 +74,12 @@ const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
         {landscape && (
           <source media={DESKTOP_QUERY} srcSet={landscape.srcSet} sizes={DESKTOP_SIZES} />
         )}
-        <motion.img
+        <img
           {...mobile}
           sizes={mobileSizes(Boolean(portrait))}
           alt={alt}
           fetchPriority="high"
-          style={{ scale: isDesktop && !reducedMotion ? scale : 1 }}
-          className="absolute inset-0 object-cover object-bottom w-full h-full origin-bottom lg:landscape:top-auto lg:landscape:h-auto"
+          className="absolute inset-0 object-cover object-bottom w-full h-full lg:landscape:top-auto lg:landscape:h-auto"
         />
       </picture>
     </div>
