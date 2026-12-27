@@ -59,6 +59,9 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "a
   );
 };
 
+// Przyciemnienie na tablecie i komputerze. Jasne zdjęcie warsztatów potrzebuje mocniejszego, żeby tekst był czytelny.
+const DIM: Partial<Record<PageId, string>> = { omakase: "md:bg-black/10", workshops: "md:bg-black/35" };
+
 // Tablet i komputer: prawie kwadratowe zdjęcie na środku, po bokach czerń.
 // Dłuższe przejście po lewej (pod tekstem), krótsze po prawej.
 const FADE =
@@ -109,7 +112,7 @@ export const Hero = ({ page, alt, ...contentProps }: HeroProps) => {
       >
         <HeroPhoto page={page} alt={alt} />
         <div
-          className={`absolute inset-0 bg-black/40 ${FADED_HERO.includes(page) ? "md:bg-black/10" : "md:bg-black/20"}`}
+          className={`absolute inset-0 bg-black/40 ${DIM[page] ?? "md:bg-black/20"}`}
         />
         {/* Ciemniej pod tekstem, w lewym dolnym rogu */}
         <div className="absolute inset-0 bg-gradient-to-tr from-black/70 via-black/20 to-transparent" />
