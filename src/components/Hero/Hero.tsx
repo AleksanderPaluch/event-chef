@@ -5,7 +5,7 @@ import { HeroTranslations } from "../Translations/HeroTranslations";
 import { useLanguage } from "../Translations/useLanguage";
 import type { PageId } from "../../data/pages";
 import { DESKTOP_QUERY, DESKTOP_SIZES, mobileSizes } from "../../data/heroSizes";
-import { photoSource } from "../Photo/photos";
+import { photoRatio, photoSource } from "../Photo/photos";
 
 export interface HeroProps {
   /** Zdjęcie hero-<page> (i opcjonalnie hero-<page>-mobile) z src/assets/photos */
@@ -31,7 +31,7 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "a
   const t = HeroTranslations[lang];
 
   return (
-    <div className="absolute left-0 z-10 w-full max-w-4xl px-6 bottom-32 md:px-12 md:bottom-16 lg:px-20 lg:landscape:bottom-52">
+    <div className="absolute left-0 z-10 w-full max-w-4xl px-6 bottom-32 md:px-12 md:bottom-16 lg:px-20">
       {eyebrow && (
         <span className="uppercase tracking-[0.4em] text-amber-400 text-sm font-bold">
           {eyebrow}
@@ -79,7 +79,7 @@ const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
           sizes={mobileSizes(Boolean(portrait))}
           alt={alt}
           fetchPriority="high"
-          className="absolute inset-0 object-cover object-bottom w-full h-full lg:landscape:top-auto lg:landscape:h-auto"
+          className="absolute inset-0 object-cover object-top w-full h-full"
         />
       </picture>
     </div>
@@ -92,11 +92,13 @@ export const Hero = ({ page, alt, ...contentProps }: HeroProps) => {
   return (
     <>
       {smoothScroll && <ReactLenis root options={{ lerp: 0.05, syncTouch: true }} />}
-      {/* Komputer: zdjęcie na całą szerokość, bez przycinania boków, dosunięte do dołu sekcji wyższej niż ekran.
+      {/* Komputer: sekcja ma proporcje zdjęcia, więc widać je w całości, bez przycinania.
+          Tylko na bardzo szerokich ekranach (limit 150svh) chowa się dół, nigdy góra.
           Tablet i telefon: zdjęcie wypełnia sekcję. */}
       <section
         id="home"
-        className="relative w-full h-[100svh] md:portrait:h-[70svh] lg:landscape:h-[115svh] overflow-hidden bg-black"
+        style={{ "--ratio": photoRatio(`hero-${page}`) } as React.CSSProperties}
+        className="relative w-full h-[100svh] md:portrait:h-[70svh] lg:landscape:h-auto lg:landscape:aspect-[var(--ratio)] lg:landscape:max-h-[150svh] overflow-hidden bg-black"
       >
         <HeroPhoto page={page} alt={alt} />
         <div className="absolute inset-0 bg-black/40" />
@@ -104,7 +106,10 @@ export const Hero = ({ page, alt, ...contentProps }: HeroProps) => {
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 via-30% to-transparent to-60%" />
         )}
         <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
-        <HeroContent {...contentProps} />
+        {/* Tekst zawsze na dole pierwszego ekranu, także gdy zdjęcie jest wyższe */}
+        <div className="absolute inset-x-0 top-0 h-full max-h-[100svh]">
+          <HeroContent {...contentProps} />
+        </div>
       </section>
     </>
   );

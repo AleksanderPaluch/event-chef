@@ -47,6 +47,8 @@ const SLOTS = {
 };
 
 const errors = [];
+/** Proporcje zdjęć: dzięki nim duże zdjęcie zajmuje od razu tyle miejsca, ile potrzebuje. */
+const ratios = {};
 const found = new Map();
 for (const file of fs.readdirSync(from)) {
   if (file.startsWith(".") || /\.md$/i.test(file)) continue;
@@ -66,6 +68,7 @@ if (!errors.length) {
     try {
       const source = sharp(path.join(from, file));
       const { autoOrient } = await source.metadata();
+      ratios[name] = Number((autoOrient.width / autoOrient.height).toFixed(4));
       for (const width of new Set(widths.map((w) => Math.min(w, autoOrient.width))))
         await source.clone().rotate().resize({ width }).webp({ quality: 82 }).toFile(path.join(to, `${name}-${width}.webp`));
     } catch (error) {
@@ -73,6 +76,8 @@ if (!errors.length) {
     }
   }
 }
+
+if (!errors.length) fs.writeFileSync(path.join(to, "proporcje.json"), JSON.stringify(ratios));
 
 if (errors.length) {
   console.error(`\n[zdjecia] Popraw folder zdjecia/:\n- ${errors.join("\n- ")}\n`);
