@@ -75,7 +75,7 @@ const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
   // Tablet i komputer: prawie kwadratowe zdjęcie na środku, po bokach czerń.
   // Dłuższe przejście po lewej (pod tekstem), krótsze po prawej.
   return (
-    <div className="absolute inset-0 overflow-hidden md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-full md:max-w-[120svh] md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.15)_5%,rgb(0_0_0/0.55)_13%,#000_22%,#000_90%,transparent)]">
+    <div className="absolute inset-0 overflow-hidden md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-full md:max-w-7xl md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.15)_5%,rgb(0_0_0/0.55)_13%,#000_22%,#000_90%,transparent)]">
       <picture>
         {landscape && (
           <source media={DESKTOP_QUERY} srcSet={landscape.srcSet} sizes={DESKTOP_SIZES} />
