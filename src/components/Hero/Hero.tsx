@@ -60,7 +60,9 @@ const HeroContent = ({ eyebrow, heading, subtitle }: Omit<HeroProps, "page" | "a
 
 /** Najważniejszy punkt zdjęcia (poziomo pionowo), gdy ekran przycina boki. Domyślnie środek. */
 const FOCUS: Partial<Record<PageId, string>> = {
-  workshops: "80% 30%",
+  workshops: "67% 30%",
+  omakase: "68% 30%",
+  corporate: "70% 30%",
 };
 
 const HeroPhoto = ({ page, alt }: Pick<HeroProps, "page" | "alt">) => {
@@ -99,6 +101,8 @@ export const Hero = ({ page, alt, ...contentProps }: HeroProps) => {
       >
         <HeroPhoto page={page} alt={alt} />
         <div className="absolute inset-0 bg-black/40" />
+        {/* Ciemniej pod tekstem, w lewym dolnym rogu */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-black/70 via-black/20 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-gradient-to-b dark:from-black/0 dark:to-black" />
         {/* Ciemniejsza góra, żeby menu było czytelne na jasnym zdjęciu */}
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/60 to-transparent" />
