@@ -20,3 +20,10 @@ export const photoSource = (name: string) => {
     srcSet: variants.map((v) => `${v.url} ${v.width}w`).join(", "),
   };
 };
+
+const [ratios] = Object.values(
+  import.meta.glob<Record<string, number>>("../../assets/photos/proporcje.json", { eager: true, import: "default" }),
+);
+
+/** Szerokość podzielona przez wysokość, np. 1.3333 dla zdjęcia 4:3. */
+export const photoRatio = (name: string) => ratios?.[name] ?? 4 / 3;
